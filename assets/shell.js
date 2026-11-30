@@ -101,7 +101,7 @@
     }).join('');
 
     $('#cards').innerHTML = SUBJECTS.map(function (s, i) {
-      return '<button class="card" type="button" data-id="' + s.id + '" style="--i:' + i + ';--ca:' + s.a + ';--cb:' + s.b + '">' +
+      return '<button class="card" type="button" data-id="' + s.id + '" style="--i:' + i + '">' +
         '<span class="c-num" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<span class="c-mono">' + esc(s.mono) + '</span>' +
         '<span class="c-body"><h3>' + esc(s.name) + '</h3><p>' + esc(s.code) + '</p><p style="margin-top:6px">' + esc(s.blurb) + '</p>' +
@@ -127,8 +127,7 @@
   var cur = null, curTab = 'topics';
 
   function setTheme(s) {
-    var r = document.documentElement.style;
-    r.setProperty('--a', s ? s.a : '#7c8cff'); r.setProperty('--a2', s ? s.b : '#22d3ee');
+    /* one palette for every subject: nothing to change per subject */
   }
 
   function moveInd() {
@@ -147,7 +146,7 @@
       var pills = s.res.length > 1 ? '<div class="pills" id="pills">' + s.res.map(function (r, i) {
         return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(r.label) + '</button>';
       }).join('') + '</div>' : '';
-      html = '<div class="pane">' + pills + '<div class="frame" id="frame"><div class="load" id="load"><span>A carregar ' + esc(s.name) + '</span></div></div>' +
+      html = '<div class="pane topics">' + pills + '<div class="frame" id="frame"><div class="load" id="load"><span>A carregar ' + esc(s.name) + '</span></div></div>' +
         '<a class="open-ext" id="ext" target="_blank" rel="noopener">Abrir em ecrã inteiro ↗</a></div>';
       p.innerHTML = html;
       openRes(0);
@@ -177,6 +176,11 @@
     ifr.title = cur.name + ' · ' + r.label; ifr.src = r.src; ifr.setAttribute('allow', 'clipboard-write');
     ifr.addEventListener('load', function () {
       try { if (r.enter) r.enter(ifr.contentWindow); } catch (e) {}
+      try {
+        var d = ifr.contentDocument, st = d.createElement('style');
+        st.textContent = ':root{--accent:#6b7cff}@media (prefers-color-scheme:dark){:root{--accent:#8f9dff}}';
+        d.head.appendChild(st);
+      } catch (e) {}
       ifr.classList.add('on'); load.classList.add('done');
     });
     f.appendChild(ifr);

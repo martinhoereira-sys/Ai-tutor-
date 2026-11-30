@@ -33,7 +33,7 @@
 
   <!-- ============ SUBJECT ============ -->
   <section id="subject" class="view" hidden>
-    <div class="s-top">
+    <div class="bar">
       <button class="back" id="backBtn" type="button" aria-label="Voltar às matérias">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         <span>Matérias</span>
@@ -42,8 +42,6 @@
         <span class="s-mono" id="sMono"></span>
         <div><h2 id="sName"></h2><p id="sCode"></p></div>
       </div>
-    </div>
-
     <nav class="tabs" id="tabs" role="tablist" aria-label="Secções">
       <i class="ind" id="ind"></i>
       <button role="tab" data-tab="topics"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Topics</span></button>
@@ -51,6 +49,7 @@
       <button role="tab" data-tab="weak"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/></svg><span>Weaknesses</span></button>
       <button role="tab" data-tab="tutor"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>AI Tutor</span></button>
     </nav>
+    </div>
 
     <div class="panel" id="panel"></div>
   </section>

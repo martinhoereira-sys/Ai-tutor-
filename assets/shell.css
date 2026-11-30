@@ -182,3 +182,29 @@ h1.split{margin:0;font:800 clamp(38px,7.2vw,82px)/1.02 var(--f-head);letter-spac
   *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .split .w>span,.reveal,.card,.row,.msg{opacity:1!important;transform:none!important}
 }
+
+/* ===== v2: one palette, full-screen subject view ===== */
+#subject{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#subject[hidden]{display:none}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px clamp(12px,2vw,20px);border-bottom:1px solid var(--line);background:rgba(7,8,13,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.bar .s-title{gap:10px;margin-right:auto}
+.bar .s-mono{width:36px;height:36px;border-radius:11px;font-size:14px;box-shadow:0 8px 20px -8px var(--a)}
+.bar .s-title h2{font-size:18px;letter-spacing:-.02em}
+.bar .s-title p{display:none}
+.bar .tabs{margin:0}
+.bar .tabs button{padding:9px 14px}
+.bar .tabs .ind{top:5px;bottom:5px}
+#subject .panel{flex:1;min-height:0;margin:0;overflow:auto;display:flex;flex-direction:column}
+#subject .panel>.pane.glass{margin:clamp(14px,3vw,32px) auto;width:min(960px,calc(100% - 28px))}
+#subject .panel>.pane.topics{flex:1;min-height:0;display:flex;flex-direction:column;animation:none}
+.topics .pills{margin:0;padding:8px clamp(12px,2vw,20px);border-bottom:1px solid var(--line);background:rgba(7,8,13,.5)}
+.topics .frame{flex:1;height:auto;min-height:0;border:0;border-radius:0;box-shadow:none}
+.topics .open-ext{position:absolute;right:14px;bottom:12px;margin:0;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(7,8,13,.82);backdrop-filter:blur(10px);font:600 12px var(--f-head);color:var(--ink);z-index:3}
+.topics{position:relative}
+body:has(#subject:not([hidden])){overflow:hidden}
+@media (max-width:640px){
+  .bar{gap:8px}.bar .back span{display:none}.bar .back{padding:10px}
+  .bar .s-title h2{font-size:15px}
+  .bar .tabs{order:3;width:100%}.bar .tabs button{flex:1;justify-content:center;padding:9px 6px}.bar .tabs button span{display:none}
+  #subject .panel>.pane.glass{margin-top:14px}
+}
