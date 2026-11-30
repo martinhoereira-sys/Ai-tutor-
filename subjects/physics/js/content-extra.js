@@ -1,0 +1,30 @@
+/* Teaching content that the exam questions need but the learn steps did not cover.
+   Added to each subtopic's steps (and keys) at load time in app.js. */
+window.CONTENT_ADD = {
+s3: {steps:['At constant volume, p1 ÷ T1 = p2 ÷ T2, with T in kelvin. (Charles’s law at constant pressure is not part of the specification.)']},
+s2: {steps:['On Earth, g = 10 N/kg. Pressure in a liquid: p = h × ρ × g, with h in m and ρ in kg/m³. Total pressure = liquid pressure + atmospheric pressure.']},
+n2: {steps:['Rearrange P = E ÷ t to E = P × t, and to t = E ÷ P.']},
+w1: {steps:['Rearrangements of the wave equation: wavelength λ = v ÷ f, and frequency f = v ÷ λ.','Wavelength from a count: divide the length by the number of complete waves in it.']},
+w2: {steps:['To find a refraction angle, rearrange the law: entering a denser material, sin r = sin i ÷ n. Leaving a material of index n into air, sin r = n × sin i.','Speed in a material: v = c ÷ n, where c = 3.0 × 10⁸ m/s.']},
+w3: {steps:['If the angle of incidence is less than the critical angle, most of the light is refracted out into the less dense material and some is reflected back into the denser material.']},
+e2: {steps:['To find the total current from a supply, first find the total resistance of the whole circuit, then use I = V ÷ R(total).']},
+f1: {steps:['Unit conversions before calculating: km/h ÷ 3.6 = m/s and m/s × 3.6 = km/h; minutes × 60 = seconds; hours × 3600 = seconds; m × 1000 = mm.','Rearrangements: distance = speed × time, and time = distance ÷ speed.']},
+f2: {steps:['For motion with constant acceleration: u = starting speed, v = final speed, a = acceleration, t = time, s = distance. Use v = u + at, s = ut + ½at² and v² = u² + 2as. If the object starts from rest, u = 0.']},
+f4: {steps:['In a collision where objects stick together, the final mass is the total of their masses.','Give each direction a sign (for example right = positive, left = negative). A negative total momentum means the object moves in the negative direction.','To find a distance from a pivot, rearrange moment = F × d to d = moment ÷ F.']},
+e1: {steps:['Circuit symbols: a variable resistor in series changes the current. The cell has a longer thin line for its positive terminal. A diode’s arrow shows the direction in which current can flow.','Filament lamp: as current rises, the filament heats up. The metal ions vibrate more, so electrons collide with them more often, and the resistance increases.']},
+e3: {steps:['1 kWh = 1000 Wh, so divide a value in Wh by 1000 to get kWh.','Rearrange P = I × V to I = P ÷ V to find the current an appliance draws from a known supply voltage.','Energy transfers: an electric heater transfers electrical energy to thermal energy (heat). A motor transfers electrical energy to kinetic energy, with some thermal energy and sound wasted.']},
+e4: {steps:['A fuse does not protect the user from electric shock. It only breaks the circuit when the current is too high, to stop the wires overheating. Earthing and double insulation protect against shock.']},
+n1: {steps:['On Earth, g = 10 N/kg. Use it in GPE = m × g × h.', 'If all the GPE becomes KE: ½ × m × v² = m × g × h.', 'Kinetic energy is proportional to speed squared: doubling the speed makes the kinetic energy four times bigger.']},
+n3: {keys:[['Solar power','Advantage: no CO₂ and free fuel. Disadvantages: only works in daylight, and needs a lot of space and expensive equipment.']]},
+n4: {steps:['A bar chart is used for separate categories (for example four different metals). A line graph is used for continuous data, such as temperature over time.']},
+m1: {steps:['Reversing the current in a wire reverses the direction of its magnetic field.']},
+m2: {steps:['Reversing the current reverses the direction of the force on the wire. The force is largest when the current is at right angles to the field.']},
+m4: {steps:['Advantage of the National Grid: electricity can be sent efficiently and reliably to homes and industry. Disadvantage: the pylons and cables are expensive to build and have a visual impact.']},
+s1: {steps:['Volume of an irregular solid: fill a eureka (displacement) can to the spout, lower the solid in, and collect the displaced water in a measuring cylinder. The volume of water displaced equals the volume of the solid.']},
+r1: {steps:['Protons have charge +1 and relative mass 1. Neutrons have charge 0 and relative mass 1. Electrons have charge −1 and a very small relative mass (about 1/2000).','Beta decay: a neutron in the nucleus turns into a proton and an electron, which is emitted. The atomic number goes up by 1 and the emitted electron is written ⁰₋₁e.'],keys:[['Alpha range','A few cm in air.']]},
+r3: {steps:['Man-made sources of background radiation include medical X-rays and nuclear power. Radon gas from the ground builds up in buildings and is breathed in, so it is the largest source for most people.']},
+r4: {steps:['Chain reaction: a neutron splits one nucleus, and the split releases two or three neutrons that can split more nuclei. Control rods absorb neutrons to keep the rate steady.','Fission produces radioactive waste that stays radioactive for a long time, so it must be stored safely.']},
+a1: {steps:['A geostationary satellite orbits in the plane of the equator with a period of 24 hours, so it stays above the same point on Earth.','Gravity is weaker at a greater distance, so a satellite in a larger orbit has a lower orbital speed.']},
+a2: {steps:['A protostar forms when gravity pulls a cloud of gas and dust together. The core heats up until fusion starts, and the star becomes a main sequence star.']},
+w4: {steps:['Uses: radio waves (broadcasting), microwaves (cooking, satellites), infrared (TV remotes, thermal imaging), ultraviolet (fluorescent lamps, sunbeds; causes sunburn and skin damage), X-rays (medical imaging), gamma rays (medical tracers and cancer treatment).','UV, X-rays and gamma rays can damage or kill cells and cause mutations; X-rays and gamma rays are ionising.']}
+};

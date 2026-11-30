@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Physics IGCSE Revision</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hub.css">
+</head>
+<body>
+
+<!-- Home hub: four sections. Each one opens its own view. -->
+<section id="hub" class="hub">
+  <h1>Physics IGCSE</h1>
+  <p class="hint">Edexcel IGCSE Physics 4PH1, Paper 1P</p>
+  <div class="hub-grid">
+    <button class="hub-card" data-go="v-topics"><b>Topics</b><span>Learn each topic, try the diagrams and answer questions</span></button>
+    <button class="hub-card" data-go="v-past"><b>Past papers</b><span>Links to papers and mark schemes</span></button>
+    <button class="hub-card" data-go="v-weak"><b>Weaknesses</b><span>Where you lose marks most</span></button>
+    <button class="hub-card soon" data-go="v-ai"><b>Marking with AI</b><span>Coming soon</span></button>
+  </div>
+</section>
+
+<!-- Topics view: the existing physics revision app -->
+<section id="v-topics" class="view" hidden>
+  <div class="back-bar"><button class="back" data-go="hub">← Home</button> <button class="back" id="navtoggle" aria-expanded="true">Hide topics</button></div>
+  <div class="app" id="app">
+    <aside class="side" aria-label="Subtopics">
+      <h1>Physics IGCSE</h1>
+      <p class="hint">Edexcel IGCSE Physics 4PH1, Paper 1P</p>
+      <div id="list"></div>
+    </aside>
+    <main id="main"></main>
+  </div>
+</section>
+
+<!-- Past papers view -->
+<section id="v-past" class="view page" hidden>
+  <div class="back-bar"><button class="back" data-go="hub">← Home</button></div>
+  <h2>Past papers</h2>
+  <p class="hint">Paper 1P (Physics, untiered, 4PH1)</p>
+  <p class="hint">Paper 1P (4PH1). Os papers são da Pearson Edexcel; o botão indica o site de onde abre o PDF.</p>
+  <style>
+    .pp-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+    .pp-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+    .pp-row b { color: var(--fg); }
+    .pp-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pp-btn { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-size: 14px; }
+    .pp-btn:hover { background: var(--accent); color: var(--bg); }
+    .pp-src { font-size: 12px; color: var(--muted); }
+  </style>
+  <div id="pp-list"></div>
+  <script>
+    (function () {
+      var BASE = 'https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/Edexcel-IGCSE/';
+      var SESSIONS = ['June 2025', 'June 2024', 'June 2023', 'January 2023'];
+      var PAPERS = [
+        { code: '4PH1/1P', name: 'Paper 1P', folder: 'New-Spec-Paper-1', sme: 'https://www.savemyexams.com/igcse/physics/edexcel/past-papers/paper-1p' },
+        { code: '4PH1/2P', name: 'Paper 2P', folder: 'New-Spec-Paper-2', sme: 'https://www.savemyexams.com/igcse/physics/edexcel/past-papers/paper-2p' }
+      ];
+      var out = '';
+      PAPERS.forEach(function (p) {
+        out += '<h2 class="pp-h" style="margin-top:28px">' + p.name + ' · exam code ' + p.code + ' · ' + (p.code === '4PH1/1P' ? '110' : '70') + ' marcas · <a href="' + p.sme + '" target="_blank" rel="noopener">ver todos no Save My Exams</a></h2><ul class="pp-list">';
+        SESSIONS.forEach(function (s) {
+          var qp = BASE + p.folder + '/QP/' + encodeURIComponent(s + ' QP') + '.pdf';
+          var ms = BASE + p.folder + '/MS/' + encodeURIComponent(s + ' MS') + '.pdf';
+          var extra = (s === 'June 2025' && p.code === '4PH1/1P')
+            ? '<a class="pp-btn" href="https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Science-(Double-Award)/2017/Exam-materials/4sd0-1p-rms-20250821.pdf" target="_blank" rel="noopener">Mark scheme (Pearson)</a>'
+            : '';
+          var PCODE = { 'June 2025|4PH1/1P': 'P78954A', 'June 2025|4PH1/2P': 'P78955A', 'June 2024|4PH1/1P': 'P75826A', 'June 2024|4PH1/2P': 'P75828A', 'June 2023|4PH1/1P': 'P71955A', 'June 2023|4PH1/2P': 'P71957A', 'January 2023|4PH1/1P': 'P71896A', 'January 2023|4PH1/2P': 'P71898A' };
+          var pc = PCODE[s + '|' + p.code];
+          var exam = pc ? ' · code ' + pc : '';
+          var tag = p.code + ' · ' + s + (pc ? ' · ' + pc : '');
+          out += '<li class="pp-row"><span><b>' + tag + '</b><br><span class="pp-src">' + p.name + ' · ' + (p.code === '4PH1/1P' ? '110' : '70') + ' marks' + exam + ' · PMT</span></span>' +
+                 '<span class="pp-btns"><a class="pp-btn" href="' + qp + '" target="_blank" rel="noopener">QP ' + tag + '</a>' +
+                 '<a class="pp-btn" href="' + ms + '" target="_blank" rel="noopener">MS ' + tag + '</a>' + extra + '</span></li>';
+        });
+        out += '</ul>';
+      });
+      document.getElementById('pp-list').innerHTML = out;
+    })();
+  </script>
+  <p class="hint">Paper 2P segue o mesmo caminho. Os links abrem sites externos.</p>
+</section>
+
+<!-- Weaknesses view: placeholder until answers are tracked -->
+<section id="v-weak" class="view page" hidden>
+  <div class="back-bar"><button class="back" data-go="hub">← Home</button></div>
+  <h2>Weaknesses</h2>
+  <p>No data yet. Answer questions in the Topics section and your weak topics will appear here.</p>
+</section>
+
+<!-- AI marking view: placeholder -->
+<section id="v-ai" class="view page" hidden>
+  <div class="back-bar"><button class="back" data-go="hub">← Home</button></div>
+  <h2>Marking with AI</h2>
+  <p>Coming soon. You will write an answer to a past paper question and get feedback based on the mark scheme.</p>
+</section>
+
+<script src="js/app.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/questions-extra.js"></script>
+<script src="js/questions-more-a.js"></script>
+<script src="js/questions-more-b.js"></script>
+<script src="js/questions-more-c.js"></script>
+<script src="js/fix-marks.js"></script>
+<script src="js/formula-words.js"></script>
+<script src="js/content-extra.js"></script>
+<script src="js/data-forces-elec.js"></script>
+<script src="js/data-waves-energy.js"></script>
+<script src="js/data-solids-mag.js"></script>
+<script src="js/data-rad-astro.js"></script>
+<script src="js/questions-new.js"></script>
+<script src="js/questions-new-2.js"></script>
+<script src="js/remap-keys.js"></script>
+<script>
+  // Hub navigation: show one view at a time.
+  function showView(id) {
+    ['hub', 'v-topics', 'v-past', 'v-weak', 'v-ai'].forEach(function (v) {
+      document.getElementById(v).hidden = (v !== id);
+    });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () { showView(b.getAttribute('data-go')); });
+  });
+  // Topics list: hide it to read full screen, show it again to change topic.
+  (function () {
+    var btn = document.getElementById('navtoggle');
+    var app = document.getElementById('app');
+    btn.addEventListener('click', function () {
+      var hidden = app.classList.toggle('nav-hidden');
+      btn.textContent = hidden ? 'Show topics' : 'Hide topics';
+      btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+    });
+  })();
+  showView('hub');
+  init();
+</script>
+</body>
+</html>

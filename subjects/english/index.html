@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Literature revision</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="row">
+      <div><h1>English Lit · Paper 1</h1><small>Paper 1 Literature · Paper 1 Reading · phrase bank</small></div>
+      <div class="tools">
+        <button class="tbtn" id="recallBtn" aria-pressed="false" title="Blur the answers so you can test yourself">Recall mode</button>
+        <button class="tbtn" id="themeBtn" aria-label="Switch light or dark theme">Theme</button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="poems" aria-selected="true">Poems</button>
+      <button class="tab" role="tab" data-tab="tfa" aria-selected="false">Novel</button>
+      <button class="tab" role="tab" data-tab="litwrite" aria-selected="false">Lit: how to write</button>
+      <button class="tab" role="tab" data-tab="reading" aria-selected="false">Reading paper</button>
+      <button class="tab" role="tab" data-tab="phrases" aria-selected="false">Phrase bank</button>
+    </div>
+  </header>
+
+  <section id="poems" class="panel">
+    <div class="legend" id="legend" aria-label="Colour key"></div>
+    <p class="hint">Tap a coloured phrase to see what it does. Turn on Recall mode to hide the answers, then tap a blurred part to check yourself.</p>
+    <div class="scroller" id="themeBar" aria-label="Filter poems by theme"></div>
+    <div class="scroller" id="poemBar" role="tablist" aria-label="Choose a poem"></div>
+    <div id="poemView"></div>
+  </section>
+
+  <section id="tfa" class="panel hidden">
+    <h2>The story in one picture</h2>
+    <div class="sceneBox">
+      <svg id="village" viewBox="0 0 360 220" data-stage="1" role="img" aria-label="Animated scene of Umuofia changing across the novel">
+        <rect class="sky1" x="0" y="0" width="360" height="220"/>
+        <rect class="sky2" x="0" y="90" width="360" height="70" opacity=".5"/>
+        <circle class="sun" cx="40" cy="34" r="15" fill="#f6c445"/>
+        <rect class="ground" x="0" y="152" width="360" height="68"/>
+        <path d="M0,152 Q90,138 180,150 T360,148 L360,156 L0,156Z" class="ground" opacity=".6"/>
+
+        <g class="umu">
+          <!-- huts -->
+          <g><rect class="hut" x="14" y="126" width="48" height="28"/><polygon class="roof" points="10,126 38,100 66,126"/><rect x="33" y="136" width="10" height="18" fill="#3b2a18"/></g>
+          <g><rect class="hut" x="74" y="126" width="48" height="28"/><polygon class="roof" points="70,126 98,100 126,126"/><rect x="93" y="136" width="10" height="18" fill="#3b2a18"/></g>
+          <g><rect class="hut" x="134" y="126" width="48" height="28"/><polygon class="roof" points="130,126 158,100 186,126"/><rect x="153" y="136" width="10" height="18" fill="#3b2a18"/></g>
+          <g><rect class="hut" x="194" y="126" width="48" height="28"/><polygon class="roof" points="190,126 218,100 246,126"/><rect x="213" y="136" width="10" height="18" fill="#3b2a18"/></g>
+          <!-- yam barn -->
+          <g><rect x="250" y="134" width="22" height="20" fill="#8a6a3a"/><line x1="255" y1="134" x2="255" y2="154" stroke="#3b2a18"/><line x1="261" y1="134" x2="261" y2="154" stroke="#3b2a18"/><line x1="267" y1="134" x2="267" y2="154" stroke="#3b2a18"/></g>
+          <!-- smoke -->
+          <circle class="smoke puff" cx="98" cy="96" r="4"/><circle class="smoke puff p2" cx="98" cy="96" r="4"/><circle class="smoke puff p3" cx="98" cy="96" r="4"/>
+          <circle class="smoke puff p2" cx="218" cy="96" r="4"/><circle class="smoke puff" cx="218" cy="96" r="4"/>
+        </g>
+
+        <g class="crack">
+          <path d="M26,126 l5,9 l-5,8 l4,9"/><path d="M110,126 l-4,9 l5,8"/><path d="M168,126 l5,9 l-4,9"/><path d="M228,126 l-5,10 l5,8"/>
+        </g>
+
+        <!-- villagers gathered -->
+        <g class="gather">
+          <g transform="translate(110,164)"><g class="person b"><circle cx="0" cy="-12" r="4"/><rect x="-3" y="-8" width="6" height="12" rx="2"/></g></g>
+          <g transform="translate(140,168)"><g class="person b2"><circle cx="0" cy="-12" r="4"/><rect x="-3" y="-8" width="6" height="12" rx="2"/></g></g>
+          <g transform="translate(170,164)"><g class="person b"><circle cx="0" cy="-12" r="4"/><rect x="-3" y="-8" width="6" height="12" rx="2"/></g></g>
+          <g transform="translate(200,168)"><g class="person b2"><circle cx="0" cy="-12" r="4"/><rect x="-3" y="-8" width="6" height="12" rx="2"/></g></g>
+          <g transform="translate(155,185)"><g class="person b"><circle cx="0" cy="-12" r="4"/><rect x="-3" y="-8" width="6" height="12" rx="2"/></g></g>
+          <text x="112" y="206" font-size="9" fill="currentColor" style="fill:var(--ink)">The clan gathers · Umuofia</text>
+        </g>
+
+        <!-- exile -->
+        <g class="mbanta">
+          <g><rect class="hut" x="30" y="150" width="34" height="22"/><polygon class="roof" points="26,150 47,132 68,150"/></g>
+          <g><rect class="hut" x="80" y="152" width="34" height="22"/><polygon class="roof" points="76,152 97,134 118,152"/></g>
+        </g>
+        <g class="exiled">
+          <g transform="translate(135,190)"><g class="person b"><circle cx="0" cy="-12" r="4"/><rect x="-3" y="-8" width="6" height="12" rx="2"/></g></g>
+          <text x="20" y="206" font-size="9" style="fill:var(--ink)">Mbanta · 7 years in exile · his mother's land</text>
+        </g>
+
+        <!-- church -->
+        <g class="church">
+          <rect class="church-body" x="290" y="116" width="44" height="38"/>
+          <polygon class="church-body" points="286,116 312,92 338,116"/>
+          <rect x="309" y="138" width="8" height="16" fill="#3b2a18"/>
+          <line x1="312" y1="78" x2="312" y2="94" stroke="#3b2a18" stroke-width="2"/><line x1="306" y1="84" x2="318" y2="84" stroke="#3b2a18" stroke-width="2"/>
+        </g>
+        <!-- court -->
+        <g class="court">
+          <rect x="256" y="132" width="30" height="22" fill="#d8d0c0" stroke="#3b2a18"/>
+          <line x1="271" y1="116" x2="271" y2="132" stroke="#3b2a18" stroke-width="1.5"/>
+          <rect x="271" y="116" width="12" height="7" fill="#c23a3a"/>
+          <text x="240" y="166" font-size="8" style="fill:var(--ink)">court</text>
+        </g>
+        <g class="dark"><rect x="0" y="0" width="360" height="220" fill="#000"/></g>
+        <g class="mourn">
+          <g transform="translate(150,170)"><g class="person"><circle cx="0" cy="-12" r="4" fill="#f2e8d4"/><rect x="-3" y="-8" width="6" height="12" rx="2" fill="#f2e8d4"/></g></g>
+          <text x="100" y="206" font-size="9" fill="#f2e8d4">Okonkwo alone · the clan will not fight</text>
+        </g>
+      </svg>
+      <div class="caption" id="villageCaption" aria-live="polite"></div>
+    </div>
+    <div class="stagebar" id="stageBar"></div>
+
+    <h2>Key ideas that earn marks</h2>
+    <div class="card"><ul class="tight" id="tfaIdeas"></ul></div>
+
+    <h2>Chapter summaries</h2>
+    <p class="hint">Tap a theme to highlight the chapters that matter for it. Seven themes, from your teacher's slides.</p>
+    <div class="scroller" id="tfaThemeBar"></div>
+    <div id="chapters"></div>
+
+    <h2>Themes and where to find them</h2>
+    <div id="tfaThemes"></div>
+
+    <h2>Characters</h2>
+    <div class="card"><table class="tbl" id="chars"></table></div>
+
+    <h2>Short key phrases</h2>
+    <div class="warn">These are only very short fragments. Check each against your own copy of the book and highlight them there.</div>
+    <div id="quotes"></div>
+    <div class="card">
+      <h3>Add your own quotes</h3>
+      <div id="tfaSlots"></div>
+    </div>
+
+    <h2>How to answer (your teacher's method)</h2>
+    <div class="card"><table class="tbl" id="method"></table></div>
+
+    <h2>Model answers</h2>
+    <div class="card model rc" id="modelNovel"></div>
+    <div class="card model rc" id="modelExtract"></div>
+  </section>
+
+  <section id="litwrite" class="panel hidden">
+    <div id="litMethod"></div>
+    <h2>Which poems go with which theme</h2>
+    <div class="card"><table class="tbl" id="themeMap"></table></div>
+  </section>
+
+  <section id="reading" class="panel hidden">
+    <p class="small" style="margin-top:14px">English Language Paper 1: Reading (trial: Questions 1 and 2, 1 hour).</p>
+    <div id="langMethod"></div>
+  </section>
+
+  <section id="phrases" class="panel hidden">
+    <h2>Universal phrase bank</h2>
+    <p class="hint">Phrases that work in almost any answer: poems, the novel, and the reading paper. Learn a few from each group. Use the search box to find one.</p>
+    <input type="text" id="phraseSearch" placeholder="Search phrases (try: suggests, tone, contrast)" aria-label="Search phrases">
+    <div id="phraseList"></div>
+  </section>
+
+  <footer>Blake and Behn are shown in full (public domain). For the other five, paste your own copy and the page will colour in my annotations where the phrases match. Check every quote against your own copies. The reading-paper numbers are from your school’s outline.</footer>
+</div>
+<script src="data.js"></script>
+<script src="tfa.js"></script>
+<script src="lit.js"></script>
+<script src="lang.js"></script>
+<script src="phrases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

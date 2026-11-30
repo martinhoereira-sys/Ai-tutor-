@@ -1,0 +1,235 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Paper 1 History Quiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root {
+  /* Layout: one column of question cards, tuned for a phone and a laptop */
+  --bg: #f6f4ef;
+  --card: #ffffff;
+  --fg: #1d1b18;
+  --muted: #6b655c;
+  --accent: #1f5f8b;
+  --good: #2e7d4f;
+  --bad: #b23a3a;
+  --line: #ddd8ce;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #181714; --card: #242219; --fg: #f1ede4; --muted: #a8a193;
+    --accent: #8cc0e6; --good: #6fc08f; --bad: #f08a8a; --line: #3a372e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #181714; --card: #242219; --fg: #f1ede4; --muted: #a8a193;
+  --accent: #8cc0e6; --good: #6fc08f; --bad: #f08a8a; --line: #3a372e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+main { max-width: 680px; margin: 0 auto; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+.score { font-weight: 600; margin-right: auto; font-variant-numeric: tabular-nums; }
+button {
+  font: inherit; cursor: pointer; border-radius: 8px; padding: 8px 14px;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--bg);
+}
+button.ghost { background: transparent; color: var(--accent); }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px; margin-bottom: 14px;
+}
+.tag { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.q { font-weight: 600; margin: 4px 0 10px; text-wrap: balance; }
+label.opt {
+  display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 8px; margin: 6px 0; cursor: pointer;
+}
+label.opt input { margin-top: 4px; accent-color: var(--accent); }
+textarea {
+  width: 100%; min-height: 110px; font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px;
+}
+.feedback { margin-top: 10px; padding: 10px 12px; border-radius: 8px; border-left: 4px solid var(--line); }
+.feedback.ok { border-left-color: var(--good); }
+.feedback.no { border-left-color: var(--bad); }
+.feedback ul { margin: 6px 0 0 18px; padding: 0; }
+.hidden { display: none !important; }
+.model { white-space: pre-wrap; }
+</style>
+
+<main>
+  <div class="tag">IGCSE History 0470 · Paper 1 revision</div>
+  <h1>Paper 1 Quiz: League, Hitler and Weimar</h1>
+  <p class="sub">Read each question. Choose or write your answer, then press Check. Do it twice: the second run is where memory sticks.</p>
+
+  <div class="bar">
+    <div class="score" id="score">Score: 0 / 0</div>
+    <button class="ghost" id="retry">Retry wrong ones</button>
+    <button class="ghost" id="reset">Start again</button>
+  </div>
+
+  <div id="list"></div>
+</main>
+
+<script>
+const Q = [
+  { type: "single", q: "The League's Slavery Commission was set up in:", opts: ["1919", "1923", "1926", "1935"], ans: 2,
+    exp: "It was set up in 1926 to investigate slavery and forced labour." },
+  { type: "single", q: "Germany announced its withdrawal from the League of Nations in:", opts: ["1931", "1933", "1935", "1938"], ans: 1,
+    exp: "Germany left in October 1933, along with the Disarmament Conference." },
+  { type: "single", q: "Italy invaded Abyssinia in:", opts: ["1933", "1935", "1936", "1938"], ans: 1,
+    exp: "The invasion began in October 1935. Italy conquered the country by May 1936." },
+  { type: "single", q: "The Munich Conference took place in:", opts: ["March 1938", "September 1938", "August 1939", "September 1939"], ans: 1,
+    exp: "The conference met on 29–30 September 1938. Czechoslovakia was not invited." },
+  { type: "single", q: "The Nazi–Soviet Pact was signed on:", opts: ["23 August 1939", "1 September 1939", "17 September 1939", "3 September 1939"], ans: 0,
+    exp: "It was signed on 23 August 1939. Germany invaded Poland on 1 September, and the USSR invaded eastern Poland on 17 September." },
+  { type: "single", q: "Hitler remilitarised the Rhineland in:", opts: ["1934", "1935", "1936", "1938"], ans: 2,
+    exp: "The Rhineland was remilitarised in March 1936." },
+  { type: "single", q: "The Spartacist Uprising took place in:", opts: ["November 1918", "January 1919", "January 1923", "November 1923"], ans: 1,
+    exp: "It took place in January 1919. The Freikorps crushed it." },
+  { type: "single", q: "Stresemann's Locarno Treaties were signed in:", opts: ["1923", "1924", "1925", "1929"], ans: 2,
+    exp: "The Locarno Treaties were signed in 1925. Germany accepted its western borders." },
+  { type: "single", q: "The Reichstag Fire took place on:", opts: ["27 February 1933", "23 March 1933", "30 January 1933", "2 August 1934"], ans: 0,
+    exp: "It was on 27 February 1933. The Decree for the Protection of People and State followed on 28 February." },
+  { type: "single", q: "The Enabling Act was passed on:", opts: ["28 February 1933", "23 March 1933", "June 1934", "15 September 1935"], ans: 1,
+    exp: "It was passed on 23 March 1933. It let Hitler make laws for four years without the Reichstag." },
+  { type: "single", q: "The Night of the Long Knives took place in:", opts: ["March 1933", "June 1934", "August 1934", "1935"], ans: 1,
+    exp: "It took place in June 1934. Hitler killed Röhm and other SA leaders. Hindenburg died in August 1934." },
+
+  { type: "multi", q: "Which TWO were reasons for appeasement?", opts: ["Fear of communism", "A belief that Versailles had been unfair to Germany", "Germany's naval agreement with Britain", "The Nazi–Soviet Pact"], ans: [0, 1],
+    exp: "Fear of communism and belief in Versailles's unfairness were both reasons. The naval agreement (1935) and the Pact (1939) were later events." },
+  { type: "multi", q: "Which TWO were permanent members of the League Council in the 1920s?", opts: ["Britain", "France", "USA", "Soviet Union"], ans: [0, 1],
+    exp: "Britain and France were permanent members. The USA never joined, and the USSR joined only in 1934." },
+  { type: "multi", q: "Which TWO were effects of the hyperinflation of 1923?", opts: ["People lost their savings", "Debtors benefited", "Wages rose faster than prices", "The Rentenmark became worthless"], ans: [0, 1],
+    exp: "Savings were wiped out, and debtors benefited. Wages did not keep up with prices, and the Rentenmark was introduced to stabilise the currency." },
+  { type: "multi", q: "Which TWO were terms of the Treaty of Versailles for Germany?", opts: ["Reparations of 132 billion gold marks", "The Saar placed under League control for 15 years", "Germany joined the League of Nations", "The Rhineland remained fully German"], ans: [0, 1],
+    exp: "Reparations and the Saar's League control were both terms. Germany joined the League only in 1926, and the Rhineland was demilitarised, not left fully German." },
+
+  { type: "single", q: "Which statement about the League's Abyssinia sanctions is correct?", opts: ["Oil was banned", "Italy conquered Abyssinia in 1934", "All members, including the USA, enforced them", "None of these"], ans: 3,
+    exp: "Oil was excluded from the sanctions. Italy conquered Abyssinia in 1936. The USA was not a League member." },
+  { type: "single", q: "Which of these were causes of the Ruhr occupation in January 1923?", opts: ["Germany defaulted on coal deliveries", "Germany was late with reparations payments", "France wanted coal and steel", "All of the above"], ans: 3,
+    exp: "All three were causes. France and Belgium occupied the Ruhr after the coal default and missed reparations, and France wanted the industrial output." },
+
+  { type: "write", q: "Describe what happened in the Corfu dispute of 1923. [4 marks]", marks: 4,
+    model: "• Tellini, an Italian commissioner, was murdered on the Greek–Albanian border in August 1923.\n• Mussolini bombarded and occupied Corfu in September 1923.\n• Greece appealed to the League of Nations.\n• The Conference of Ambassadors decided the dispute: Greece paid compensation and Italy withdrew." },
+  { type: "write", q: "Describe the terms of the Nazi–Soviet Pact. [4 marks]", marks: 4,
+    model: "• Signed on 23 August 1939.\n• A non-aggression pact: the two countries would not attack each other.\n• A secret protocol divided Eastern Europe, including Poland, between Germany and the USSR.\n• The public pact hid the secret agreement." },
+  { type: "write", q: "Describe the events of the Reichstag Fire of February 1933. [4 marks]", marks: 4,
+    model: "• The Reichstag building was set on fire on 27 February 1933.\n• Marinus van der Lubbe was arrested at the scene.\n• The Nazis blamed the Communists.\n• The Decree for the Protection of People and State (28 February) suspended civil liberties, and Communist deputies were arrested." }
+];
+
+let state = Q.map(() => ({ answered: false, correct: false, selected: null }));
+let view = Q.map((_, i) => i);
+const list = document.getElementById("list");
+const scoreEl = document.getElementById("score");
+
+function isCorrect(i, sel) {
+  const item = Q[i];
+  if (item.type === "single") return sel === item.ans;
+  if (item.type === "multi") {
+    const want = item.ans.slice().sort().join(",");
+    return sel && sel.slice().sort().join(",") === want;
+  }
+  return null;
+}
+
+function render() {
+  list.innerHTML = "";
+  view.forEach((i, n) => {
+    const item = Q[i];
+    const card = document.createElement("section");
+    card.className = "card";
+    const tagText = item.type === "single" ? "Choose one" : item.type === "multi" ? "Choose two" : "Write your answer";
+    let body = `<div class="tag">Question ${n + 1} · ${tagText}</div><p class="q">${item.q}</p>`;
+    if (item.type === "write") {
+      body += `<textarea id="a${i}" placeholder="Write four facts, with dates"></textarea>`;
+    } else {
+      const input = item.type === "single" ? "radio" : "checkbox";
+      item.opts.forEach((o, k) => {
+        body += `<label class="opt"><input type="${input}" name="q${i}" value="${k}"><span>${o}</span></label>`;
+      });
+    }
+    body += `<div><button data-check="${i}">Check</button></div>`;
+    body += `<div class="feedback hidden" id="f${i}"></div>`;
+    card.innerHTML = body;
+    list.appendChild(card);
+  });
+  list.querySelectorAll("[data-check]").forEach(b => b.addEventListener("click", () => check(+b.dataset.check)));
+  updateScore();
+}
+
+function check(i) {
+  const item = Q[i];
+  const fb = document.getElementById("f" + i);
+  fb.classList.remove("hidden", "ok", "no");
+  if (item.type === "write") {
+    const text = document.getElementById("a" + i).value.trim();
+    fb.classList.add("ok");
+    fb.innerHTML = `<strong>Model answer (${item.marks} marks)</strong><div class="model">${item.model}</div><p>Compare your answer with the model. Mark yourself: count the facts you have that match. Only 1 mark per correct fact, up to ${item.marks}.</p>`;
+    state[i].answered = true;
+    state[i].correct = text.length > 0;
+    state[i].selected = text;
+    updateScore();
+    return;
+  }
+  let sel;
+  if (item.type === "single") {
+    const r = document.querySelector(`input[name="q${i}"]:checked`);
+    if (!r) return;
+    sel = +r.value;
+  } else {
+    sel = [...document.querySelectorAll(`input[name="q${i}"]:checked`)].map(x => +x.value);
+    if (sel.length !== item.ans.length) {
+      fb.classList.add("no");
+      fb.innerHTML = `Select exactly ${item.ans.length} answers.`;
+      return;
+    }
+  }
+  const ok = isCorrect(i, sel);
+  state[i].answered = true;
+  state[i].correct = ok;
+  state[i].selected = sel;
+  fb.classList.add(ok ? "ok" : "no");
+  const answerText = item.type === "single"
+    ? item.opts[item.ans]
+    : item.ans.map(k => item.opts[k]).join(" and ");
+  fb.innerHTML = `<strong>${ok ? "Correct." : "Not quite."}</strong> Correct answer: ${answerText}.<br>${item.exp}`;
+  updateScore();
+}
+
+function updateScore() {
+  const done = state.filter(s => s.answered).length;
+  const right = state.filter(s => s.answered && s.correct).length;
+  const scoredItems = Q.filter(q => q.type !== "write").length;
+  const scoredDone = state.filter((s, i) => s.answered && Q[i].type !== "write").length;
+  const scoredRight = state.filter((s, i) => s.answered && s.correct && Q[i].type !== "write").length;
+  scoreEl.textContent = `Score: ${scoredRight} / ${scoredItems} (answered ${done} of ${Q.length})`;
+}
+
+document.getElementById("reset").addEventListener("click", () => {
+  state = Q.map(() => ({ answered: false, correct: false, selected: null }));
+  view = Q.map((_, i) => i);
+  render();
+});
+
+document.getElementById("retry").addEventListener("click", () => {
+  view = Q.map((_, i) => i).filter(i => !(state[i].answered && state[i].correct));
+  state = state.map((s, i) => view.includes(i) ? { answered: false, correct: false, selected: null } : s);
+  render();
+});
+
+render();
+</script>
+
+</body></html>

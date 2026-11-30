@@ -1,0 +1,24 @@
+/* Home hub, subtopic home cards and simple page views.
+   Uses the same dark palette as style.css (--bg, --panel, --fg, --muted, --accent, --line). */
+.hub, .page { max-width: 760px; margin: 0 auto; padding: 28px 18px 48px; }
+.hub h1, .page h2 { margin: 0 0 6px; }
+.hub .hint, .page .hint { color: var(--muted); margin: 0 0 18px; }
+.hub-grid, .sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media (max-width: 560px) { .hub-grid, .sub-grid { grid-template-columns: 1fr; } }
+.hub-card, .sub-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  text-align: left; padding: 18px; min-height: 110px; cursor: pointer;
+  background: var(--panel); color: var(--fg);
+  border: 1px solid var(--line); border-radius: 14px; font: inherit;
+}
+.hub-card:hover, .sub-card:hover { border-color: var(--accent); }
+.hub-card b, .sub-card b { font-size: 17px; color: var(--accent); }
+.hub-card span, .sub-card span { font-size: 13px; color: var(--muted); }
+.hub-card.soon { opacity: .7; }
+.hub-card:focus-visible, .sub-card:focus-visible, .back:focus-visible, .back-bar button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.back-bar { padding: 10px 14px 0; }
+.back { margin-bottom: 10px; }
+.page .links { padding-left: 18px; line-height: 1.9; }
+.todo { font-size: 12px; color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 1px 6px; }

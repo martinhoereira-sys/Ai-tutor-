@@ -1,0 +1,639 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Physics Concepts Explained</title>
+<style>
+:root{color-scheme:dark;--bg:#0F1A2E;--panel:#162440;--panel2:#1d2f52;--fg:#ffffff;--muted:#a9b8d6;--accent:#5fd3ff;--ok:#7be0a4;--warn:#ffd166;--line:#2a3d63}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:40px}
+main{max-width:860px;margin:0 auto}
+h1{font-size:1.5rem;margin:6px 0 4px;text-wrap:balance}
+h2{font-size:1.25rem;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 12px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.toc a{background:var(--panel2);color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+section.topic{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 22px;min-width:0}
+.card{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 12px;min-width:0}
+.lbl{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.real{background:#0b1528;border-left:4px solid var(--warn);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.real b{color:var(--warn)}
+.legend{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 4px}
+.legend td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.legend td:first-child{font-weight:800;color:var(--accent);white-space:nowrap;width:1%}
+.steps .st{opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease;margin:0 0 10px;padding:8px 10px;border-left:3px solid var(--line);background:#0b1528;border-radius:8px}
+.steps .st.on{opacity:1;transform:none;border-left-color:var(--accent)}
+.steps .st b{color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.btn{background:var(--accent);color:#0F1A2E;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+ul.rem{margin:0;padding-left:20px}
+ul.rem li{margin:0 0 6px}
+.badge{display:inline-block;background:var(--warn);color:#0F1A2E;border-radius:999px;font-weight:800;font-size:12px;padding:2px 10px;margin-bottom:6px}
+.ms{background:#0b1528;border-radius:10px;padding:10px 12px;margin-top:8px}
+.ms ul{margin:0 0 8px;padding-left:18px}
+.ms li{color:var(--ok)}
+svg{width:100%;max-width:520px;height:auto;display:block;margin:6px auto;background:#0b1528;border-radius:10px}
+svg text{font-family:system-ui,sans-serif}
+.anim-ray{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.4s ease forwards}
+.anim-ray2{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.4s ease 1.2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ctrl label{display:grid;gap:4px;font-size:14px;margin:0 0 8px}
+.ctrl input[type=range]{width:100%;accent-color:var(--accent)}
+.out{background:#0b1528;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
+.out b{color:var(--ok)}
+.calc{background:#0b1528;border-radius:10px;padding:10px 12px;font-size:15px;overflow-wrap:anywhere}
+.calc b{color:var(--ok)}
+@media (max-width:600px){section.topic{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="sub">IGCSE Physics: concepts from June 2024 Paper 1P, explained with real examples</div>
+  <h1>Physics Concepts Explained</h1>
+  <p class="sub">Each section: a real situation, a diagram with moving parts, a legend that says what every letter means, the answer step by step, a short list to remember, and a new practice question with its mark scheme.</p>
+  <nav class="toc">
+    <a href="#refr">1. Refraction</a>
+    <a href="#hooke">2. Springs</a>
+    <a href="#circ">3. Parallel circuits</a>
+    <a href="#gas">4. Gas pressure</a>
+    <a href="#vel">5. Terminal velocity</a>
+    <a href="#ir">6. Infrared and light speed</a>
+    <a href="#tir">7. Total internal reflection</a>
+    <a href="#waves">8. Wave properties</a>
+  </nav>
+
+  <!-- 1 REFRACTION -->
+  <section class="topic" id="refr">
+    <div class="badge">Refraction</div>
+    <h2>A laser pointer in a swimming pool</h2>
+    <div class="real"><b>Real situation:</b> a laser pointer shines from the air at the side of a swimming pool onto the water surface. The beam bends when it enters the water, so the spot on the pool floor is not where you would expect if it went straight.</div>
+    <div class="lbl">Diagram (the dots are light particles, moving along the beam)</div>
+    <svg viewBox="0 0 400 260" role="img" aria-label="Light ray bending as it enters water">
+      <rect x="0" y="130" width="400" height="130" fill="#1b4f7a" fill-opacity=".45"/>
+      <text x="12" y="30" fill="#a9b8d6" font-size="13">air</text>
+      <text x="12" y="250" fill="#a9b8d6" font-size="13">water</text>
+      <line x1="0" y1="130" x2="400" y2="130" stroke="#fff" stroke-width="2"/>
+      <line x1="200" y1="30" x2="200" y2="230" stroke="#a9b8d6" stroke-dasharray="6 6"/>
+      <text x="206" y="50" fill="#a9b8d6" font-size="12">normal</text>
+      <path d="M70 40 L200 130" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="3 4" opacity=".6"/>
+      <path d="M200 130 L255 230" fill="none" stroke="#5fd3ff" stroke-width="2" stroke-dasharray="3 4" opacity=".6"/>
+      <circle r="5" fill="#ffd166"><animateMotion dur="2.4s" repeatCount="indefinite" path="M70 40 L200 130 L255 230"/></circle>
+      <text x="60" y="28" fill="#ffd166" font-size="12">laser beam</text>
+      <text x="258" y="200" fill="#5fd3ff" font-size="12">bends towards normal</text>
+      <path d="M200 92 A38 38 0 0 0 166 102" fill="none" stroke="#fff" stroke-width="1.5"/>
+      <text x="150" y="112" fill="#fff" font-size="12">i = 36°</text>
+      <path d="M200 168 A38 38 0 0 1 222 200" fill="none" stroke="#fff" stroke-width="1.5"/>
+      <text x="228" y="186" fill="#fff" font-size="12">r = 26°</text>
+    </svg>
+    <div class="lbl">Letters explained</div>
+    <table class="legend">
+      <tr><td>i</td><td>angle of incidence: the angle between the incoming beam (in air) and the normal, in degrees. Here i = 36°.</td></tr>
+      <tr><td>r</td><td>angle of refraction: the angle between the bent beam (in water) and the normal, in degrees.</td></tr>
+      <tr><td>n</td><td>refractive index of water = 1.33 (no unit). It means light travels 1.33 times slower in water than in air.</td></tr>
+    </table>
+    <div class="lbl">Answer, step by step (press Play)</div>
+    <div class="row"><button class="btn" data-play="refr">Play</button><button class="btn ghost" data-all="refr">Show all</button></div>
+    <div class="steps" data-steps="refr">
+      <p class="st"><b>1. Draw the normal first.</b> It is the dashed line at 90° to the water surface. All angles are measured from it.</p>
+      <p class="st"><b>2. Write the formula:</b> sin r = sin i ÷ n. In words: the sine of the bent angle equals the sine of the incoming angle, divided by the refractive index.</p>
+      <p class="calc"><b>3. Put in the numbers:</b> sin r = sin 36° ÷ 1.33 = 0.588 ÷ 1.33 = <b>0.442</b></p>
+      <p class="st"><b>4. Find the angle:</b> r = sin⁻¹(0.442) = <b>26°</b>. The beam bends towards the normal because it slows down in water.</p>
+    </div>
+    <div class="card"><div class="lbl">Interactive: change the laser angle</div>
+      <div class="ctrl"><label>Angle of incidence i: <b id="ri-v">36</b>°<input type="range" id="ri" min="0" max="80" step="1" value="36"></label></div>
+      <div class="out" id="ri-o"></div>
+    </div>
+    <div class="card"><div class="lbl">Remember</div>
+      <ul class="rem">
+        <li>Angles are always measured from the <b>normal</b>, never from the surface.</li>
+        <li>Going into water (denser), the beam bends towards the normal, so r is smaller than i.</li>
+        <li>The frequency of light does not change when it refracts. Its speed and wavelength do.</li>
+      </ul>
+    </div>
+    <div class="card"><div class="lbl">Practice question (new)</div>
+      <p>A torch shines into a block of Perspex (n = 1.49) at an angle of incidence of 50°. Calculate the angle of refraction.</p>
+      <button class="btn ghost" data-ms="1">Show mark scheme</button>
+      <div class="ms" hidden><ul><li>✓ sin r = sin 50° ÷ 1.49</li><li>✓ sin r = 0.766 ÷ 1.49 = 0.514</li><li>✓ r ≈ 31°</li></ul><p>r ≈ <b>31°</b>, measured from the normal.</p></div>
+    </div>
+  </section>
+
+  <!-- 2 HOOKE -->
+  <section class="topic" id="hooke">
+    <div class="badge">Forces</div>
+    <h2>A spring in a kitchen scale</h2>
+    <div class="real"><b>Real situation:</b> you hang a 200 g bag of flour on a spring in a kitchen scale. The spring stretches by 4.0 cm. If you hang a heavier bag, it stretches further, in proportion, until the spring is pushed past its limit.</div>
+    <div class="lbl">Diagram (the mass bobs up and down as the spring stretches)</div>
+    <svg viewBox="0 0 400 240" role="img" aria-label="Spring with a hanging mass that moves up and down">
+      <rect x="150" y="10" width="100" height="14" fill="#a9b8d6"/>
+      <line x1="200" y1="24" x2="200" y2="110" stroke="#5fd3ff" stroke-width="3" stroke-dasharray="6 4">
+        <animate attributeName="y2" values="110;130;110" dur="2.4s" repeatCount="indefinite"/>
+      </line>
+      <rect x="170" y="110" width="60" height="40" rx="6" fill="#ffd166">
+        <animate attributeName="y" values="110;130;110" dur="2.4s" repeatCount="indefinite"/>
+      </rect>
+      <text x="240" y="132" fill="#ffd166" font-size="13">2.0 N (bag of flour)</text>
+      <line x1="60" y1="24" x2="60" y2="150" stroke="#a9b8d6"/>
+      <text x="16" y="200" fill="#a9b8d6" font-size="12">x = 4.0 cm</text>
+      <text x="16" y="222" fill="#a9b8d6" font-size="12">(extension)</text>
+    </svg>
+    <div class="lbl">Graph: force against extension (the green dot moves along the line as the spring stretches)</div>
+    <svg viewBox="0 0 400 250" role="img" aria-label="Force extension graph: straight line through origin, gradient triangle, moving point">
+      <line x1="50" y1="200" x2="380" y2="200" stroke="#a9b8d6"/>
+      <line x1="50" y1="200" x2="50" y2="20" stroke="#a9b8d6"/>
+      <g fill="#a9b8d6" font-size="11">
+        <text x="126" y="216">2</text><text x="206" y="216">4</text><text x="286" y="216">6</text><text x="366" y="216">8</text>
+        <text x="34" y="164">1</text><text x="34" y="124">2</text><text x="34" y="84">3</text><text x="34" y="44">4</text>
+      </g>
+      <text x="200" y="240" fill="#a9b8d6" font-size="12">extension x (cm)</text>
+      <text x="6" y="14" fill="#a9b8d6" font-size="12">F (N)</text>
+      <line x1="50" y1="200" x2="370" y2="40" stroke="#5fd3ff" stroke-width="3"/>
+      <polygon points="50,200 210,200 210,120" fill="#ffd166" fill-opacity=".2" stroke="#ffd166" stroke-dasharray="4 3"/>
+      <text x="92" y="190" fill="#ffd166" font-size="11">Δx = 4 cm</text>
+      <text x="216" y="164" fill="#ffd166" font-size="11">ΔF = 2 N</text>
+      <text x="240" y="70" fill="#5fd3ff" font-size="12">gradient = k = 50 N/m</text>
+      <circle r="6" fill="#7be0a4"><animateMotion dur="4.8s" repeatCount="indefinite" path="M50 200 L370 40"/></circle>
+    </svg>
+    <div class="lbl">Letters explained</div>
+    <table class="legend">
+      <tr><td>F</td><td>force on the spring, here the weight of the flour: F = 2.0 N (weight = mass × 10 N/kg, so 0.20 kg × 10 = 2.0 N).</td></tr>
+      <tr><td>x</td><td>extension: how much longer the spring is than its natural length. 4.0 cm must be converted to 0.040 m.</td></tr>
+      <tr><td>k</td><td>spring constant, in N/m: how stiff the spring is. It is the gradient of the force–extension graph.</td></tr>
+    </table>
+    <div class="lbl">Answer, step by step (press Play)</div>
+    <div class="row"><button class="btn" data-play="hooke">Play</button><button class="btn ghost" data-all="hooke">Show all</button></div>
+    <div class="steps" data-steps="hooke">
+      <p class="st"><b>1. Hooke’s law:</b> F = k × x. The force is directly proportional to the extension, up to the limit of proportionality.</p>
+      <p class="st"><b>2. Rearrange to find k:</b> k = F ÷ x.</p>
+      <p class="calc"><b>3. Substitute:</b> k = 2.0 N ÷ 0.040 m = <b>50 N/m</b>.</p>
+      <p class="st"><b>4. Check on a graph:</b> plotting F against x gives a straight line through the origin, and its gradient is k.</p>
+      <p class="st"><b>5. Past the limit of proportionality</b> the line curves and the spring no longer goes back to its original length.</p>
+    </div>
+    <div class="card"><div class="lbl">Interactive: heavier bags</div>
+      <div class="ctrl"><label>Force F (weight of bag): <b id="hk-f">2.0</b> N<input type="range" id="hk" min="0.5" max="5" step="0.5" value="2"></label></div>
+      <div class="out" id="hk-o"></div>
+    </div>
+    <div class="card"><div class="lbl">Remember</div>
+      <ul class="rem">
+        <li>Extension is how much the spring has stretched from its natural length.</li>
+        <li>Change cm to m before using k = F ÷ x, so that k comes out in N/m.</li>
+        <li>After the limit of proportionality, Hooke’s law no longer applies.</li>
+      </ul>
+    </div>
+    <div class="card"><div class="lbl">Practice question (new): complete the graph</div>
+      <p>A student hangs masses on a spring and records:</p>
+      <table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:14px">
+        <tr><td style="border:1px solid var(--line);padding:6px">Extension x (cm)</td><td style="border:1px solid var(--line);padding:6px">0</td><td style="border:1px solid var(--line);padding:6px">2.0</td><td style="border:1px solid var(--line);padding:6px">4.0</td><td style="border:1px solid var(--line);padding:6px">6.0</td><td style="border:1px solid var(--line);padding:6px">8.0</td></tr>
+        <tr><td style="border:1px solid var(--line);padding:6px">Force F (N)</td><td style="border:1px solid var(--line);padding:6px">0</td><td style="border:1px solid var(--line);padding:6px">1.0</td><td style="border:1px solid var(--line);padding:6px">2.0</td><td style="border:1px solid var(--line);padding:6px">3.0</td><td style="border:1px solid var(--line);padding:6px">4.0</td></tr>
+      </table>
+      <p>(a) Plot F against x and draw the best-fit line. (b) Use the gradient to find k.</p>
+      <button class="btn ghost" data-ms="2">Show mark scheme</button>
+      <div class="ms" hidden><ul><li>✓ All five points plotted within half a small square</li><li>✓ Straight line through the origin</li><li>✓ Gradient from a large triangle on the line</li><li>✓ k = 50 N/m (accept 48–52 N/m)</li></ul>
+      <svg viewBox="0 0 400 240" role="img" aria-label="Completed force extension graph"><line x1="50" y1="200" x2="380" y2="200" stroke="#a9b8d6"/><line x1="50" y1="200" x2="50" y2="20" stroke="#a9b8d6"/><text x="200" y="230" fill="#a9b8d6" font-size="12">extension x (cm)</text><text x="4" y="16" fill="#a9b8d6" font-size="12">F (N)</text><line x1="50" y1="200" x2="330" y2="40" stroke="#7be0a4" stroke-width="3"/><circle cx="50" cy="200" r="4" fill="#7be0a4"/><circle cx="130" cy="164" r="4" fill="#7be0a4"/><circle cx="210" cy="128" r="4" fill="#7be0a4"/><circle cx="290" cy="92" r="4" fill="#7be0a4"/><circle cx="330" cy="72" r="4" fill="#7be0a4"/></svg>
+      <p><b>Gradient</b> = 4.0 N ÷ 0.080 m = <b>50 N/m</b>.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 CIRCUITS -->
+  <section class="topic" id="circ">
+    <div class="badge">Electricity</div>
+    <h2>Two lamps in a living room</h2>
+    <div class="real"><b>Real situation:</b> the lamps in a house are wired in parallel. Each lamp is on its own branch, so switching one off does not switch the others off. Each branch gets the full mains voltage.</div>
+    <div class="lbl">Diagram (the yellow dots are electrons moving round the circuit)</div>
+    <svg viewBox="0 0 400 230" role="img" aria-label="Two lamps in parallel with electrons moving round the circuit">
+      <path id="loop" d="M40 40 H360 V190 H40 Z" fill="none" stroke="#a9b8d6" stroke-width="2"/>
+      <path id="brA" d="M130 40 V190" fill="none" stroke="#a9b8d6" stroke-width="2"/>
+      <path id="brB" d="M270 40 V190" fill="none" stroke="#a9b8d6" stroke-width="2"/>
+      <rect x="20" y="95" width="16" height="40" fill="#ffd166"/><text x="10" y="150" fill="#ffd166" font-size="11">230 V</text>
+      <circle cx="130" cy="115" r="14" fill="none" stroke="#5fd3ff" stroke-width="2"/><text x="100" y="75" fill="#5fd3ff" font-size="12">lamp A</text>
+      <circle cx="270" cy="115" r="14" fill="none" stroke="#5fd3ff" stroke-width="2"/><text x="290" y="75" fill="#5fd3ff" font-size="12">lamp B</text>
+      <text x="40" y="218" fill="#a9b8d6" font-size="12">I<tspan font-size="9" dy="3">A</tspan> = 0.40 A   I<tspan font-size="9" dy="3">B</tspan> = 0.25 A</text>
+      <circle r="4" fill="#ffd166"><animateMotion dur="5s" repeatCount="indefinite" path="M40 40 H360 V190 H40 Z"/></circle>
+      <circle r="4" fill="#ffd166"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="M40 40 H360 V190 H40 Z"/></circle>
+      <circle r="4" fill="#ffd166"><animateMotion dur="2.5s" repeatCount="indefinite" path="M130 40 V190"/></circle>
+      <circle r="4" fill="#ffd166"><animateMotion dur="2.5s" repeatCount="indefinite" path="M270 40 V190"/></circle>
+    </svg>
+    <div class="lbl">Letters explained</div>
+    <table class="legend">
+      <tr><td>I</td><td>current: the flow of charge, in amperes (A). Here the current in lamp A is I<sub>A</sub> = 0.40 A and in lamp B is I<sub>B</sub> = 0.25 A.</td></tr>
+      <tr><td>I<sub>total</sub></td><td>total current leaving the supply, in A.</td></tr>
+      <tr><td>V</td><td>voltage across each lamp: 230 V, the same for both branches in parallel.</td></tr>
+    </table>
+    <div class="lbl">Answer, step by step (press Play)</div>
+    <div class="row"><button class="btn" data-play="circ">Play</button><button class="btn ghost" data-all="circ">Show all</button></div>
+    <div class="steps" data-steps="circ">
+      <p class="st"><b>1. Parallel = separate branches.</b> The current splits at the junction, one part through each lamp, and the parts join again after the lamps.</p>
+      <p class="st"><b>2. Each lamp has the full 230 V</b> across it, so each lamp is as bright as it should be.</p>
+      <p class="st"><b>3. The current from the supply</b> is the sum of the branch currents, because charge is not lost.</p>
+      <p class="calc"><b>4. Calculate:</b> I<sub>total</sub> = I<sub>A</sub> + I<sub>B</sub> = 0.40 A + 0.25 A = <b>0.65 A</b></p>
+      <p class="st"><b>5. Remember:</b> the electrons are the charge carriers. Voltage is the energy each coulomb of charge gives to the lamp.</p>
+    </div>
+    <div class="card"><div class="lbl">Interactive: add or remove a lamp</div>
+      <div class="ctrl"><label>Lamp A current I<sub>A</sub>: <b id="c1-v">0.40</b> A<input type="range" id="c1" min="0.05" max="0.6" step="0.01" value="0.40"></label>
+      <label>Lamp B current I<sub>B</sub>: <b id="c2-v">0.25</b> A<input type="range" id="c2" min="0.05" max="0.6" step="0.01" value="0.25"></label></div>
+      <div class="out" id="c-o"></div>
+    </div>
+    <div class="card"><div class="lbl">Remember</div>
+      <ul class="rem">
+        <li>In parallel: the same voltage across each branch, and the branch currents add up.</li>
+        <li>Voltage is energy per unit charge (joules per coulomb), not the charge itself.</li>
+        <li>Convert mA to A by dividing by 1000 before adding (for example 250 mA = 0.25 A).</li>
+      </ul>
+    </div>
+    <div class="card"><div class="lbl">Practice question (new)</div>
+      <p>A lamp takes 0.30 A and a fan takes 0.15 A. They are connected in parallel to a 230 V supply. (a) Calculate the total current from the supply. (b) State the voltage across the fan.</p>
+      <button class="btn ghost" data-ms="3">Show mark scheme</button>
+      <div class="ms" hidden><ul><li>✓ I<sub>total</sub> = 0.30 + 0.15</li><li>✓ 0.45 A</li><li>✓ 230 V</li></ul><p>(a) <b>0.45 A</b>. (b) <b>230 V</b>, the same as the supply, because the fan is in parallel.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 GAS -->
+  <section class="topic" id="gas">
+    <div class="badge">Solids, liquids, gases</div>
+    <h2>Pumping a bicycle tyre</h2>
+    <div class="real"><b>Real situation:</b> you push the plunger of a bicycle pump. The air inside gets squeezed into a smaller space, and the pressure goes up. You can feel it push back. (Assume the temperature stays the same.)</div>
+    <div class="lbl">Diagram (the dots are air particles bouncing off the walls)</div>
+    <svg viewBox="0 0 400 230" role="img" aria-label="Gas particles in a pump, the plunger pushes in and the particles hit the walls more often">
+      <rect x="40" y="30" width="200" height="160" fill="none" stroke="#a9b8d6" stroke-width="2"/>
+      <rect x="240" y="30" width="18" height="160" fill="#5fd3ff">
+        <animate attributeName="x" values="240;200;240" dur="5s" repeatCount="indefinite"/>
+      </rect>
+      <text x="262" y="110" fill="#5fd3ff" font-size="12">plunger</text>
+      <circle r="5" fill="#ffd166"><animate attributeName="cx" values="80;150;90;180;80" dur="2.2s" repeatCount="indefinite"/><animate attributeName="cy" values="60;120;160;70;60" dur="2.2s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ffd166"><animate attributeName="cx" values="130;70;190;110;130" dur="1.8s" repeatCount="indefinite"/><animate attributeName="cy" values="110;160;50;140;110" dur="1.8s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ffd166"><animate attributeName="cx" values="60;170;100;60" dur="2.6s" repeatCount="indefinite"/><animate attributeName="cy" values="170;90;60;170" dur="2.6s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ffd166"><animate attributeName="cx" values="200;90;150;200" dur="2s" repeatCount="indefinite"/><animate attributeName="cy" values="130;80;170;130" dur="2s" repeatCount="indefinite"/></circle>
+      <text x="40" y="210" fill="#a9b8d6" font-size="12">volume shrinks → particles hit the walls more often → pressure rises</text>
+    </svg>
+    <div class="lbl">Letters explained</div>
+    <table class="legend">
+      <tr><td>p<sub>1</sub></td><td>pressure before pushing, 100 kPa (kilopascals, about normal air pressure).</td></tr>
+      <tr><td>V<sub>1</sub></td><td>volume before pushing, 50 cm³ (cubic centimetres).</td></tr>
+      <tr><td>p<sub>2</sub></td><td>pressure after pushing: the unknown we want.</td></tr>
+      <tr><td>V<sub>2</sub></td><td>volume after pushing, 25 cm³.</td></tr>
+    </table>
+    <div class="lbl">Answer, step by step (press Play)</div>
+    <div class="row"><button class="btn" data-play="gas">Play</button><button class="btn ghost" data-all="gas">Show all</button></div>
+    <div class="steps" data-steps="gas">
+      <p class="st"><b>1. Formula for a gas at constant temperature:</b> p<sub>1</sub> × V<sub>1</sub> = p<sub>2</sub> × V<sub>2</sub>.</p>
+      <p class="st"><b>2. Rearrange:</b> p<sub>2</sub> = p<sub>1</sub> × V<sub>1</sub> ÷ V<sub>2</sub>.</p>
+      <p class="calc"><b>3. Substitute:</b> p<sub>2</sub> = 100 kPa × 50 cm³ ÷ 25 cm³ = <b>200 kPa</b></p>
+      <p class="st"><b>4. Why:</b> the same air particles now share half the space, so they hit the walls about twice as often.</p>
+    </div>
+    <div class="card"><div class="lbl">Interactive: how far do you push?</div>
+      <div class="ctrl"><label>Volume after pushing V<sub>2</sub>: <b id="g-v">25</b> cm³<input type="range" id="g" min="10" max="100" step="5" value="25"></label></div>
+      <div class="out" id="g-o"></div>
+    </div>
+    <div class="card"><div class="lbl">Remember</div>
+      <ul class="rem">
+        <li>Smaller volume gives higher pressure (at constant temperature).</li>
+        <li>Pressure is caused by particles hitting the walls, not by the particles pushing harder.</li>
+        <li>Use the same pressure unit for p<sub>1</sub> and p<sub>2</sub> (both kPa, for example).</li>
+      </ul>
+    </div>
+    <div class="card"><div class="lbl">Practice question (new)</div>
+      <p>Air in a football pump has a pressure of 100 kPa and a volume of 80 cm³. The plunger is pushed in, reducing the volume to 40 cm³ at constant temperature. (a) Calculate the new pressure. (b) Explain why the pressure changes.</p>
+      <button class="btn ghost" data-ms="4">Show mark scheme</button>
+      <div class="ms" hidden><ul><li>✓ p<sub>2</sub> = p<sub>1</sub> × V<sub>1</sub> ÷ V<sub>2</sub> = 100 × 80 ÷ 40</li><li>✓ 200 kPa</li><li>✓ Particles hit the walls more often in the smaller volume</li><li>✓ Each collision adds to the pressure, so pressure rises</li></ul><p>(a) <b>200 kPa</b>. (b) The particles are in a smaller space, so they <b>hit the walls more often</b>, which increases the pressure.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 VELOCITY -->
+  <section class="topic" id="vel">
+    <div class="badge">Forces and motion</div>
+    <h2>A skydiver reaching terminal velocity</h2>
+    <div class="real"><b>Real situation:</b> a skydiver jumps from a plane. She speeds up at first, but air resistance (drag) grows as she goes faster. Eventually drag balances her weight, and she falls at a steady speed of about 55 m/s. That steady speed is her terminal velocity.</div>
+    <div class="lbl">Diagram (the dot is the skydiver, the graph shows her speed)</div>
+    <svg viewBox="0 0 400 240" role="img" aria-label="Skydiver falling, velocity time graph levelling off">
+      <line x1="40" y1="200" x2="200" y2="200" stroke="#a9b8d6"/>
+      <line x1="40" y1="200" x2="40" y2="20" stroke="#a9b8d6"/>
+      <text x="90" y="222" fill="#a9b8d6" font-size="12">time (s)</text>
+      <text x="4" y="16" fill="#a9b8d6" font-size="12">v (m/s)</text>
+      <path d="M40 200 Q90 60 150 50 T200 48" fill="none" stroke="#5fd3ff" stroke-width="3" class="anim-ray"/>
+      <line x1="40" y1="48" x2="200" y2="48" stroke="#ffd166" stroke-dasharray="4 4"/>
+      <text x="90" y="40" fill="#ffd166" font-size="11">terminal velocity ≈ 55 m/s</text>
+      <circle cx="300" cy="40" r="12" fill="#ffd166">
+        <animate attributeName="cy" values="40;190" keyTimes="0;1" keySplines="0.4 0 0.8 1" calcMode="spline" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <text x="252" y="222" fill="#ffd166" font-size="11">skydiver</text>
+      <line x1="300" y1="62" x2="300" y2="80" stroke="#7be0a4" stroke-width="2"/>
+      <text x="310" y="78" fill="#7be0a4" font-size="11">drag</text>
+      <line x1="300" y1="30" x2="300" y2="10" stroke="#ff8fa3" stroke-width="2"/>
+      <text x="310" y="18" fill="#ff8fa3" font-size="11">weight</text>
+    </svg>
+    <div class="lbl">Letters explained</div>
+    <table class="legend">
+      <tr><td>v</td><td>velocity (m/s): the speed in a given direction. Here the direction is downwards.</td></tr>
+      <tr><td>W</td><td>weight (N): for a 70 kg skydiver, W = 70 × 10 = 700 N, pulling her down.</td></tr>
+      <tr><td>F<sub>drag</sub></td><td>drag or air resistance (N), pushing up. It grows as her speed grows.</td></tr>
+    </table>
+    <div class="lbl">Answer, step by step (press Play)</div>
+    <div class="row"><button class="btn" data-play="vel">Play</button><button class="btn ghost" data-all="vel">Show all</button></div>
+    <div class="steps" data-steps="vel">
+      <p class="st"><b>1. At the start</b> drag is almost zero, so the only big force is her weight. Her acceleration is large.</p>
+      <p class="st"><b>2. As she speeds up</b>, drag grows. The resultant force (weight minus drag) gets smaller, so her acceleration gets smaller.</p>
+      <p class="st"><b>3. On the graph</b> the line flattens out, because acceleration is the gradient.</p>
+      <p class="calc"><b>4. At terminal velocity</b> F<sub>drag</sub> = W = 700 N. The resultant force is 0 N.</p>
+      <p class="st"><b>5. Zero resultant force</b> means zero acceleration: she keeps falling at a constant 55 m/s.</p>
+    </div>
+    <div class="card"><div class="lbl">Interactive: change her mass</div>
+      <div class="ctrl"><label>Mass m: <b id="v-m">70</b> kg<input type="range" id="vm" min="40" max="120" step="5" value="70"></label></div>
+      <div class="out" id="v-o"></div>
+    </div>
+    <div class="card"><div class="lbl">Remember</div>
+      <ul class="rem">
+        <li>Constant velocity means zero resultant force.</li>
+        <li>On a velocity–time graph, the gradient is the acceleration. A flat line means zero acceleration.</li>
+        <li>Terminal velocity is reached when drag equals weight.</li>
+      </ul>
+    </div>
+    <div class="card"><div class="lbl">Practice question (new)</div>
+      <p>A 60 kg parachutist falls at a steady terminal velocity. (a) Calculate her weight. (b) State the size of the drag force on her and explain why her velocity is constant.</p>
+      <button class="btn ghost" data-ms="5">Show mark scheme</button>
+      <div class="ms" hidden><ul><li>✓ W = m × g = 60 × 10</li><li>✓ 600 N</li><li>✓ Drag = 600 N</li><li>✓ Resultant force is zero, so there is no acceleration</li></ul><p>(a) W = 60 × 10 = <b>600 N</b>. (b) Drag = <b>600 N</b> (equal to her weight). The resultant force is zero, so her <b>velocity stays constant</b>.</p></div>
+    </div>
+  </section>
+
+  <!-- 6 INFRARED -->
+  <section class="topic" id="ir">
+    <div class="badge">Waves and energy</div>
+    <h2>Sunlight warming two cars</h2>
+    <div class="real"><b>Real situation:</b> on a sunny day, a black car gets much hotter inside than a white car. Sunlight includes infrared, which carries energy. Dark, matt surfaces absorb it, while white or shiny surfaces reflect it. Sunlight also takes about 500 s to reach Earth.</div>
+    <div class="lbl">Diagram (infrared particles hit the black car and are absorbed; they bounce off the white car)</div>
+    <svg viewBox="0 0 400 230" role="img" aria-label="Infrared absorbed by a black car and reflected by a white car">
+      <rect x="20" y="130" width="160" height="50" rx="8" fill="#111" stroke="#a9b8d6"/>
+      <text x="58" y="160" fill="#fff" font-size="12">black car</text>
+      <rect x="220" y="130" width="160" height="50" rx="8" fill="#eee" stroke="#a9b8d6"/>
+      <text x="252" y="160" fill="#111" font-size="12">white car</text>
+      <circle r="5" fill="#ffd166"><animateMotion dur="2s" repeatCount="indefinite" path="M60 20 L100 130"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.7;0.75;1" dur="2s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ffd166"><animateMotion dur="2s" begin="-1s" repeatCount="indefinite" path="M90 20 L120 130"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.7;0.75;1" dur="2s" begin="-1s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ff8fa3"><animateMotion dur="2s" repeatCount="indefinite" path="M260 130 L300 20"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.8;1" dur="2s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ff8fa3"><animateMotion dur="2s" begin="-1s" repeatCount="indefinite" path="M280 130 L320 20"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.8;1" dur="2s" begin="-1s" repeatCount="indefinite"/></circle>
+      <text x="20" y="16" fill="#ffd166" font-size="11">infrared in</text>
+      <text x="250" y="16" fill="#ff8fa3" font-size="11">reflected</text>
+      <text x="20" y="210" fill="#a9b8d6" font-size="11">black absorbs more energy, so it warms up faster</text>
+    </svg>
+    <div class="lbl">Letters explained</div>
+    <table class="legend">
+      <tr><td>d</td><td>distance from the Sun to the Earth: 1.5 × 10¹¹ m.</td></tr>
+      <tr><td>c</td><td>speed of light (and all EM waves) in a vacuum: 3.0 × 10⁸ m/s.</td></tr>
+      <tr><td>t</td><td>time taken (s).</td></tr>
+    </table>
+    <div class="lbl">Answer, step by step (press Play)</div>
+    <div class="row"><button class="btn" data-play="ir">Play</button><button class="btn ghost" data-all="ir">Show all</button></div>
+    <div class="steps" data-steps="ir">
+      <p class="st"><b>1. Why the black car is hotter:</b> a dark, matt surface absorbs infrared well, so more energy turns into heat. The white car reflects most of it.</p>
+      <p class="st"><b>2. Formula for travel time:</b> speed = distance ÷ time, so t = d ÷ c.</p>
+      <p class="calc"><b>3. Substitute:</b> t = 1.5 × 10¹¹ m ÷ 3.0 × 10⁸ m/s = <b>500 s</b> (about 8 min 20 s).</p>
+      <p class="st"><b>4. Wave equation for an infrared wave:</b> v = f × λ. With λ = 1.0 × 10⁻⁶ m and v = c = 3.0 × 10⁸ m/s, the frequency is f = 3.0 × 10¹⁴ Hz.</p>
+    </div>
+    <div class="card"><div class="lbl">Interactive: wave speed</div>
+      <div class="ctrl"><label>Frequency f: <b id="ir-f">5.0</b> Hz<input type="range" id="irf" min="1" max="10" step="0.5" value="5"></label>
+      <label>Wavelength λ: <b id="ir-l">0.40</b> m<input type="range" id="irl" min="0.1" max="1" step="0.05" value="0.4"></label></div>
+      <div class="out" id="ir-o"></div>
+    </div>
+    <div class="card"><div class="lbl">Remember</div>
+      <ul class="rem">
+        <li>Black, matt surfaces absorb infrared best; white and shiny surfaces reflect it.</li>
+        <li>All electromagnetic waves travel at 3.0 × 10⁸ m/s in a vacuum.</li>
+        <li>Frequency is set by the source and does not change when a wave enters a new material.</li>
+      </ul>
+    </div>
+    <div class="card"><div class="lbl">Practice question (new)</div>
+      <p>A satellite sends a radio signal to Earth. The signal travels 3.6 × 10⁷ m. (a) Calculate the time taken. (b) State why a black roof gets hotter than a white roof in sunlight.</p>
+      <button class="btn ghost" data-ms="6">Show mark scheme</button>
+      <div class="ms" hidden><ul><li>✓ t = d ÷ c = 3.6 × 10⁷ ÷ 3.0 × 10⁸</li><li>✓ 0.12 s</li><li>✓ Black absorbs more infrared / reflects less</li><li>✓ More energy transferred as heat, so temperature rises more</li></ul><p>(a) t = 3.6 × 10⁷ ÷ 3.0 × 10⁸ = <b>0.12 s</b>. (b) The black roof <b>absorbs more infrared</b> and reflects less, so more energy becomes heat.</p></div>
+    </div>
+  </section>
+
+  <!-- 7 TIR -->
+  <section class="topic" id="tir">
+    <div class="badge">Refraction</div>
+    <h2>Light trapped in a diamond</h2>
+    <div class="real"><b>Real situation:</b> a diamond has a refractive index of 2.4. Light inside it hits the surface at a steep angle and cannot get out. It is totally reflected back inside. That is why diamonds sparkle. Optical fibres use the same effect to carry internet signals along glass.</div>
+    <div class="lbl">Diagram (the dots are light particles; they reflect at the surface)</div>
+    <svg viewBox="0 0 400 240" role="img" aria-label="Light inside a block: below c it refracts out, above c it is totally reflected">
+      <rect x="40" y="20" width="320" height="200" fill="#1b4f7a" fill-opacity=".35"/>
+      <text x="48" y="40" fill="#a9b8d6" font-size="12">diamond (denser)</text>
+      <text x="48" y="232" fill="#a9b8d6" font-size="12">air (less dense)</text>
+      <line x1="40" y1="220" x2="360" y2="220" stroke="#fff" stroke-width="2"/>
+      <line x1="200" y1="220" x2="200" y2="20" stroke="#a9b8d6" stroke-dasharray="6 6"/>
+      <text x="206" y="34" fill="#a9b8d6" font-size="11">normal</text>
+      <path d="M40 110 L200 220 L360 110" fill="none" stroke="#ff8fa3" stroke-width="2" stroke-dasharray="3 4" opacity=".6"/>
+      <circle r="5" fill="#ff8fa3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M40 110 L200 220 L360 110"/></circle>
+      <text x="230" y="88" fill="#ff8fa3" font-size="11">30° is bigger than c = 24.6°</text>
+      <text x="230" y="104" fill="#ff8fa3" font-size="11">so total internal reflection</text>
+    </svg>
+    <div class="lbl">Letters explained</div>
+    <table class="legend">
+      <tr><td>n</td><td>refractive index of diamond = 2.4 (no unit).</td></tr>
+      <tr><td>i</td><td>angle of incidence, measured from the normal (in the diamond). Here i = 30°.</td></tr>
+      <tr><td>c</td><td>critical angle: the angle of incidence that gives a refraction angle of 90°. Above c, total internal reflection happens.</td></tr>
+    </table>
+    <div class="lbl">Answer, step by step (press Play)</div>
+    <div class="row"><button class="btn" data-play="tir">Play</button><button class="btn ghost" data-all="tir">Show all</button></div>
+    <div class="steps" data-steps="tir">
+      <p class="st"><b>1. Two conditions are needed:</b> the light goes from a denser material (diamond) to a less dense one (air), and i is bigger than c.</p>
+      <p class="st"><b>2. Formula:</b> sin c = 1 ÷ n.</p>
+      <p class="calc"><b>3. Substitute:</b> sin c = 1 ÷ 2.4 = 0.417, so c = sin⁻¹(0.417) = <b>24.6°</b></p>
+      <p class="st"><b>4. Compare:</b> i = 30° is bigger than c = 24.6°, so the light is totally internally reflected.</p>
+      <p class="st"><b>5. Air into water does not give TIR</b>, because air is less dense. The light always bends towards the normal.</p>
+    </div>
+    <div class="card"><div class="lbl">Interactive: which materials trap light?</div>
+      <div class="ctrl"><label>Refractive index n: <b id="t-n">2.40</b><input type="range" id="tn" min="1.0" max="2.4" step="0.01" value="2.4"></label>
+      <label>Angle of incidence i: <b id="t-i">30</b>°<input type="range" id="ti" min="0" max="90" step="1" value="30"></label></div>
+      <div class="out" id="t-o"></div>
+    </div>
+    <div class="card"><div class="lbl">Remember</div>
+      <ul class="rem">
+        <li>TIR needs both conditions: denser to less dense, and i bigger than c.</li>
+        <li>sin c = 1 ÷ n. A bigger n gives a smaller critical angle.</li>
+        <li>Optical fibres, diamonds and prisms in binoculars all use TIR.</li>
+      </ul>
+    </div>
+    <div class="card"><div class="lbl">Practice question (new)</div>
+      <p>Light travels inside a glass fibre (n = 1.6). A ray hits the glass–air boundary at 35°. (a) Calculate the critical angle. (b) Explain whether total internal reflection happens.</p>
+      <button class="btn ghost" data-ms="7">Show mark scheme</button>
+      <div class="ms" hidden><ul><li>✓ sin c = 1 ÷ 1.6 = 0.625</li><li>✓ c = 38.7° (accept 39°)</li><li>✓ 35° is smaller than c, so TIR does not happen</li><li>✓ The light refracts out of the fibre</li></ul><p>(a) c = sin⁻¹(0.625) ≈ <b>39°</b>. (b) 35° is <b>less than c</b>, so <b>no TIR</b>: the light refracts out.</p></div>
+    </div>
+  </section>
+
+  <!-- 8 WAVES -->
+  <section class="topic" id="waves">
+    <div class="badge">Waves</div>
+    <h2>Wave properties: copy the answer, then see why</h2>
+    <div class="real"><b>Real situation:</b> a rope shaken up and down makes a transverse wave. Sound from a drum makes a longitudinal wave. Light from the Sun is a transverse electromagnetic wave. Each one transfers energy, but none of them carries the matter along with it.</div>
+
+    <div class="lbl">Diagram 1: transverse wave (the dot moves up and down, the energy moves to the right)</div>
+    <svg viewBox="0 0 400 200" role="img" aria-label="Transverse wave with a dot moving up and down while the energy travels right">
+      <path d="M20 100 Q50 40 80 100 T140 100 T200 100 T260 100 T320 100 T380 100" fill="none" stroke="#5fd3ff" stroke-width="3"/>
+      <line x1="20" y1="100" x2="380" y2="100" stroke="#a9b8d6" stroke-dasharray="4 4"/>
+      <circle cx="200" cy="100" r="6" fill="#ffd166"><animate attributeName="cy" values="70;130;70" dur="2s" repeatCount="indefinite"/></circle>
+      <path d="M40 180 H360" stroke="#7be0a4" stroke-width="2"/>
+      <text x="300" y="172" fill="#7be0a4" font-size="12">energy travels →</text>
+      <text x="200" y="60" fill="#ffd166" font-size="11" text-anchor="middle">vibration ↕ (perpendicular)</text>
+    </svg>
+
+    <div class="lbl">Diagram 2: longitudinal wave (the particles move left and right, the energy moves to the right)</div>
+    <svg viewBox="0 0 400 160" role="img" aria-label="Longitudinal wave with particles oscillating along the direction of travel">
+      <g fill="#ffd166">
+        <circle cx="40" cy="80" r="6"><animate attributeName="cx" values="40;46;40;34;40" dur="1.6s" repeatCount="indefinite"/></circle>
+        <circle cx="80" cy="80" r="6"><animate attributeName="cx" values="80;86;80;74;80" dur="1.6s" begin="-0.2s" repeatCount="indefinite"/></circle>
+        <circle cx="120" cy="80" r="6"><animate attributeName="cx" values="120;126;120;114;120" dur="1.6s" begin="-0.4s" repeatCount="indefinite"/></circle>
+        <circle cx="160" cy="80" r="6"><animate attributeName="cx" values="160;166;160;154;160" dur="1.6s" begin="-0.6s" repeatCount="indefinite"/></circle>
+        <circle cx="200" cy="80" r="6"><animate attributeName="cx" values="200;206;200;194;200" dur="1.6s" begin="-0.8s" repeatCount="indefinite"/></circle>
+        <circle cx="240" cy="80" r="6"><animate attributeName="cx" values="240;246;240;234;240" dur="1.6s" begin="-1.0s" repeatCount="indefinite"/></circle>
+        <circle cx="280" cy="80" r="6"><animate attributeName="cx" values="280;286;280;274;280" dur="1.6s" begin="-1.2s" repeatCount="indefinite"/></circle>
+        <circle cx="320" cy="80" r="6"><animate attributeName="cx" values="320;326;320;314;320" dur="1.6s" begin="-1.4s" repeatCount="indefinite"/></circle>
+        <circle cx="360" cy="80" r="6"><animate attributeName="cx" values="360;366;360;354;360" dur="1.6s" begin="-1.6s" repeatCount="indefinite"/></circle>
+      </g>
+      <text x="200" y="130" fill="#a9b8d6" font-size="12" text-anchor="middle">particles move ↔ (parallel to the energy direction)</text>
+      <text x="200" y="30" fill="#7be0a4" font-size="12" text-anchor="middle">compressions and rarefactions travel to the right</text>
+    </svg>
+
+    <div class="lbl">Diagram 3: amplitude and wavelength</div>
+    <svg viewBox="0 0 400 200" role="img" aria-label="Wave with amplitude and wavelength marked">
+      <line x1="20" y1="100" x2="380" y2="100" stroke="#a9b8d6" stroke-dasharray="4 4"/>
+      <path d="M20 100 Q70 30 120 100 T220 100 T320 100 T380 100" fill="none" stroke="#5fd3ff" stroke-width="3"/>
+      <path d="M70 30 V100" stroke="#ffd166" stroke-width="2"/>
+      <text x="76" y="70" fill="#ffd166" font-size="12">amplitude</text>
+      <path d="M70 22 H220" stroke="#7be0a4" stroke-width="2"/>
+      <text x="130" y="16" fill="#7be0a4" font-size="12" text-anchor="middle">wavelength λ</text>
+      <circle r="5" fill="#ff8fa3"><animateMotion dur="3s" repeatCount="indefinite" path="M20 100 Q70 30 120 100 T220 100 T320 100 T380 100"/></circle>
+    </svg>
+
+    <div class="lbl">Diagram 4: diffraction (the wave spreads out after the gap, more when the gap is small)</div>
+    <svg viewBox="0 0 400 200" role="img" aria-label="Water waves passing through a narrow gap and spreading out">
+      <rect x="190" y="0" width="16" height="80" fill="#a9b8d6"/>
+      <rect x="190" y="120" width="16" height="80" fill="#a9b8d6"/>
+      <g fill="none" stroke="#5fd3ff" stroke-width="2">
+        <line x1="20" y1="60" x2="180" y2="60"><animate attributeName="x2" values="60;180" dur="2s" repeatCount="indefinite"/></line>
+        <circle cx="198" cy="100" r="10"><animate attributeName="r" values="10;120" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="198" cy="100" r="10"><animate attributeName="r" values="10;120" dur="2s" begin="-1s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2s" begin="-1s" repeatCount="indefinite"/></circle>
+      </g>
+      <text x="20" y="190" fill="#a9b8d6" font-size="12">smaller gap → more spreading</text>
+    </svg>
+
+    <div class="lbl">Letters explained</div>
+    <table class="legend">
+      <tr><td>v</td><td>wave speed (m/s). For example, 340 m/s for sound in air.</td></tr>
+      <tr><td>f</td><td>frequency (Hz): waves passing a point each second. Set by the source.</td></tr>
+      <tr><td>λ</td><td>wavelength (m): distance from one crest to the next crest.</td></tr>
+      <tr><td>T</td><td>period (s): time for one full wave to pass a point, T = 1 ÷ f.</td></tr>
+    </table>
+
+    <div class="lbl">Copy-ready answers and why</div>
+    <div class="card">
+      <p><b>Q: What is meant by the amplitude of a wave?</b></p>
+      <div class="ms" style="margin:0 0 8px"><p>The maximum displacement of a point on the wave from its rest (undisturbed) position.</p></div>
+      <p class="sub" style="margin:0 0 10px"><b>Why:</b> measure from the middle line to the top of a crest, not crest to trough. A bigger amplitude means more energy, which for sound means a louder sound.</p>
+
+      <p><b>Q: What is meant by the frequency of a wave?</b></p>
+      <div class="ms" style="margin:0 0 8px"><p>The number of complete waves passing a point each second, measured in hertz (Hz).</p></div>
+      <p class="sub" style="margin:0 0 10px"><b>Why:</b> frequency counts how often the source vibrates. It is set by the source, so it does not change when the wave enters a new material.</p>
+
+      <p><b>Q: State the difference between transverse and longitudinal waves.</b></p>
+      <div class="ms" style="margin:0 0 8px"><p>In a transverse wave the vibrations are perpendicular (at right angles) to the direction the wave travels. In a longitudinal wave the vibrations are parallel to the direction the wave travels.</p></div>
+      <p class="sub" style="margin:0 0 10px"><b>Why:</b> look at Diagrams 1 and 2. Light and water waves are transverse; sound is longitudinal.</p>
+
+      <p><b>Q: Explain why sound cannot travel through a vacuum.</b></p>
+      <div class="ms" style="margin:0 0 8px"><p>Sound is a mechanical wave, so it needs particles to vibrate and pass the energy on. A vacuum has no particles.</p></div>
+      <p class="sub" style="margin:0 0 10px"><b>Why:</b> each particle passes the vibration to the next. With no particles, there is nothing to pass it on.</p>
+
+      <p><b>Q: Calculate the speed of a wave with frequency 4.0 Hz and wavelength 0.50 m.</b></p>
+      <div class="ms" style="margin:0 0 8px"><p>v = f × λ = 4.0 × 0.50 = <b>2.0 m/s</b></p></div>
+      <p class="sub" style="margin:0 0 10px"><b>Why:</b> each wave is 0.50 m long and 4.0 waves pass each second, so the wave moves 4.0 × 0.50 = 2.0 m every second.</p>
+
+      <p><b>Q: State what happens to the frequency and wavelength when a wave enters a new material.</b></p>
+      <div class="ms" style="margin:0 0 8px"><p>The frequency stays the same. The wavelength changes (and the speed changes too).</p></div>
+      <p class="sub" style="margin:0 0 10px"><b>Why:</b> the source sets the frequency and the material sets the speed. Since v = f × λ, a change in speed means a change in wavelength.</p>
+    </div>
+
+    <div class="lbl">Interactive: wave speed in two materials</div>
+    <div class="card">
+      <div class="ctrl"><label>Frequency f: <b id="wv-f">5.0</b> Hz<input type="range" id="wvf" min="1" max="10" step="0.5" value="5"></label>
+      <label>Wavelength in material 1, λ<sub>1</sub>: <b id="wv-l1">0.40</b> m<input type="range" id="wvl1" min="0.1" max="1" step="0.05" value="0.4"></label>
+      <label>Wavelength in material 2, λ<sub>2</sub>: <b id="wv-l2">0.20</b> m<input type="range" id="wvl2" min="0.05" max="1" step="0.05" value="0.2"></label></div>
+      <div class="out" id="wv-o"></div>
+    </div>
+
+    <div class="card"><div class="lbl">Remember</div>
+      <ul class="rem">
+        <li>Waves transfer energy, not matter.</li>
+        <li>Frequency is set by the source. Speed depends on the material. Wavelength = speed ÷ frequency.</li>
+        <li>Electromagnetic waves are all transverse and all travel at 3.0 × 10⁸ m/s in a vacuum.</li>
+        <li>Sound needs a medium: about 340 m/s in air, and humans hear about 20 Hz to 20 000 Hz.</li>
+      </ul>
+    </div>
+    <div class="card"><div class="lbl">Practice question (new)</div>
+      <p>A wave in water has a frequency of 2.5 Hz and a wavelength of 0.80 m. (a) Calculate the speed of the wave. (b) The wave enters shallower water where its speed is 1.0 m/s. Calculate its new wavelength.</p>
+      <button class="btn ghost" data-ms="8">Show mark scheme</button>
+      <div class="ms" hidden><ul><li>✓ v = f × λ = 2.5 × 0.80</li><li>✓ 2.0 m/s</li><li>✓ λ = v ÷ f = 1.0 ÷ 2.5</li><li>✓ 0.40 m</li></ul><p>(a) <b>2.0 m/s</b>. (b) λ = 1.0 ÷ 2.5 = <b>0.40 m</b> (the frequency stays at 2.5 Hz).</p></div>
+    </div>
+  </section>
+</main>
+
+<script>
+function reveal(name, all){
+  const box=document.querySelector('[data-steps="'+name+'"]'); if(!box) return;
+  const steps=[...box.querySelectorAll('.st, .calc')];
+  if(all){ steps.forEach(s=>s.classList.add('on')); return; }
+  steps.forEach(s=>s.classList.remove('on'));
+  let k=0; clearInterval(box.__t);
+  function nxt(){ if(k<steps.length){ steps[k].classList.add('on'); k++; } else clearInterval(box.__t); }
+  nxt(); box.__t=setInterval(nxt,1600);
+}
+document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>reveal(b.dataset.play,false)));
+document.querySelectorAll('[data-all]').forEach(b=>b.addEventListener('click',()=>reveal(b.dataset.all,true)));
+document.querySelectorAll('[data-ms]').forEach(b=>b.addEventListener('click',()=>{ const box=b.nextElementSibling; box.hidden=!box.hidden; b.textContent=box.hidden?'Show mark scheme':'Hide mark scheme'; }));
+function on(id,fn){ const el=document.getElementById(id); if(el) el.addEventListener('input',fn); }
+
+on('ri',()=>{ const i=+document.getElementById('ri').value; document.getElementById('ri-v').textContent=i;
+  const s=Math.sin(i*Math.PI/180)/1.33; const r=s<=1? Math.asin(s)*180/Math.PI : null;
+  document.getElementById('ri-o').innerHTML = r===null? 'No refraction possible at this angle.' :
+    'sin r = sin '+i+'° ÷ 1.33 = <b>'+s.toFixed(3)+'</b><br>r = <b>'+r.toFixed(1)+'°</b> (towards the normal)'; });
+
+on('hk',()=>{ const F=+document.getElementById('hk').value; document.getElementById('hk-f').textContent=F.toFixed(1);
+  const x=F/50; document.getElementById('hk-o').innerHTML='x = F ÷ k = '+F.toFixed(1)+' ÷ 50 = '+(x*100).toFixed(1)+' cm extension'; });
+
+function circ(){ const a=+document.getElementById('c1').value, b=+document.getElementById('c2').value;
+  document.getElementById('c1-v').textContent=a.toFixed(2); document.getElementById('c2-v').textContent=b.toFixed(2);
+  document.getElementById('c-o').innerHTML='I<sub>total</sub> = '+a.toFixed(2)+' + '+b.toFixed(2)+' = <b>'+(a+b).toFixed(2)+' A</b><br>Each lamp has 230 V across it.'; }
+on('c1',circ); on('c2',circ); circ();
+
+function gas(){ const V2=+document.getElementById('g').value; document.getElementById('g-v').textContent=V2;
+  const p2=100*50/V2; document.getElementById('g-o').innerHTML='p<sub>2</sub> = 100 × 50 ÷ '+V2+' = <b>'+p2.toFixed(0)+' kPa</b>'+(V2<50?' (pressure rises)':V2>50?' (pressure falls)':' (no change)'); }
+on('g',gas); gas();
+
+function vel(){ const m=+document.getElementById('vm').value; document.getElementById('v-m').textContent=m;
+  const W=m*10; document.getElementById('v-o').innerHTML='W = m × g = '+m+' × 10 = <b>'+W+' N</b><br>At terminal velocity, drag = '+W+' N, so the resultant force is 0 N.'; }
+on('vm',vel); vel();
+
+function ir(){ const f=+document.getElementById('irf').value, l=+document.getElementById('irl').value;
+  document.getElementById('ir-f').textContent=f.toFixed(1); document.getElementById('ir-l').textContent=l.toFixed(2);
+  document.getElementById('ir-o').innerHTML='v = f × λ = '+f.toFixed(1)+' × '+l.toFixed(2)+' = <b>'+(f*l).toFixed(2)+' m/s</b>'; }
+on('irf',ir); on('irl',ir); ir();
+
+function tir(){ const n=+document.getElementById('tn').value, i=+document.getElementById('ti').value;
+  document.getElementById('t-n').textContent=n.toFixed(2); document.getElementById('t-i').textContent=i;
+  const c=Math.asin(1/n)*180/Math.PI;
+  document.getElementById('t-o').innerHTML='sin c = 1 ÷ '+n.toFixed(2)+' = '+(1/n).toFixed(3)+'<br>c = <b>'+c.toFixed(1)+'°</b><br>'+
+    (i>c?'i is bigger than c, so <b>total internal reflection</b> happens.':'i is smaller than c, so the light <b>refracts out</b>.'); }
+on('tn',tir); on('ti',tir); tir();
+
+function wv(){ const f=+document.getElementById('wvf').value, l1=+document.getElementById('wvl1').value, l2=+document.getElementById('wvl2').value;
+  document.getElementById('wv-f').textContent=f.toFixed(1); document.getElementById('wv-l1').textContent=l1.toFixed(2); document.getElementById('wv-l2').textContent=l2.toFixed(2);
+  const v1=f*l1, v2=f*l2;
+  document.getElementById('wv-o').innerHTML='Material 1: v = f × λ<sub>1</sub> = '+f.toFixed(1)+' × '+l1.toFixed(2)+' = <b>'+v1.toFixed(2)+' m/s</b><br>'+
+    'Material 2: v = f × λ<sub>2</sub> = '+f.toFixed(1)+' × '+l2.toFixed(2)+' = <b>'+v2.toFixed(2)+' m/s</b><br>'+
+    'Frequency is the same in both: <b>'+f.toFixed(1)+' Hz</b>. '+(v2<v1?'The wave slowed down.':v2>v1?'The wave sped up.':'The speed did not change.'); }
+on('wvf',wv); on('wvl1',wv); on('wvl2',wv); wv();
+</script>
+</body>
+</html>
+
+</body></html>

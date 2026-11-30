@@ -1,0 +1,1736 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Chemistry 4SD0 Revision</title>
+<style>
+
+
+
+
+*{box-sizing:border-box}
+
+.wrap{max-width:920px;margin:0 auto;padding-block:20px 48px}
+h1{font:600 24px/1.2 var(--f-head);margin:0 0 6px}
+h2{font:600 19px/1.3 var(--f-head);margin:0 0 8px}
+h3{font:600 15px/1.3 var(--f-head);margin:14px 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lede{color:var(--muted)}
+.note,.confirm{border-left:3px solid var(--warn);padding:8px 12px;background:var(--card);border-radius:6px;margin:12px 0}
+.confirm{border-left-color:var(--accent)}
+.tag{display:inline-block;font:600 11px var(--f-head);padding:2px 8px;border-radius:999px;border:1px solid var(--line);margin-left:6px;vertical-align:middle}
+.tag.both{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tag.triple{background:var(--warn);color:#fff;border-color:var(--warn)}
+.mode{display:inline-block;font:600 11px var(--f-head);letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+nav.topics{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
+nav.topics button{font:500 13px var(--f-body);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+nav.topics button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:14px}
+section.panel[hidden]{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+label{display:block;font-size:12px;color:var(--muted);margin:6px 0 2px}
+input[type=number],input[type=text],select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+.btn{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:13px}
+.btn[aria-pressed="true"],.btn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.warn{border-color:var(--warn)}
+.out{font:600 15px var(--f-head);margin-top:8px}
+.out small{font:400 13px var(--f-body);color:var(--muted)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+ol.steps,ul.pts{padding-left:20px;margin:6px 0}
+ol.steps li,ul.pts li{margin:3px 0}
+.q{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.q .meta{font-size:12px;color:var(--muted)}
+textarea{width:100%;min-height:80px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);resize:vertical}
+.ms{display:none;margin-top:8px;background:var(--bg);border-radius:8px;padding:10px 12px;border:1px solid var(--line)}
+.ms.on{display:block}
+.ms h4{margin:0 0 4px;font:600 13px var(--f-head);color:var(--accent)}
+.stage{width:100%;height:auto;display:block;background:var(--card);border-radius:10px;border:1px solid var(--line)}
+svg text{fill:var(--fg);font:12px var(--f-body)}
+.bond{stroke:var(--fg);stroke-width:2.5;stroke-linecap:round}
+.bond.dash{stroke-dasharray:4 4;stroke:var(--muted)}
+.lbl{fill:var(--fg);font:600 13px var(--f-head);text-anchor:middle;dominant-baseline:auto}
+.lblm{fill:var(--muted);font:12px var(--f-body);text-anchor:middle}
+.liq{fill:#4a9ede;opacity:.75}.sol{fill:#8a5a34}.vap{fill:#c9d3da;opacity:.9}
+.hot{fill:var(--warn)}.cold{fill:#4a9ede}.ink{fill:#d64545}.ink2{fill:#2e9d5b}.ink3{fill:#e0b020}
+.atomA{fill:var(--card);stroke:var(--accent);stroke-width:2}.atomB{fill:var(--card);stroke:var(--warn);stroke-width:2}
+.e{fill:var(--fg)}
+.an{animation-fill-mode:both}
+.an.fall{animation:fall 1.2s ease-in var(--t,0s) both}
+.an.rise{animation:rise 1.1s ease var(--t,0s) both}
+.an.move{animation:move 1.3s ease var(--t,0s) both}
+.an.pop{animation:pop .6s ease var(--t,0s) both}
+.an.grow{transform-box:fill-box;transform-origin:bottom;animation:grow 1.1s ease var(--t,0s) both}
+@keyframes fall{from{transform:translateY(0)}to{transform:translateY(var(--d,60px))}}
+@keyframes rise{from{transform:translateY(var(--d,40px));opacity:0}to{transform:none;opacity:1}}
+@keyframes move{from{transform:translate(0,0)}to{transform:translate(var(--dx,60px),var(--dy,0px))}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.an{animation:none!important}}
+.stepper{margin:12px 0}
+.kwchip{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:2px 10px;font:600 13px var(--f-head)}
+.cap{margin:10px 0 4px;font-size:15px;min-height:3em}
+.kw{font-size:13px;color:var(--muted);margin-bottom:8px}
+.eqrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.sp{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);min-width:150px}
+.sp .c{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.sp b{font:600 15px var(--f-head)}
+.cnt{width:28px;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{color:var(--muted);font-weight:600}
+.swatch{width:70px;height:40px;border-radius:8px;border:1px solid var(--line);transition:background 1.2s ease}
+.spot{cursor:pointer}
+.spot:hover{r:7}
+.grid-el{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
+
+
+:root{
+  --card:var(--panel); --clear:var(--panel2);
+  --bg:#0F1A2E; --panel:#162440; --panel2:#1d2f52; --fg:#ffffff; --muted:#a9b6cc; --line:#2a3e63;
+  --accent:#4fd1c5; --accent-ink:#06201d; --warn:#f6ad55; --ok:#68d391; --bad:#fc8181;
+  color-scheme:dark;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+}
+:root[data-theme="light"]{ --bg:#f5f7fb; --panel:#ffffff; --panel2:#eef2f9; --fg:#0f1a2e; --muted:#4a5a78; --line:#d6dded; --accent:#0f7a6e; --accent-ink:#ffffff; --warn:#a4501b; --ok:#2c6e2f; --bad:#b3261e; color-scheme:light; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app{display:grid;grid-template-columns:280px 1fr;gap:18px;max-width:1200px;margin:0 auto;padding-block:18px 40px}
+@media (max-width:820px){.app{grid-template-columns:1fr}}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;height:fit-content;position:sticky;top:12px;min-width:0}
+h1{font:600 22px/1.2 var(--f-head);margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.topic{margin:10px 0 4px;font:600 13px var(--f-head);text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.subbtn{display:block;width:100%;text-align:left;background:transparent;color:var(--fg);border:0;border-radius:8px;padding:7px 10px;cursor:pointer;font:500 14px var(--f-body)}
+.subbtn:hover{background:var(--panel2)}
+.subbtn[aria-current="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+main{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+h2{font:600 22px/1.25 var(--f-head);margin:0 0 6px}
+h3{font:600 16px var(--f-head);margin:16px 0 6px;color:var(--accent)}
+.crumb{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.kw span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
+.eq{font:500 16px var(--f-head);background:var(--panel2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:8px;margin:6px 0}
+.concept{border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:10px 0}
+.concept b{color:var(--fg)}
+.reveal{animation:fade .5s ease both}
+.step{opacity:0;transform:translateY(6px);animation:fade .45s ease forwards}
+@keyframes fade{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step,.reveal{animation:none;opacity:1;transform:none}}
+svg text{fill:var(--fg);font:12px var(--f-body)}
+.stage{width:100%;max-width:520px;height:auto;display:block;margin:10px 0;background:var(--panel2);border-radius:10px}
+.q{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.marks{display:inline-block;font:600 12px var(--f-head);background:var(--warn);color:#1a1205;border-radius:999px;padding:2px 9px;margin-bottom:4px}
+textarea{width:100%;min-height:70px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px}
+.btn{background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;font:500 13px var(--f-body)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ms{display:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ms.on{display:block}
+.ms li{margin:3px 0}
+.note{font-size:13px;color:var(--muted)}
+.hint{color:var(--warn);font-size:13px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+@media (max-width:520px){.calc{grid-template-columns:1fr}}
+label{font-size:12px;color:var(--muted);display:block}
+input[type=number]{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px}
+.result{font:600 16px var(--f-head);margin-top:6px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.eqrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.sp{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--panel2);min-width:140px}
+.cr{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.arrow{font:600 18px var(--f-head);color:var(--accent)}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+.note{font-size:13px;color:var(--muted)}
+.btn{background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font:500 13px var(--f-body)}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+</style>
+
+<div class="app">
+  <aside>
+    <h1>Chemistry 4SD0</h1>
+    <p class="sub">Double Award · Paper 1C (= 4CH1/1C)</p>
+    <nav id="nav" aria-label="Syllabus"></nav>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+const esc = s => s;
+const HS = x => String(x).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ============ DRAWING HELPERS (bonds and atoms are always drawn) ============ */
+const bondLine = (x1,y1,x2,y2,dash=false) => `<line class="bond${dash?' dash':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const cAt = (x,y) => `<text class="lbl" x="${x}" y="${y+4}">C</text>`;
+function hydL(x,y,dx,dy,lab='H'){
+  const L = Math.hypot(dx,dy), ux = dx/L, uy = dy/L;
+  return bondLine((x+ux*9).toFixed(1),(y+uy*9).toFixed(1),x+dx,y+dy) +
+    `<text class="lbl" x="${(x+dx*1.2).toFixed(1)}" y="${(y+dy*1.2+4).toFixed(1)}">${lab}</text>`;
+}
+function butaneSVG(){
+  let s=''; const xs=[50,110,170,230];
+  xs.forEach((x,i)=>{ s+=cAt(x,100); if(i<3) s+=bondLine(x+9,100,xs[i+1]-9,100); });
+  s+=hydL(50,100,-30,0)+hydL(50,100,-18,-36)+hydL(50,100,-18,36);
+  s+=hydL(110,100,0,-42)+hydL(110,100,0,42)+hydL(170,100,0,-42)+hydL(170,100,0,42);
+  s+=hydL(230,100,30,0)+hydL(230,100,18,-36)+hydL(230,100,18,36);
+  return s;
+}
+function methylSVG(){
+  let s=cAt(150,110)+cAt(150,50)+cAt(80,110)+cAt(220,110);
+  s+=bondLine(150,101,150,59)+bondLine(141,110,89,110)+bondLine(159,110,211,110);
+  s+=hydL(150,110,0,40)+hydL(150,50,-26,-20)+hydL(150,50,26,-20)+hydL(150,50,0,-36);
+  s+=hydL(80,110,-30,-20)+hydL(80,110,-30,20)+hydL(80,110,-40,0);
+  s+=hydL(220,110,30,-20)+hydL(220,110,30,20)+hydL(220,110,40,0);
+  return s;
+}
+function alkeneSVG(withCl){
+  const a=110;
+  return `<line class="bond" x1="${a+9}" y1="96" x2="${a+41}" y2="96"/><line class="bond" x1="${a+9}" y1="104" x2="${a+41}" y2="104"/>` +
+    cAt(a,100)+cAt(a+50,100)+hydL(a,100,-10,-42)+hydL(a,100,-10,42)+hydL(a+50,100,10,-42)+hydL(a+50,100,10,42,withCl?'Cl':'H');
+}
+function ethaneSVG(){
+  return bondLine(108,100,192,100)+bondLine(94,100,72,100)+bondLine(94,94,84,72)+bondLine(94,106,84,128)+
+    bondLine(206,100,228,100)+bondLine(206,94,216,72)+bondLine(206,106,216,128)+
+    cAt(100,100)+cAt(200,100)+`<text class="lbl" x="60" y="104">H</text><text class="lbl" x="80" y="64">H</text><text class="lbl" x="80" y="140">H</text>`+
+    `<text class="lbl" x="240" y="104">H</text><text class="lbl" x="220" y="64">H</text><text class="lbl" x="220" y="140">H</text>`;
+}
+function polyUnit(a,t){
+  return `<g class="an pop" style="--t:${t}s">` + bondLine(a+9,100,a+41,100) + cAt(a,100) + cAt(a+50,100) +
+    hydL(a,100,-10,-42)+hydL(a,100,-10,42)+hydL(a+50,100,10,-42)+hydL(a+50,100,10,42,'Cl') + `</g>`;
+}
+function polyChain(n, brackets){
+  let s = '<g transform="translate(4,6) scale(0.8)">';
+  const span = 105;
+  for(let k=0;k<n;k++){
+    const a = 30 + k*span;
+    s += polyUnit(a, k*0.25);
+    if(k<n-1) s += bondLine(a+59,100,a+span-9,100);
+  }
+  if(brackets){
+    const first = 30-16, last = 30+(n-1)*span+66;
+    s += `<path d="M${first} 56 L${first} 144 M${last} 56 L${last} 144" stroke="var(--fg)" stroke-width="2" fill="none"/>`;
+    s += `<text class="lbl" x="${last+10}" y="66" style="font-size:16px">n</text>`;
+  }
+  s += bondLine(4,100,20,100,true) + bondLine(30+(n-1)*span+60,100,30+(n-1)*span+80,100,true);
+  return s + '</g>';
+}
+function svgWrap(inner, h=200){ return `<svg viewBox="0 0 320 ${h}" class="stage" role="img">${inner}</svg>`; }
+
+/* ============ ANIMATIONS (watch) ============ */
+
+function distApp(){
+  const beads=[]; for(let r=0;r<9;r++) for(let c=0;c<4;c++){ const x=108+c*14+(r%2?7:0), y=352+r*16; if(x<150) beads.push(`<circle cx="${x}" cy="${y}" r="6.5" fill="var(--card)" stroke="var(--fg)" stroke-width="1"/>`); }
+  return `<defs><clipPath id="flclip"><circle cx="128" cy="670" r="80"/></clipPath></defs>
+  <rect x="124" y="20" width="7" height="288" fill="none" stroke="var(--fg)" stroke-width="1.5"/><circle cx="127.5" cy="308" r="4" fill="var(--fg)"/>
+  <rect x="100" y="207" width="55" height="53" fill="var(--muted)" opacity=".45"/>
+  <rect x="100" y="260" width="55" height="260" fill="none" stroke="var(--fg)" stroke-width="1.5"/>
+  ${beads.join('')}
+  <rect x="88" y="520" width="80" height="37" fill="var(--muted)" opacity=".45"/>
+  <rect x="100" y="557" width="55" height="45" fill="none" stroke="var(--fg)" stroke-width="1.5"/>
+  <circle cx="128" cy="670" r="80" fill="var(--card)" stroke="var(--fg)" stroke-width="2"/>
+  <rect x="40" y="688" width="180" height="100" fill="#b5b5b5" opacity=".85" clip-path="url(#flclip)"/>
+  <line x1="155" y1="312" x2="232" y2="336" stroke="var(--fg)" stroke-width="1.5"/><line x1="155" y1="322" x2="232" y2="346" stroke="var(--fg)" stroke-width="1.5"/>
+  <line x1="232" y1="322" x2="522" y2="392" stroke="var(--fg)" stroke-width="1.5"/><line x1="232" y1="356" x2="522" y2="426" stroke="var(--fg)" stroke-width="1.5"/>
+  <line x1="232" y1="338" x2="522" y2="408" stroke="var(--fg)" stroke-width="1.5"/>
+  <line x1="284" y1="322" x2="284" y2="282" stroke="var(--fg)" stroke-width="1.5"/><polygon points="284,276 280,284 288,284" fill="var(--fg)"/>
+  <line x1="484" y1="426" x2="484" y2="460" stroke="var(--fg)" stroke-width="1.5"/><polygon points="484,466 480,458 488,458" fill="var(--fg)"/>
+  <line x1="522" y1="408" x2="560" y2="402" stroke="var(--fg)" stroke-width="1.5"/><line x1="560" y1="402" x2="580" y2="420" stroke="var(--fg)" stroke-width="1.5"/><line x1="580" y1="420" x2="580" y2="580" stroke="var(--fg)" stroke-width="1.5"/>
+  <path d="M520 545 L520 715 L648 715 L648 545" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <text x="32" y="90" style="text-anchor:end">X</text><line x1="48" y1="93" x2="125" y2="115" stroke="var(--fg)"/>
+  <text x="232" y="250" style="text-anchor:start">water out</text>
+  <text x="420" y="498" style="text-anchor:start">water in</text>
+  <text x="475" y="297" style="text-anchor:start">Y</text><line x1="465" y1="305" x2="370" y2="345" stroke="var(--fg)"/>
+  <text x="730" y="605" style="text-anchor:start">Z</text><line x1="650" y1="630" x2="720" y2="610" stroke="var(--fg)"/>
+  <text x="-32" y="605" style="text-anchor:end">flask</text><line x1="-22" y1="605" x2="65" y2="625" stroke="var(--fg)"/>
+  <text x="-20" y="725" style="text-anchor:end">mixture of ethanol</text><text x="-20" y="755" style="text-anchor:end">and water</text><line x1="-10" y1="725" x2="80" y2="708" stroke="var(--fg)"/>
+  <line x1="128" y1="800" x2="128" y2="764" stroke="var(--fg)" stroke-width="1.5"/><polygon points="128,758 124,766 132,766" fill="var(--fg)"/>
+  <text x="128" y="847" style="text-anchor:middle">heat</text>`;
+}
+function hl(shape){ return `<g class="an pop">${shape}</g>`; }
+const STEPS = {
+ filt:{title:'Filtration', steps:[
+  {cap:'Pour the mixture into the funnel. The solid is too big to pass through the paper.', kw:'residue', svg:`
+    <path d="M90 60 L210 60 L165 130 L135 130 Z" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <g class="an fall" style="--d:50px"><rect x="115" y="8" width="70" height="36" rx="6" class="liq"/><circle cx="135" cy="28" r="5" class="sol"/><circle cx="165" cy="24" r="5" class="sol"/></g>
+    <rect x="175" y="130" width="90" height="60" rx="4" fill="none" stroke="var(--muted)" stroke-width="2"/>`},
+  {cap:'The liquid drips through the paper. The solid stays on top.', kw:'filtrate', svg:`
+    <path d="M90 60 L210 60 L165 130 L135 130 Z" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <circle class="sol" cx="140" cy="76" r="5"/><circle class="sol" cx="160" cy="82" r="5"/><circle class="sol" cx="150" cy="96" r="5"/>
+    <circle class="liq an fall" style="--d:30px;--t:.1s" cx="148" cy="120" r="4"/><circle class="liq an fall" style="--d:30px;--t:.5s" cx="156" cy="122" r="4"/>
+    <rect x="175" y="130" width="90" height="60" rx="4" fill="none" stroke="var(--muted)" stroke-width="2"/>`},
+  {cap:'Result: residue on the paper. Clear liquid (filtrate) is in the beaker.', kw:'filtrate', svg:`
+    <path d="M90 60 L210 60 L165 130 L135 130 Z" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <circle class="sol" cx="140" cy="76" r="5"/><circle class="sol" cx="160" cy="82" r="5"/><circle class="sol" cx="150" cy="96" r="5"/>
+    <rect x="177" y="150" width="86" height="38" class="liq an rise" style="--d:30px"/>
+    <rect x="175" y="130" width="90" height="60" rx="4" fill="none" stroke="var(--muted)" stroke-width="2"/>`}
+ ]},
+ distB:{title:'Simple distillation', steps:[
+  {cap:'Set up: flask with liquid, thermometer in the neck, condenser (water in at the bottom, out at the top), collecting flask.', kw:'apparatus', svg:`
+    <path d="M30 120 L40 120 L40 140 L75 170 L0 170 L30 140 Z" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <rect x="22" y="150" width="60" height="20" class="liq"/>
+    <line x1="36" y1="30" x2="36" y2="108" stroke="var(--fg)" stroke-width="2"/><circle cx="36" cy="112" r="5" class="hot"/>
+    <text class="lblm" x="58" y="30" style="text-anchor:start">thermometer</text>
+    ${bondLine(66,120,110,120)}
+    <rect x="110" y="108" width="110" height="24" fill="none" stroke="#4a9ede" stroke-width="2" stroke-dasharray="4 3"/>
+    ${bondLine(220,120,260,120)}
+    <rect x="256" y="150" width="40" height="34" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <text class="lblm" x="170" y="100">water in ↑ out</text>`},
+  {cap:'Add anti-bumping granules and heat. The liquid boils smoothly.', kw:'anti-bumping granules', svg:`
+    <path d="M30 120 L40 120 L40 140 L75 170 L0 170 L30 140 Z" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <rect x="22" y="150" width="60" height="20" class="liq"/>
+    <circle class="vap an pop" cx="30" cy="158" r="2"/><circle class="vap an pop" cx="40" cy="160" r="2"/><circle class="vap an pop" cx="50" cy="157" r="2"/>
+    <line x1="36" y1="30" x2="36" y2="108" stroke="var(--fg)" stroke-width="2"/><circle cx="36" cy="112" r="5" class="hot"/>
+    ${bondLine(66,120,110,120)}<text class="lblm" x="90" y="200">granules: smooth boiling</text>`},
+  {cap:'Vapour rises into the side arm. The thermometer reads the boiling point of the pure liquid.', kw:'boiling point', svg:`
+    <path d="M30 120 L40 120 L40 140 L75 170 L0 170 L30 140 Z" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <rect x="22" y="150" width="60" height="20" class="liq"/>
+    <line x1="36" y1="30" x2="36" y2="108" stroke="var(--fg)" stroke-width="2"/><circle cx="36" cy="112" r="5" class="hot"/>
+    <circle class="vap an rise" cx="70" cy="122" r="6" style="--d:-20px;--t:0s"/><circle class="vap an rise" cx="100" cy="122" r="6" style="--d:-20px;--t:.4s"/>
+    ${bondLine(66,120,110,120)}<text class="lblm" x="150" y="30">thermometer reads boiling point</text>`},
+  {cap:'The condenser cools the vapour. It turns back into liquid and drips into the collecting flask.', kw:'condense', svg:`
+    ${bondLine(110,120,250,120)}
+    <rect x="110" y="108" width="110" height="24" fill="none" stroke="#4a9ede" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle class="vap an rise" cx="122" cy="120" r="4" style="--d:-10px;--t:0s"/>
+    <circle class="liq an fall" cx="262" cy="160" r="4" style="--d:20px;--t:.3s"/><circle class="liq an fall" cx="262" cy="166" r="4" style="--d:20px;--t:.8s"/>
+    <rect x="256" y="150" width="40" height="34" fill="none" stroke="var(--muted)" stroke-width="2"/>`},
+  {cap:'Result: the pure liquid (distillate) is collected. Substances with higher boiling points stay in the flask.', kw:'distillate', svg:`
+    <path d="M30 120 L40 120 L40 140 L75 170 L0 170 L30 140 Z" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <rect x="22" y="168" width="60" height="8" class="liq"/>
+    <rect x="256" y="150" width="40" height="34" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <rect x="258" y="166" width="36" height="16" class="liq an grow"/>
+    <text class="lblm" x="276" y="198">distillate</text><text class="lblm" x="52" y="198">left behind</text>`}
+ ]},
+ ionic:{title:'Ionic bonding', steps:[
+  {cap:'A sodium atom has one outer electron. A chlorine atom has seven.', kw:'outer electrons', svg:`
+    <circle class="atomA" cx="90" cy="100" r="34"/><text class="lbl" x="90" y="104">Na</text><circle class="e" cx="124" cy="100" r="4"/>
+    <circle class="atomB" cx="210" cy="100" r="34"/><text class="lbl" x="210" y="104">Cl</text>
+    <circle class="e" cx="176" cy="88" r="3"/><circle class="e" cx="244" cy="88" r="3"/><circle class="e" cx="244" cy="112" r="3"/><circle class="e" cx="176" cy="112" r="3"/>`},
+  {cap:'The outer electron moves to chlorine.', kw:'electron transfer', svg:`
+    <circle class="atomA" cx="90" cy="100" r="34"/><text class="lbl" x="90" y="104">Na</text>
+    <circle class="atomB" cx="210" cy="100" r="34"/><text class="lbl" x="210" y="104">Cl</text>
+    <circle class="e an move" style="--dx:80px" cx="124" cy="100" r="4"/>`},
+  {cap:'Result: Na⁺ and Cl⁻ ions. Opposite charges attract.', kw:'ion', svg:`
+    <circle class="atomA an pop" cx="90" cy="100" r="30"/><text class="lbl" x="90" y="104">Na⁺</text>
+    <circle class="atomB an pop" cx="210" cy="100" r="36"/><text class="lbl" x="210" y="104">Cl⁻</text>
+    <path d="M130 100 L170 100" stroke="var(--accent)" stroke-width="3"/><text class="lblm" x="150" y="86">attraction</text>`},
+  {cap:'Many ions pack into a giant lattice. Each ion is attracted to all its neighbours.', kw:'giant ionic lattice', svg:`
+    <g class="an pop">${[0,1,2,3].map(c=>[0,1,2].map(r=>`<circle class="${(c+r)%2?'atomB':'atomA'}" cx="${70+c*50}" cy="${60+r*50}" r="18"/><text class="lbl" x="${70+c*50}" y="${64+r*50}">${(c+r)%2?'−':'+'}</text>`).join('')).join('')}</g>`}
+ ]},
+ cov:{title:'Covalent bonding', steps:[
+  {cap:'Two hydrogen atoms, each with one electron.', kw:'single electron', svg:`
+    <circle class="atomA" cx="90" cy="100" r="26"/><text class="lbl" x="90" y="104">H</text><circle class="e" cx="112" cy="100" r="3"/>
+    <circle class="atomA" cx="210" cy="100" r="26"/><text class="lbl" x="210" y="104">H</text><circle class="e" cx="188" cy="100" r="3"/>`},
+  {cap:'The atoms move together. Their shells overlap.', kw:'overlap', svg:`
+    <circle class="atomA an move" style="--dx:30px" cx="90" cy="100" r="26"/><text class="lbl an move" style="--dx:30px" x="90" y="104">H</text>
+    <circle class="atomA an move" style="--dx:-30px" cx="210" cy="100" r="26"/><text class="lbl an move" style="--dx:-30px" x="210" y="104">H</text>`},
+  {cap:'The shared pair is attracted to BOTH nuclei. This is the covalent bond.', kw:'shared pair', svg:`
+    <circle class="atomA" cx="120" cy="100" r="26"/><text class="lbl" x="120" y="104">H</text>
+    <circle class="atomA" cx="180" cy="100" r="26"/><text class="lbl" x="180" y="104">H</text>
+    <ellipse cx="150" cy="100" rx="26" ry="12" fill="var(--accent)" opacity=".35" class="an pop"/>
+    <circle class="e" cx="142" cy="100" r="3"/><circle class="e" cx="158" cy="100" r="3"/>
+    <text class="lblm" x="150" y="160">attraction to both nuclei</text>`}
+ ]},
+ collide:{title:'Collision theory', steps:[
+  {cap:'Low energy: the particles collide and bounce apart. No reaction.', kw:'unsuccessful collision', svg:`
+    <circle class="cold an move" style="--dx:70px" cx="70" cy="100" r="12"/><circle class="cold an move" style="--dx:-70px" cx="230" cy="100" r="12"/><text class="lblm" x="150" y="160">no reaction</text>`},
+  {cap:'High energy: they reach the activation energy. The collision is successful.', kw:'activation energy', svg:`
+    <circle class="hot an move" style="--dx:70px" cx="70" cy="100" r="12"/><circle class="hot an move" style="--dx:-70px" cx="230" cy="100" r="12"/>
+    <g class="an pop" style="--t:.9s"><polygon points="150,70 156,92 178,92 160,104 166,126 150,112 134,126 140,104 122,92 144,92" fill="var(--warn)"/></g><text class="lblm" x="150" y="160">successful collision</text>`}
+ ]},
+ surf:{title:'Surface area', steps:[
+  {cap:'One large lump: only the outside touches the acid.', kw:'surface area', svg:`<rect x="100" y="60" width="100" height="80" rx="6" fill="#c8c2b6"/><text class="lblm" x="150" y="170">small surface area</text>`},
+  {cap:'Break into small chips: the same mass has much more surface area.', kw:'more particles', svg:`<g class="an pop">${[0,1,2,3].map(c=>[0,1].map(r=>`<rect x="${66+c*44}" y="${66+r*42}" width="30" height="26" rx="4" fill="#c8c2b6"/>`).join('')).join('')}</g><text class="lblm" x="150" y="170">large surface area</text>`}
+ ]},
+ fracB:{title:'Fractional distillation: apparatus', steps:[
+  {cap:'Crude oil is heated in a flask. A tall fractionating column sits on top, with a thermometer at its top.', kw:'fractionating column', svg:`
+    <rect x="134" y="40" width="34" height="120" rx="4" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    ${[60,78,96,114,132,150].map(y=>`<circle cx="151" cy="${y}" r="5" fill="none" stroke="var(--muted)"/>`).join('')}
+    <line x1="151" y1="14" x2="151" y2="40" stroke="var(--fg)" stroke-width="2"/><circle cx="151" cy="12" r="4" class="hot"/>
+    <text class="lblm" x="200" y="20" style="text-anchor:start">thermometer</text><text class="lblm" x="200" y="60" style="text-anchor:start">glass beads</text>
+    <path d="M120 170 L182 170 L200 196 L104 196 Z" fill="none" stroke="var(--muted)" stroke-width="2"/><rect x="112" y="176" width="80" height="16" class="liq"/>`},
+  {cap:'Vapour rises. The column is hot at the bottom and cooler at the top.', kw:'temperature gradient', svg:`
+    <rect x="134" y="40" width="34" height="120" rx="4" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <rect x="135" y="40" width="32" height="40" class="cold" opacity=".25"/><rect x="135" y="120" width="32" height="40" class="hot" opacity=".3"/>
+    <circle class="vap an rise" cx="151" cy="170" r="6" style="--d:-70px;--t:0s"/><circle class="vap an rise" cx="146" cy="140" r="6" style="--d:-80px;--t:.5s"/><circle class="vap an rise" cx="157" cy="110" r="6" style="--d:-80px;--t:1s"/>
+    <text class="lblm" x="220" y="50" style="text-anchor:start">cooler</text><text class="lblm" x="220" y="150" style="text-anchor:start">hotter</text>`},
+  {cap:'Each fraction condenses on the beads where its boiling point is reached. Heavy fractions condense low; light ones high.', kw:'condense on beads', svg:`
+    <rect x="134" y="40" width="34" height="120" rx="4" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <rect x="140" y="128" width="22" height="10" class="liq an pop" style="--t:.1s"/><rect x="140" y="98" width="22" height="10" class="liq an pop" style="--t:.5s"/><rect x="140" y="68" width="22" height="10" class="liq an pop" style="--t:.9s"/>
+    <text class="lblm" x="200" y="132" style="text-anchor:start">heavy fraction</text><text class="lblm" x="200" y="72" style="text-anchor:start">light fraction</text>`},
+  {cap:'Fractions are collected in order: gases first, then petrol, kerosene and so on.', kw:'fraction', svg:`
+    <rect x="134" y="40" width="34" height="120" rx="4" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <text class="lblm" x="200" y="30" style="text-anchor:start">gases: first</text><text class="lblm" x="200" y="80" style="text-anchor:start">petrol</text>
+    <text class="lblm" x="200" y="120" style="text-anchor:start">kerosene</text><text class="lblm" x="200" y="160" style="text-anchor:start">fuel oil / bitumen: last</text>`}
+ ]},
+ subst:{title:'Alkane + bromine (UV)', steps:[
+  {cap:'Ethane: only single bonds. Under UV light, bromine splits into atoms.', kw:'UV light', svg:`<text class="lblm" x="150" y="30">UV</text>${ethaneSVG()}<circle class="atomB" cx="60" cy="170" r="8"/><circle class="atomB an pop" cx="80" cy="170" r="8"/>`},
+  {cap:'One hydrogen is replaced by a bromine atom (substitution).', kw:'substitution', svg:`${ethaneSVG()}<circle class="atomB an pop" cx="60" cy="150" r="10"/><text class="lbl" x="60" y="154">Br</text>`},
+  {cap:'HBr is made and leaves. Product: bromoethane, C₂H₅Br.', kw:'HBr', svg:`${ethaneSVG()}<text class="lblm" x="150" y="190">C₂H₅Br + HBr</text>`}
+ ]},
+ addene:{title:'Alkene + bromine (addition)', steps:[
+  {cap:'Ethene: a C=C double bond. Bromine is a Br–Br molecule.', kw:'double bond', svg:`${alkeneSVG(false)}<circle class="atomB" cx="50" cy="165" r="8"/><circle class="atomB" cx="66" cy="165" r="8"/>`},
+  {cap:'The double bond opens. Each carbon gains one bromine atom (addition).', kw:'addition', svg:`${alkeneSVG(false).replace('x1="119" y1="96" x2="151" y2="96"','x1="119" y1="100" x2="151" y2="100"').replace('x1="119" y1="104" x2="151" y2="104"','x1="119" y1="100" x2="151" y2="100"')}<circle class="atomB an pop" cx="98" cy="60" r="10"/><circle class="atomB an pop" cx="202" cy="140" r="10"/>`},
+  {cap:'Result: dibromoethane, C₂H₄Br₂. The orange bromine water turns colourless.', kw:'decolourises', svg:`${alkeneSVG(false)}<text class="lblm" x="150" y="190">C₂H₄Br₂ · colourless</text>`}
+ ]}
+};
+function mountStepper(host, key){
+  const S = STEPS[key]; if(!S) return;
+  let i = 0, timer = null;
+  host.className = 'stepper';
+  host.innerHTML = `<div><b>${S.title}</b></div><svg class="stage" viewBox="${S.vb||'0 0 300 210'}" role="img" aria-label="${S.title}"></svg>
+    <div class="cap" aria-live="polite"></div><div class="kw"></div>
+    <div class="btns"><button class="btn" data-a="prev">Prev</button><button class="btn" data-a="play">Play</button><button class="btn" data-a="next">Next</button><span class="lblm" data-c></span></div>`;
+  const stage = host.querySelector('.stage'), cap = host.querySelector('.cap'), kw = host.querySelector('.kw'),
+        cnt = host.querySelector('[data-c]'), play = host.querySelector('[data-a=play]');
+  function render(){ const st = S.steps[i]; stage.innerHTML = st.svg; cap.textContent = `${i+1}. ${st.cap}`;
+    kw.innerHTML = `Keyword: <span class="kwchip">${st.kw}</span>`; cnt.textContent = `${i+1} / ${S.steps.length}`; }
+  function stop(){ clearInterval(timer); timer = null; play.textContent = 'Play'; }
+  host.addEventListener('click', e => {
+    const a = e.target.closest('[data-a]'); if(!a) return; const k = a.dataset.a;
+    if(k==='prev'){ stop(); i = Math.max(0,i-1); render(); }
+    if(k==='next'){ stop(); i = Math.min(S.steps.length-1,i+1); render(); }
+    if(k==='play'){ if(timer){ stop(); return; } play.textContent='Pause'; if(i===S.steps.length-1) i=0; render();
+      timer = setInterval(()=>{ if(i>=S.steps.length-1){ stop(); return; } i++; render(); }, 3400); }
+  });
+  render();
+}
+document.querySelectorAll('[data-anim]').forEach(h => mountStepper(h, h.dataset.anim));
+
+/* ============ SIMULATORS (you control) ============ */
+const SIMS = {};
+
+/* 1a states */
+SIMS.states = (host) => {
+  host.innerHTML = `<div class="btns" data-b><button class="btn" data-s="solid" aria-pressed="true">Solid</button><button class="btn" data-s="liquid" aria-pressed="false">Liquid</button><button class="btn" data-s="gas" aria-pressed="false">Gas</button><label style="margin-left:10px">Temperature <input type="range" min="0" max="100" value="10" data-t></label></div>
+  <div class="box" style="position:relative;height:200px;overflow:hidden" data-box></div><div class="out" data-o></div>`;
+  const box = host.querySelector('[data-box]'), out = host.querySelector('[data-o]'), rng = host.querySelector('[data-t]');
+  const dots = []; for(let i=0;i<30;i++){ const d=document.createElement('div'); d.style.cssText='position:absolute;width:14px;height:14px;border-radius:50%;background:var(--accent);transition:left 1s ease,top 1s ease'; box.appendChild(d); dots.push(d); }
+  let state='solid';
+  function place(){
+    const T = +rng.value;
+    dots.forEach((d,i)=>{
+      const c=i%6, r=Math.floor(i/6);
+      let x,y;
+      if(state==='solid'){ x=20+c*40; y=20+r*32; }
+      else if(state==='liquid'){ x=10+Math.random()*(box.clientWidth-30); y=110+Math.random()*70; }
+      else { x=10+Math.random()*(box.clientWidth-30); y=10+Math.random()*170; }
+      d.style.left=x+'px'; d.style.top=y+'px';
+      d.style.animation = state==='solid' ? `jig ${(1.2-T/120).toFixed(2)}s ease-in-out infinite alternate` : (state==='gas' ? `drift ${(2-T/80).toFixed(2)}s ease-in-out infinite alternate` : 'none');
+    });
+    const msg = {solid:'Particles fixed in place, vibrating. Heating makes them vibrate more (tap the temperature).', liquid:'Particles touch but can move past each other.', gas:'Particles far apart and moving fast in all directions. Hotter = faster.'};
+    out.innerHTML = `${state[0].toUpperCase()+state.slice(1)}: ${msg[state]}`;
+  }
+  host.querySelector('[data-b]').addEventListener('click', e => { const b=e.target.closest('[data-s]'); if(!b) return;
+    state=b.dataset.s; [...host.querySelectorAll('[data-s]')].forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false')); place(); });
+  rng.addEventListener('input', place);
+  place();
+};
+const extraCSS = document.createElement('style');
+extraCSS.textContent = '@keyframes jig{from{transform:translate(-1px,0)}to{transform:translate(1px,1px)}}@keyframes drift{from{transform:translate(-8px,-4px)}to{transform:translate(8px,4px)}}';
+document.head.appendChild(extraCSS);
+
+/* 1c atoms */
+SIMS.atom = (host) => {
+  host.innerHTML = `<div class="grid2"><div class="box"><h3>Atom builder</h3>
+    <label>Atomic number (protons)</label><input type="number" min="1" max="20" value="5" data-z>
+    <label>Mass number</label><input type="number" min="1" max="40" value="11" data-a>
+    <div class="out" data-o></div></div>
+    <div class="box"><h3>Average atomic mass (isotopes)</h3>
+    <label>Isotope 1 mass number</label><input type="number" value="10" data-m1>
+    <label>Isotope 1 abundance (%)</label><input type="number" value="20.6" step="0.1" data-p1>
+    <label>Isotope 2 mass number</label><input type="number" value="11" data-m2>
+    <div class="out" data-ar></div></div></div>
+    <p class="lede">Purpose: the atomic number tells you the protons, the mass number tells you protons + neutrons. Neutrons = mass number − atomic number. Electrons = atomic number, because the atom is neutral.</p>`;
+  const q = s => host.querySelector(s);
+  function upd(){ const Z=+q('[data-z]').value, A=+q('[data-a]').value;
+    q('[data-o]').innerHTML = A<Z ? '<span class="bad">Mass number must be at least the atomic number.</span>' :
+      `Protons: ${Z} · Neutrons: ${A-Z} · Electrons: ${Z} (neutral atom)`; }
+  function ar(){ const m1=+q('[data-m1]').value, p1=+q('[data-p1]').value, m2=+q('[data-m2]').value, p2=100-p1;
+    q('[data-ar]').innerHTML = `Isotope 2 abundance = ${p2.toFixed(1)}%<br>Ar = (${m1}×${p1} + ${m2}×${p2.toFixed(1)}) ÷ 100 = <b>${((m1*p1+m2*p2)/100).toFixed(2)}</b>`; }
+  host.querySelectorAll('input').forEach(i=>i.addEventListener('input', ()=>{upd();ar();})); upd(); ar();
+};
+
+/* 1d periodic table: elements 1-36 (periods 1-4, with d-block), tap any element for its electron shells */
+const PT = [
+ ['H','hydrogen',1,1,1,'1'],['He','helium',1,18,2,'2'],
+ ['Li','lithium',2,1,3,'2,1'],['Be','beryllium',2,2,4,'2,2'],['B','boron',2,13,5,'2,3'],['C','carbon',2,14,6,'2,4'],['N','nitrogen',2,15,7,'2,5'],['O','oxygen',2,16,8,'2,6'],['F','fluorine',2,17,9,'2,7'],['Ne','neon',2,18,10,'2,8'],
+ ['Na','sodium',3,1,11,'2,8,1'],['Mg','magnesium',3,2,12,'2,8,2'],['Al','aluminium',3,13,13,'2,8,3'],['Si','silicon',3,14,14,'2,8,4'],['P','phosphorus',3,15,15,'2,8,5'],['S','sulfur',3,16,16,'2,8,6'],['Cl','chlorine',3,17,17,'2,8,7'],['Ar','argon',3,18,18,'2,8,8'],
+ ['K','potassium',4,1,19,'2,8,8,1'],['Ca','calcium',4,2,20,'2,8,8,2'],['Sc','scandium',4,3,21,'2,8,9,2'],['Ti','titanium',4,4,22,'2,8,10,2'],['V','vanadium',4,5,23,'2,8,11,2'],['Cr','chromium',4,6,24,'2,8,13,1'],['Mn','manganese',4,7,25,'2,8,13,2'],['Fe','iron',4,8,26,'2,8,14,2'],['Co','cobalt',4,9,27,'2,8,15,2'],['Ni','nickel',4,10,28,'2,8,16,2'],['Cu','copper',4,11,29,'2,8,18,1'],['Zn','zinc',4,12,30,'2,8,18,2'],['Ga','gallium',4,13,31,'2,8,18,3'],['Ge','germanium',4,14,32,'2,8,18,4'],['As','arsenic',4,15,33,'2,8,18,5'],['Se','selenium',4,16,34,'2,8,18,6'],['Br','bromine',4,17,35,'2,8,18,7'],['Kr','krypton',4,18,36,'2,8,18,8']
+];
+function shellsSVG(s, z, cfg){
+  const sh = cfg.split(',').map(Number), R = [22,40,58,76];
+  let out = `<circle cx="150" cy="100" r="15" fill="var(--accent)"/><text x="150" y="104" text-anchor="middle" style="fill:#06201d;font:600 11px var(--f-head)">${s}</text>`;
+  sh.forEach((n,i)=>{ const r = R[i];
+    out += `<circle cx="150" cy="100" r="${r}" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
+    out += `<text x="150" y="${100-r-3}" text-anchor="middle" class="lblm">shell ${i+1}: ${n} e⁻</text>`;
+    for(let k=0;k<n;k++){ const a = -Math.PI/2 + k*2*Math.PI/n;
+      out += `<circle cx="${(150+r*Math.cos(a)).toFixed(1)}" cy="${(100+r*Math.sin(a)).toFixed(1)}" r="4" fill="var(--fg)"/>`; } });
+  return `<svg viewBox="0 0 300 200" class="stage" role="img" aria-label="Electron shells of ${s}, atomic number ${z}">${out}</svg>`;
+}
+SIMS.ptable = (host) => {
+  const cells = PT.map(([s,n,p,g,z]) => `<button class="btn" data-e="${z}" style="grid-column:${g};grid-row:${p};padding:4px 0;font-size:12px;line-height:1.15;text-align:center"><b>${s}</b><br><small class="lblm">${z}</small></button>`).join('');
+  host.innerHTML = `<p class="note">Tap any element to see its electron shells. Rows are periods (number of shells). Columns are groups (outer electrons for Groups 1, 2 and 13–17). Elements 1–36 are shown; the rest of the table is not included on this page. The 8 limit applies to the OUTER shell for the first 20 elements (2, 8, 8). For elements 21–36 the third shell keeps filling up to 18 electrons, so e.g. titanium 2,8,10,2 is correct; these are beyond the core IGCSE rule.</p>
+    <div style="overflow-x:auto"><div style="display:grid;grid-template-columns:repeat(18,minmax(34px,1fr));gap:3px;min-width:640px">${cells}</div></div>
+    <div class="box" data-det style="margin-top:10px">Tap an element.</div>`;
+  host.querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', () => {
+    const [s,name,p,g,z,cfg] = PT.find(x => x[4] === +b.dataset.e);
+    const sh = cfg.split(',').map(Number), outer = sh[sh.length-1];
+    const grp = g === 18 ? 'Group 0 (noble gas): full outer shell, so it does not react readily.'
+      : (g <= 2 ? `Group ${g}: ${outer} outer electron${outer>1?'s':''}.`
+      : (g >= 13 ? `Group ${g-10}: ${outer} outer electron${outer>1?'s':''}.` : 'Transition element.'));
+    host.querySelector('[data-det]').innerHTML = `<h3 style="margin:0 0 6px">${name[0].toUpperCase()+name.slice(1)} (${s})</h3>
+      <div class="grid2"><div>${shellsSVG(s,z,cfg)}</div><div>
+      <p>Atomic number <b>${z}</b>: ${z} protons and ${z} electrons (neutral atom).</p>
+      <p>Electronic configuration <b>${cfg}</b></p>
+      <p>Period <b>${p}</b>: ${sh.length} occupied shell${sh.length>1?'s':''}.</p>
+      <p>${grp}</p></div></div>`;
+  }));
+};
+
+/* 1e balancing simulator */
+SIMS.balance = (host) => {
+  const EQS = {
+    easy: {name:'H₂ + O₂ → H₂O', L:[{f:'H₂',a:{H:2}},{f:'O₂',a:{O:2}}], R:[{f:'H₂O',a:{H:2,O:1}}], ans:[2,1,2]},
+    medium: {name:'Mg + HCl → MgCl₂ + H₂', L:[{f:'Mg',a:{Mg:1}},{f:'HCl',a:{H:1,Cl:1}}], R:[{f:'MgCl₂',a:{Mg:1,Cl:2}},{f:'H₂',a:{H:2}}], ans:[1,2,1,1]},
+    hard: {name:'C₄H₁₀ + O₂ → CO₂ + H₂O (answer: 2, 13, 8, 10)', L:[{f:'C₄H₁₀',a:{C:4,H:10}},{f:'O₂',a:{O:2}}], R:[{f:'CO₂',a:{C:1,O:2}},{f:'H₂O',a:{H:2,O:1}}], ans:[2,13,8,10]},
+    brackets: {name:'Ca(OH)₂ + H₃PO₄ → Ca₃(PO₄)₂ + H₂O (answer: 3, 2, 1, 6)', L:[{f:'Ca(OH)₂',a:{Ca:1,O:2,H:2}},{f:'H₃PO₄',a:{H:3,P:1,O:4}}], R:[{f:'Ca₃(PO₄)₂',a:{Ca:3,P:2,O:8}},{f:'H₂O',a:{H:2,O:1}}], ans:[3,2,1,6]}
+  };
+  let level='easy', coef=[];
+  host.innerHTML = `<div class="btns" data-lv><button class="btn" data-l="easy">Easy</button><button class="btn" data-l="medium">Medium</button><button class="btn" data-l="hard">Hard</button><button class="btn" data-l="brackets">Brackets</button><button class="btn" data-hint>Hint</button><button class="btn" data-reset>Reset</button></div>
+    <h3 data-name></h3><div class="eqrow" data-row></div><div class="box" data-tot></div><div class="out" data-msg></div><p class="lede" data-hintx></p>`;
+  function eq(){ return EQS[level]; }
+  function reset(){ coef = eq().L.concat(eq().R).map(()=>1); }
+  function totals(){ const e=eq(); const tot={L:{},R:{}};
+    e.L.forEach((s,i)=>Object.entries(s.a).forEach(([k,v])=>tot.L[k]=(tot.L[k]||0)+v*coef[i]));
+    e.R.forEach((s,j)=>Object.entries(s.a).forEach(([k,v])=>tot.R[k]=(tot.R[k]||0)+v*coef[e.L.length+j]));
+    return tot; }
+  function render(){
+    const e=eq(), n=e.L.length+e.R.length; host.querySelector('[data-name]').textContent=e.name;
+    const row = host.querySelector('[data-row]');
+    const side=(list,off,label)=>`<div class="sp"><div class="lblm">${label}</div>${list.map((s,i)=>`<div class="c" style="margin:6px 0"><span>${coef[off+i]} × <b>${s.f}</b><br><small class="lblm">${Object.entries(s.a).map(([k,v])=>k+' '+(v*coef[off+i])).join(', ')} atoms</small></span><span><button class="cnt" data-c="${off+i}" data-d="-1">−</button> <button class="cnt" data-c="${off+i}" data-d="1">+</button></span></div>`).join('')}</div>`;
+    row.innerHTML = side(e.L,0,'Reactants') + '<div class="out">→</div>' + side(e.R,e.L.length,'Products');
+    const t=totals(); const els=[...new Set([...Object.keys(t.L),...Object.keys(t.R)])]; const ok=els.every(k=>(t.L[k]||0)===(t.R[k]||0));
+    host.querySelector('[data-tot]').innerHTML = `<table class="tbl"><tr><th>Element</th><th>Left</th><th>Right</th></tr>${els.map(k=>`<tr><td>${k}</td><td class="${(t.L[k]||0)===(t.R[k]||0)?'ok':'bad'}">${t.L[k]||0}</td><td class="${(t.L[k]||0)===(t.R[k]||0)?'ok':'bad'}">${t.R[k]||0}</td></tr>`).join('')}</table>`;
+    host.querySelector('[data-msg]') ;
+    host.querySelector('[data-msg]') && 0;
+    host.querySelector('.out:last-of-type') ;
+    const msg = ok ? '<span class="ok">Balanced! Every element has the same number of atoms on each side.</span>' : '<span class="bad">Not balanced yet. Look at the table: a red row means the atoms do not match.</span>';
+    host.querySelectorAll('.out')[host.querySelectorAll('.out').length-1].innerHTML = msg;
+    row.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{ const i=+b.dataset.c; coef[i]=Math.max(1,coef[i]+ +b.dataset.d); render(); }));
+  }
+  host.querySelector('[data-lv]').addEventListener('click', e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.l){ level=b.dataset.l==='brackets'?'brackets':b.dataset.l; reset(); render(); }
+    if(b.hasAttribute('data-reset')){ reset(); render(); }
+    if(b.hasAttribute('data-hint')){ const e=eq(); host.querySelector('[data-hintx]').textContent = 'Hint: balance the element that appears in only one species on each side first. Then do the rest. Oxygen and hydrogen are usually last. Answer: '+e.ans.join(', ')+' (left to right).'; }
+  });
+  reset(); render();
+};
+
+/* 1e yield */
+SIMS.yield = (host) => {
+  host.innerHTML = `<div class="box"><h3>Percentage yield</h3>
+    <div class="grid2"><div><label>Actual yield (g)</label><input type="number" value="30" data-a></div><div><label>Theoretical yield (g)</label><input type="number" value="40" data-t></div></div>
+    <div class="out" data-o></div></div>`;
+  const upd=()=>{ const a=+host.querySelector('[data-a]').value, t=+host.querySelector('[data-t]').value;
+    host.querySelector('[data-o]').innerHTML = t ? `% yield = ${a} ÷ ${t} × 100 = <b>${(a/t*100).toFixed(0)}%</b>` : 'Enter the theoretical yield.'; };
+  host.querySelectorAll('input').forEach(i=>i.addEventListener('input',upd)); upd();
+};
+
+/* 3a energy: user sets numbers */
+SIMS.energy = (host) => {
+  host.innerHTML = `<div class="grid2"><div class="box"><h3>ΔH calculator</h3>
+    <label>Mass of water (g)</label><input type="number" value="100" data-w>
+    <label>Temperature rise (°C)</label><input type="number" value="12" data-t>
+    <label>Mass of fuel burned (g)</label><input type="number" value="0.23" step="0.01" data-f>
+    <label>Mr of fuel</label><input type="number" value="46" data-m>
+    <div class="out" data-o></div></div>
+    <div class="box"><h3>Energy profile</h3>
+    <div class="btns"><button class="btn" data-k="exo" aria-pressed="true">Exothermic</button><button class="btn" data-k="endo" aria-pressed="false">Endothermic</button></div>
+    <svg viewBox="0 0 300 200" class="stage" data-ep></svg></div></div>`;
+  const q=s=>host.querySelector(s);
+  function ep(kind){
+    const exo = kind==='exo', r = exo?130:175, p = exo?175:125, pk = exo?40:30;
+    q('[data-ep]').innerHTML = `<line x1="20" y1="10" x2="20" y2="190" stroke="var(--muted)"/><line x1="20" y1="190" x2="290" y2="190" stroke="var(--muted)"/>
+      <text x="4" y="22">E</text><text x="210" y="198">progress</text>
+      <path d="M30 ${r} C80 ${pk} 120 ${pk} 150 ${(r+p)/2} S 200 ${p} 270 ${p}" fill="none" stroke="var(--accent)" stroke-width="3"/>
+      <text x="30" y="${r-8}">reactants</text><text x="222" y="${p+(exo?16:-8)}">products</text>
+      <text x="110" y="${pk-6}">activation energy</text><text x="150" y="${exo?186:14}" style="fill:var(--accent)">${exo?'ΔH < 0 (exothermic)':'ΔH > 0 (endothermic)'}</text>`;
+    host.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.k===kind?'true':'false'));
+  }
+  host.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>ep(b.dataset.k)));
+  function upd(){ const w=+q('[data-w]').value,t=+q('[data-t]').value,f=+q('[data-f]').value,m=+q('[data-m]').value;
+    if(!f||!m){ q('[data-o]').textContent='Enter the fuel mass and Mr.'; return; }
+    const Q=w*4.2*t, n=f/m, kj=Q/n/1000;
+    q('[data-o]').innerHTML = `Q = ${w} × 4.2 × ${t} = ${Q.toFixed(0)} J<br>moles = ${f} ÷ ${m} = ${n.toFixed(4)}<br>ΔH = −${Q.toFixed(0)} ÷ ${n.toFixed(4)} = <b>−${kj.toFixed(0)} kJ/mol</b>`; }
+  host.querySelectorAll('input').forEach(i=>i.addEventListener('input',upd)); upd(); ep('exo');
+};
+
+/* 3b rate: user changes conditions */
+SIMS.rate = (host) => {
+  host.innerHTML = `<div class="btns"><button class="btn" data-c="base" aria-pressed="true">Standard</button><button class="btn" data-c="conc" aria-pressed="false">Higher concentration</button><button class="btn" data-c="temp" aria-pressed="false">Higher temperature</button><button class="btn" data-c="cat" aria-pressed="false">Add catalyst</button></div>
+    <svg viewBox="0 0 300 210" class="stage" data-g></svg><div class="out" data-o></div>`;
+  const C = {base:['M30 180 Q70 60 120 50 T280 40','Standard: reaches the end later.'], conc:['M30 180 Q45 40 85 34 T280 30','Higher concentration: steeper, the reaction is faster; same final volume.'], temp:['M30 180 Q50 42 90 36 T280 30','Higher temperature: more particles have enough energy, so steeper.'], cat:['M30 180 Q55 58 95 46 T280 40','Catalyst: lower activation energy, so faster. Same final volume.']};
+  function draw(k){ host.querySelector('[data-g]').innerHTML = `<line x1="30" y1="10" x2="30" y2="190" stroke="var(--muted)"/><line x1="30" y1="190" x2="290" y2="190" stroke="var(--muted)"/>
+    <text x="4" y="20">volume</text><text x="240" y="206">time</text><path d="${C[k][0]}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+    host.querySelector('[data-o]').textContent = C[k][1];
+    host.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.c===k?'true':'false')); }
+  host.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>draw(b.dataset.c))); draw('base');
+};
+
+/* 4b fractions: user taps */
+SIMS.frac = (host) => {
+  const F = [['Refinery gases','C1–C4','lowest','gas fuel, feedstock',20],['Petrol','C5–C10','low','car fuel',42],['Kerosene','C11–C15','medium','jet fuel',60],['Diesel','C15–C20','medium–high','diesel fuel',76],['Fuel oil','C20+','high','ships, heating',90],['Bitumen','very long','highest','road surfacing',100]];
+  host.innerHTML = `<div data-list></div><div class="out" data-o></div>`;
+  const list = host.querySelector('[data-list]');
+  F.forEach(f=>{ const b=document.createElement('button'); b.className='btn'; b.style.cssText='display:flex;width:100%;gap:8px;align-items:center;margin:4px 0;text-align:left';
+    b.innerHTML = `<span style="width:150px"><b>${f[0]}</b><br><span class="lblm">${f[1]}</span></span><span style="flex:1;height:14px;background:var(--line);border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:${f[4]}%;background:var(--accent)"></span></span>`;
+    b.addEventListener('click',()=>{ host.querySelector('[data-o]').innerHTML = `<b>${f[0]}</b>: boiling point ${f[2]}; used for ${f[3]}. Longer chain → higher boiling point.`; });
+    list.appendChild(b); });
+  host.querySelector('[data-o]').textContent = 'Tap a fraction. Bar length = approximate boiling point.';
+};
+
+/* 4c isomers: draw each structure (skeletal: corners are carbons, hydrogens implied); the formula is counted from the drawing */
+const ISO = {
+  C4H10:[{name:'butane',pts:[[50,80],[100,50],[150,80],[200,50]],b:[[0,1],[1,2],[2,3]]},
+         {name:'methylpropane',pts:[[100,100],[150,70],[200,100],[150,130]],b:[[0,1],[1,2],[1,3]]}],
+  C5H12:[{name:'pentane',pts:[[40,80],[90,50],[140,80],[190,50],[240,80]],b:[[0,1],[1,2],[2,3],[3,4]]},
+         {name:'2-methylbutane',pts:[[50,80],[100,50],[150,80],[200,50],[100,115]],b:[[0,1],[1,2],[2,3],[1,4]]},
+         {name:'2,2-dimethylpropane',pts:[[150,80],[100,50],[200,50],[100,110],[200,110]],b:[[0,1],[0,2],[0,3],[0,4]]}]
+};
+/* 4c isomer compare: pick two structures; the formula is counted from the drawings (the version you liked) */
+SIMS.iso = (host) => {
+  const S = {
+    butane:{name:'Butane (straight chain)', C:4, H:10, svg:()=>butaneSVG()},
+    methyl:{name:'Methylpropane (branched)', C:4, H:10, svg:()=>methylSVG()}
+  };
+  host.innerHTML = `<div class="grid2"><div class="box"><label>Structure A</label><select data-a>${Object.entries(S).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('')}</select>
+    <div data-va></div></div><div class="box"><label>Structure B</label><select data-b>${Object.entries(S).map(([k,v],i)=>`<option value="${k}" ${i?'selected':''}>${v.name}</option>`).join('')}</select>
+    <div data-vb></div></div></div><div class="out" data-o></div>
+    <p class="lede">Count the atoms in each drawing. Two different drawings with the same counts are isomers.</p>`;
+  const q=s=>host.querySelector(s);
+  function upd(){ const A=S[q('[data-a]').value], B=S[q('[data-b]').value];
+    q('[data-va]').innerHTML = `<svg viewBox="0 0 300 200" class="stage">${A.svg()}</svg><div class="lblm">C${A.C} H${A.H}</div>`;
+    q('[data-vb]').innerHTML = `<svg viewBox="0 0 300 200" class="stage">${B.svg()}</svg><div class="lblm">C${B.C} H${B.H}</div>`;
+    const same = A.C===B.C && A.H===B.H, identical = q('[data-a]').value===q('[data-b]').value;
+    q('[data-o]').innerHTML = identical ? 'Same structure selected: this is one molecule, not an isomer.' :
+      (same ? `<span class="ok">Same molecular formula C${A.C}H${A.H}, different structure → these are isomers.</span>` : 'Different molecular formula → not isomers.'); }
+  host.querySelectorAll('select').forEach(s=>s.addEventListener('change',upd)); upd();
+};
+
+SIMS.isoList = (host) => {
+  let f = 'C4H10', k = 0;
+  host.innerHTML = `<div class="btns"><button class="btn" data-f="C4H10">C₄H₁₀</button><button class="btn" data-f="C5H12">C₅H₁₂</button></div>
+    <div class="btns" data-list></div><svg viewBox="0 0 300 180" class="stage" data-svg></svg><div class="out" data-o></div>
+    <p class="note">Each corner of the drawing is a carbon. Hydrogens are not drawn: every carbon has enough hydrogens to make four bonds. Same formula + different structure = isomers.</p>`;
+  const draw = () => {
+    const list = ISO[f], m = list[k];
+    host.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f ? 'true' : 'false'));
+    host.querySelector('[data-list]').innerHTML = list.map((x,i) => `<button class="btn" data-k="${i}" aria-pressed="${i===k}">${x.name}</button>`).join('');
+    const lines = m.b.map(([a,c]) => `<line x1="${m.pts[a][0]}" y1="${m.pts[a][1]}" x2="${m.pts[c][0]}" y2="${m.pts[c][1]}" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/>`).join('');
+    const dots = m.pts.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="10" fill="var(--panel2)" stroke="var(--accent)" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" style="fill:var(--fg);font:600 11px var(--f-head)">C</text>`).join('');
+    host.querySelector('[data-svg]').innerHTML = lines + dots;
+    const C = m.pts.length, H = 2*C + 2;
+    host.querySelector('[data-o]').innerHTML = `<b>${m.name}</b>: ${C} carbons, so C${C}H${H}. ${list.length} isomers of ${f} exist; this is isomer ${k+1}. ${list.length>1 ? 'Each isomer has the same formula but a different arrangement of the carbons.' : ''}`;
+  };
+  host.addEventListener('click', e => {
+    const fb = e.target.closest('[data-f]'); if (fb) { f = fb.dataset.f; k = 0; draw(); return; }
+    const kb = e.target.closest('[data-k]'); if (kb) { k = +kb.dataset.k; draw(); }
+  });
+  draw();
+};
+
+/* 4c guess game: move through the drawings, decide which are C4H10 or C5H12, then check. Counting the carbons in each drawing decides it. */
+SIMS.isoGuess = (host) => {
+  const CAND = {
+    C4H10: [ISO.C4H10[0], ISO.C4H10[1], {name:'propane', pts:[[50,80],[100,50],[150,80]], b:[[0,1],[1,2]]}, ISO.C5H12[0]],
+    C5H12: [ISO.C5H12[0], ISO.C5H12[1], ISO.C5H12[2], ISO.C4H10[0]]
+  };
+  let target = 'C4H10', st = [];
+  const nC = f => +f.match(/C(\d+)/)[1];
+  const draw = m => `<svg viewBox="0 0 300 180" class="stage" role="img" aria-label="${m.name}">${m.b.map(([a,c]) => `<line x1="${m.pts[a][0]}" y1="${m.pts[a][1]}" x2="${m.pts[c][0]}" y2="${m.pts[c][1]}" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/>`).join('')}${m.pts.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="10" fill="var(--panel2)" stroke="var(--accent)" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" style="fill:var(--fg);font:600 11px var(--f-head)">C</text>`).join('')}</svg>`;
+  const reset = () => { st = CAND[target].map(() => null); };
+  const render = msg => {
+    host.querySelector('[data-cards]').innerHTML = CAND[target].map((m,i) => {
+      const label = st[i] === null ? 'Tap: not answered' : st[i] ? `Yes, it is ${target}` : 'No, it is not';
+      return `<div class="box" style="text-align:center">${draw(m)}<button class="btn" data-card="${i}" aria-pressed="${st[i]!==null}">${label}</button></div>`; }).join('');
+    host.querySelector('[data-o]').innerHTML = msg || `Count the carbons in each drawing. Tap a card to say whether it is ${target}; tap again to change your answer.`;
+  };
+  const check = () => {
+    const list = CAND[target], n = nC(target); let right = 0; const lines = [];
+    list.forEach((m,i) => { const C = m.pts.length, truth = C === n, g = st[i];
+      if (g === null) lines.push(`${m.name}: not answered`);
+      else if (g === truth) right++;
+      else lines.push(`${m.name} has ${C} carbons, so it is C${C}H${2*C+2}: ${truth ? 'it IS' : 'it is NOT'} ${target}`); });
+    render(`<span class="${right===list.length?'ok':'bad'}">${right} of ${list.length} correct.</span>${lines.length ? ' ' + lines.join('. ') + '.' : ' Well done.'}`);
+  };
+  host.innerHTML = `<div class="btns"><button class="btn" data-tf="C4H10" aria-pressed="true">Is it C₄H₁₀?</button><button class="btn" data-tf="C5H12" aria-pressed="false">Is it C₅H₁₂?</button><button class="btn" data-check>Check my answers</button><button class="btn" data-reset>Reset</button></div>
+    <div class="grid2" data-cards></div><div class="out" data-o></div>`;
+  host.addEventListener('click', e => {
+    const tf = e.target.closest('[data-tf]');
+    if (tf) { target = tf.dataset.tf; reset(); host.querySelectorAll('[data-tf]').forEach(b => b.setAttribute('aria-pressed', b === tf ? 'true' : 'false')); render(); return; }
+    const c = e.target.closest('[data-card]');
+    if (c) { const i = +c.dataset.card; st[i] = st[i] === null ? true : st[i] === true ? false : null; render(); return; }
+    if (e.target.closest('[data-check]')) { check(); return; }
+    if (e.target.closest('[data-reset]')) { reset(); render(); }
+  });
+  reset(); render();
+};
+
+/* 4c molecule builder: drag carbons anywhere; tap two carbons to join or unjoin them. Hydrogens and the name follow from the bonds. */
+SIMS.isoBuild = (host) => {
+  const START = {
+    4: [[60,50],[240,50],[60,130],[240,130]],
+    5: [[40,50],[150,40],[260,50],[100,130],[200,130]]
+  };
+  const NAMES = {
+    4: {'1,1,2,2':'butane', '1,1,1,3':'methylpropane'},
+    5: {'1,1,2,2,2':'pentane', '1,1,1,2,3':'2-methylbutane', '1,1,1,1,4':'2,2-dimethylpropane'}
+  };
+  let n = 4, bonds = new Set(), sel = null, msg = '', pos = START[4].map(p => p.slice()), drag = null;
+  const key = (i,j) => i < j ? `${i}-${j}` : `${j}-${i}`;
+  const deg = i => [...bonds].filter(k => k.split('-').map(Number).includes(i)).length;
+  const connected = () => {
+    const seen = new Set([0]), stack = [0];
+    while (stack.length) { const v = stack.pop();
+      [...bonds].forEach(k => { const [a,b] = k.split('-').map(Number);
+        const w = a === v ? b : b === v ? a : -1;
+        if (w >= 0 && !seen.has(w)) { seen.add(w); stack.push(w); } }); }
+    return seen.size === n;
+  };
+  const analyse = () => {
+    if (bonds.size === 0) return 'Tap two carbons to join them, or drag a carbon to move it. Hydrogens appear once the carbons are joined.';
+    const H = [...Array(n).keys()].reduce((t,i) => t + (4 - deg(i)), 0);
+    const formula = `C${n}H${H}`;
+    if (!connected()) return `Not one molecule yet: join all ${n} carbons into one chain or branched shape.`;
+    if (bonds.size !== n - 1) return `This has a ring, so it is not one of these alkanes. Formula: ${formula}.`;
+    const sig = [...Array(n).keys()].map(deg).sort((a,b) => a-b).join(',');
+    const name = NAMES[n][sig];
+    return name ? `This is <b>${name}</b>: ${formula}. Each carbon has 4 bonds in total, so the hydrogens fill the rest.`
+                : `This is a valid chain, but not a named isomer: ${formula}.`;
+  };
+  const render = () => {
+    const lines = [...bonds].map(k => { const [a,b] = k.split('-').map(Number);
+      return `<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/>`; }).join('');
+    const atoms = pos.map(([x,y],i) => { const h = 4 - deg(i);
+      return `<g data-c="${i}" style="cursor:grab"><circle cx="${x}" cy="${y}" r="16" fill="${sel===i?'var(--accent)':'var(--panel2)'}" stroke="var(--accent)" stroke-width="2"/>
+        <text x="${x}" y="${y+5}" text-anchor="middle" style="fill:${sel===i?'#06201d':'var(--fg)'};font:600 14px var(--f-head);pointer-events:none">C</text>
+        <text x="${x}" y="${y+32}" text-anchor="middle" class="lblm" style="pointer-events:none">${h} H</text></g>`; }).join('');
+    host.querySelector('[data-svg]').innerHTML = lines + atoms;
+    host.querySelector('[data-o]').innerHTML = msg || analyse();
+    host.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n ? 'true' : 'false'));
+  };
+  const reset = (nn) => { n = nn; bonds = new Set(); sel = null; msg = ''; pos = START[n].map(p => p.slice()); render(); };
+  host.innerHTML = `<div class="btns"><button class="btn" data-n="4">4 carbons (C₄)</button><button class="btn" data-n="5">5 carbons (C₅)</button><button class="btn" data-clear>Clear</button></div>
+    <svg viewBox="0 0 300 190" class="stage" data-svg style="touch-action:none;user-select:none"></svg><div class="out" data-o></div>
+    <p class="note">Drag a carbon to move it. Tap one carbon, then another, to join them with a single bond; tap a joined pair again to remove the bond. Each carbon can have at most four bonds.</p>`;
+  const svg = host.querySelector('[data-svg]');
+  const toSVG = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+  svg.addEventListener('pointerdown', e => {
+    const c = e.target.closest('[data-c]'); if (!c) return;
+    const p = toSVG(e); drag = {i: +c.dataset.c, moved: false, sx: p.x, sy: p.y};
+    svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const p = toSVG(e);
+    if (Math.hypot(p.x - drag.sx, p.y - drag.sy) > 4) drag.moved = true;
+    if (drag.moved) { pos[drag.i] = [Math.min(284, Math.max(16, p.x)), Math.min(174, Math.max(16, p.y))]; msg = ''; render(); }
+  });
+  const end = () => {
+    if (!drag) return;
+    const i = drag.i, moved = drag.moved; drag = null;
+    if (moved) return;
+    msg = '';
+    if (sel === null) sel = i;
+    else if (sel === i) sel = null;
+    else { const k = key(sel,i);
+      if (bonds.has(k)) bonds.delete(k);
+      else if (deg(sel) < 4 && deg(i) < 4) bonds.add(k);
+      else msg = 'A carbon can have at most four bonds.';
+      sel = null; }
+    render();
+  };
+  svg.addEventListener('pointerup', end);
+  svg.addEventListener('pointercancel', () => { drag = null; });
+  host.addEventListener('click', e => {
+    const nb = e.target.closest('[data-n]'); if (nb) { reset(+nb.dataset.n); return; }
+    if (e.target.closest('[data-clear]')) reset(n);
+  });
+  reset(4);
+};
+
+/* 4d bromine simulator */
+SIMS.bromine = (host) => {
+  host.innerHTML = `<div class="btns"><button class="btn" data-m="ethane" aria-pressed="true">Ethane (alkane)</button><button class="btn" data-m="ethene" aria-pressed="false">Ethene (alkene)</button></div>
+    <div class="btns"><button class="btn" data-uv aria-pressed="false">UV light: off</button><button class="btn" data-add>Add bromine water</button><button class="btn" data-reset>Reset</button></div>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="swatch" data-sw></div><div data-txt style="flex:1;min-width:220px"></div></div>
+    <div class="grid2" style="margin-top:10px"><div class="box"><h3>Reactant</h3><svg viewBox="0 0 300 180" class="stage" data-r></svg></div><div class="box"><h3>Product</h3><svg viewBox="0 0 300 180" class="stage" data-p></svg></div></div>`;
+  let mol='ethane', uv=false, dosed=false;
+  const q=s=>host.querySelector(s);
+  function upd(){
+    q('[data-r]').innerHTML = mol==='ethane' ? ethaneSVG() : alkeneSVG(false);
+    let colour = '#e8862a', txt='', prod='';
+    if(!dosed){ colour='#e8862a'; txt='Bromine water added: orange. Tap "Add bromine water" to test.'; prod=''; }
+    else if(mol==='ethene'){ colour='var(--clear)'; txt='<b>Addition.</b> The orange colour goes colourless straight away (decolourises). Product: dibromoethane, C₂H₄Br₂. No UV needed.';
+      prod = `<svg viewBox="0 0 300 180" class="stage">${alkeneSVG(false).replace(/x1="119" y1="(96|104)" x2="151" y2="(96|104)"/g,'x1="119" y1="100" x2="151" y2="100"')}<circle class="atomB" cx="98" cy="60" r="10"/><circle class="atomB" cx="202" cy="140" r="10"/></svg>`; }
+    else if(uv){ colour='var(--clear)'; txt='<b>Substitution.</b> With UV light, the orange fades to colourless as bromine is used up. Products: bromoethane, C₂H₅Br, and HBr.';
+      prod = `<svg viewBox="0 0 300 180" class="stage">${ethaneSVG()}<text class="lblm" x="150" y="170">C₂H₅Br + HBr</text></svg>`; }
+    else { colour='#e8862a'; txt='<b>No reaction.</b> Ethane stays orange without UV light. Turn UV on and try again.'; prod=''; }
+    q('[data-sw]').style.background = colour;
+    q('[data-txt]').innerHTML = txt;
+    q('[data-p]').outerHTML = `<svg viewBox="0 0 300 180" class="stage" data-p>${prod.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
+    q('[data-uv]').textContent = 'UV light: ' + (uv?'on':'off');
+    q('[data-uv]').setAttribute('aria-pressed', uv?'true':'false');
+  }
+  host.addEventListener('click', e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.m){ mol=b.dataset.m; host.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false')); dosed=false; }
+    if(b.hasAttribute('data-uv')) uv=!uv;
+    if(b.hasAttribute('data-add')) dosed=true;
+    if(b.hasAttribute('data-reset')){ dosed=false; uv=false; }
+    upd();
+  });
+  upd();
+};
+
+/* 4e polymer simulator: user picks number of units and whether the C=C is open */
+SIMS.poly = (host) => {
+  host.innerHTML = `<div class="btns"><label style="margin:0">Units (n): <input type="range" min="1" max="5" value="3" data-n style="width:200px"></label> <span data-nv></span></div>
+    <div class="btns"><button class="btn" data-mono aria-pressed="false">Show monomer (C=C closed)</button></div>
+    <svg viewBox="0 0 330 200" class="stage" data-svg></svg><div class="out" data-o></div>`;
+  const q=s=>host.querySelector(s);
+  function upd(){ const n=+q('[data-n]').value, mono=q('[data-mono]').getAttribute('aria-pressed')==='true';
+    q('[data-nv]').textContent = 'n = '+n;
+    q('[data-svg]').innerHTML = mono ? `<g transform="translate(40,30) scale(1.1)">${alkeneSVG(true)}</g>` : polyChain(n, n>1);
+    q('[data-o]').innerHTML = mono ? 'Monomer: chloroethene, CH₂=CHCl. The C=C double bond makes it addition-capable.' :
+      `Polymer: –[CH₂–CHCl]<sub>${n}</sub>–. Formula (C₂H₃Cl)<sub>${n}</sub>. Every bond shown is single: the C=C has opened and joined the chain.`; }
+  host.addEventListener('input', upd);
+  host.addEventListener('click', e=>{ const b=e.target.closest('[data-mono]'); if(!b) return;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true'?'false':'true');
+    b.textContent = b.getAttribute('aria-pressed')==='true' ? 'Show polymer' : 'Show monomer (C=C closed)'; upd(); });
+  upd();
+};
+
+/* bonding simulators (you control them) */
+function bondSim(host, mode){
+  if (mode==='ionic'){
+    host.innerHTML = `<div class="btns"><button class="btn" data-go aria-pressed="false">Transfer the outer electron</button></div>
+      <svg viewBox="0 0 300 200" class="stage"><circle class="atomA" cx="90" cy="100" r="34"/><text class="lbl" data-na x="90" y="104">Na</text>
+      <circle class="atomB" cx="210" cy="100" r="34"/><text class="lbl" data-cl x="210" y="104">Cl</text>
+      <circle class="e" data-e cx="124" cy="100" r="4" style="transition:transform 1.2s ease"/>
+      <circle class="e" cx="176" cy="88" r="3"/><circle class="e" cx="244" cy="88" r="3"/><circle class="e" cx="244" cy="112" r="3"/><circle class="e" cx="176" cy="112" r="3"/></svg>
+      <div class="out" data-o>Na has 1 outer electron and Cl has 7. Press the button to move the electron.</div>`;
+    const go = host.querySelector('[data-go]');
+    go.addEventListener('click', () => {
+      const on = go.getAttribute('aria-pressed') !== 'true';
+      go.setAttribute('aria-pressed', on?'true':'false'); go.textContent = on ? 'Reset' : 'Transfer the outer electron';
+      host.querySelector('[data-e]').style.transform = on ? 'translateX(80px)' : '';
+      host.querySelector('[data-na]').textContent = on ? 'Na⁺' : 'Na';
+      host.querySelector('[data-cl]').textContent = on ? 'Cl⁻' : 'Cl';
+      host.querySelector('[data-o]').textContent = on ? 'Na loses its outer electron (becomes Na⁺). Cl gains it (becomes Cl⁻). Opposite charges attract: this is the ionic bond.' : 'Na has 1 outer electron and Cl has 7. Press the button to move the electron.';
+    });
+  }
+  if (mode==='cov'){
+    host.innerHTML = `<label>Distance between the two H nuclei: <input type="range" min="20" max="160" value="160" data-d></label>
+      <svg viewBox="0 0 300 200" class="stage" data-svg></svg><div class="out" data-o></div>`;
+    const draw = () => {
+      const d = +host.querySelector('[data-d]').value, cx = 150, x1 = cx - d/2, x2 = cx + d/2;
+      const bond = Math.abs(d-60) <= 12;
+      const pair = bond ? `<ellipse cx="${cx}" cy="100" rx="${(d/2)+6}" ry="12" fill="var(--accent)" opacity=".35"/><circle class="e" cx="${cx-6}" cy="100" r="3"/><circle class="e" cx="${cx+6}" cy="100" r="3"/>` : '';
+      host.querySelector('[data-svg]').innerHTML = `<circle class="atomA" cx="${x1}" cy="100" r="22"/><text class="lbl" x="${x1}" y="104">H</text>
+        <circle class="atomA" cx="${x2}" cy="100" r="22"/><text class="lbl" x="${x2}" y="104">H</text>${pair}`;
+      host.querySelector('[data-o]').innerHTML = d < 40 ? '<span class="bad">Too close: the nuclei repel each other. Not a stable arrangement.</span>'
+        : bond ? '<span class="ok">Shared pair held between both nuclei: a covalent bond (H₂).</span>'
+        : d > 100 ? 'Far apart: no bond. The atoms have not overlapped.'
+        : 'Getting closer. The shared pair forms only at the bonding distance.';
+    };
+    host.querySelector('[data-d]').addEventListener('input', draw); draw();
+  }
+  if (mode==='metal'){
+    const ions = (shift) => { let s=''; for(let r=0;r<3;r++) for(let c=0;c<5;c++){ const x=50+c*40, y=60+r*40 + (r===1 ? shift : 0); s+=`<circle class="atomA" cx="${x}" cy="${y}" r="13"/><text class="lbl" x="${x}" y="${y+4}">+</text>`; } return s; };
+    host.innerHTML = `<div class="btns"><button class="btn" data-sea aria-pressed="false">Show delocalised electrons</button><button class="btn" data-slide aria-pressed="false">Slide the middle layer</button></div>
+      <svg viewBox="0 0 260 180" class="stage" data-svg></svg><div class="out" data-o>Positive ions in a lattice.</div>`;
+    let sea=false, slide=false;
+    const draw = () => {
+      const shift = slide ? 20 : 0;
+      let electrons = '';
+      if (sea) for (let k=0;k<12;k++) electrons += `<circle class="e" cx="${30+(k*37)%220}" cy="${25+(k*53)%130}" r="3"/>`;
+      host.querySelector('[data-svg]').innerHTML = ions(shift) + electrons;
+      host.querySelector('[data-o]').textContent = !sea ? 'Positive ions in a lattice. Nothing holds them together yet.'
+        : slide ? 'The middle layer slid, but the sea of delocalised electrons still holds the ions together. The bond is not broken, so the metal is malleable.'
+        : 'The delocalised electrons (the "sea") are attracted to the positive ions: this is the metallic bond.';
+      host.querySelector('[data-sea]').setAttribute('aria-pressed', sea?'true':'false');
+      host.querySelector('[data-slide]').setAttribute('aria-pressed', slide?'true':'false');
+    };
+    host.addEventListener('click', e => {
+      if (e.target.closest('[data-sea]')) sea = !sea;
+      if (e.target.closest('[data-slide]')) slide = !slide;
+      if (e.target.closest('button')) draw();
+    });
+    draw();
+  }
+}
+SIMS.bondIonic = h => bondSim(h, 'ionic');
+SIMS.bondCov = h => bondSim(h, 'cov');
+SIMS.bondMet = h => bondSim(h, 'metal');
+
+
+/* ===== helpers and original simulators added for the Double Award rebuild ===== */
+const tbl = (head, rows) => `<table class="tbl"><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const SVGW = (h, inner, label) => `<svg viewBox="0 0 320 ${h}" class="stage" role="img" aria-label="${label||'diagram'}">${inner}</svg>`;
+
+/* 1(b) paper chromatography: original data, not from a past paper */
+SIMS.chromO = (host) => {
+  const PX = 20; // 20 px = 1 cm
+  const lanes = [
+    {n:'Pen X', x:80,  spots:[0.20,0.52]},
+    {n:'Pen Y', x:140, spots:[0.52]},
+    {n:'Pen Z', x:200, spots:[0.20,0.52,0.84]},
+    {n:'Pen W', x:260, spots:[0.84]}];
+  const cols = ['#d64545','#2e9d5b','#e0b020'];
+  host.innerHTML = `<div class="box"><h3>Paper chromatography (made-up pens)</h3>
+    <label>Solvent run: <span data-pc>0</span>%</label><input type="range" min="0" max="100" value="0" data-t>
+    <svg viewBox="0 0 320 240" class="stage" role="img" aria-label="Chromatography paper with four pens"></svg>
+    <div class="out" data-o><small>Tap a spot to measure it. Pencil line (start) is at the bottom.</small></div></div>`;
+  const svg = host.querySelector('svg'); let sel = null;
+  const draw = () => {
+    const t = +host.querySelector('[data-t]').value/100, H = 150, y0 = 200;
+    host.querySelector('[data-pc]').textContent = Math.round(t*100);
+    let s = `<rect x="40" y="30" width="250" height="190" fill="var(--panel2)" stroke="var(--line)"/>
+      <line x1="40" y1="${y0}" x2="290" y2="${y0}" stroke="var(--muted)" stroke-dasharray="4 3"/><text class="lblm" x="300" y="${y0+4}" style="text-anchor:start">start</text>
+      <line x1="40" y1="${y0-H*t}" x2="290" y2="${y0-H*t}" stroke="var(--accent)"/><text class="lblm" x="46" y="${y0-H*t-4}" style="text-anchor:start">solvent front</text>`;
+    lanes.forEach(l=>{ s += `<text class="lblm" x="${l.x}" y="${y0+16}">${l.n}</text>`;
+      l.spots.forEach((rf,i)=>{ const y = y0 - H*t*rf, on = sel && sel.n===l.n && sel.i===i;
+        s += `<circle class="spot" data-n="${l.n}" data-i="${i}" cx="${l.x}" cy="${y}" r="${on?9:7}" fill="${cols[i%3]}" stroke="${on?'#fff':'none'}" stroke-width="2"/>`; }); });
+    svg.innerHTML = s;
+    svg.querySelectorAll('.spot').forEach(c=>c.onclick=()=>{ sel={n:c.dataset.n,i:+c.dataset.i}; draw(); });
+    const o = host.querySelector('[data-o]');
+    if (!sel) { o.innerHTML = '<small>Tap a spot to measure it.</small>'; return; }
+    const l = lanes.find(z=>z.n===sel.n), rf = l.spots[sel.i], d = H*t*rf/PX, f = H*t/PX;
+    o.innerHTML = f>0 ? `Spot moved <b>${d.toFixed(1)} cm</b>; solvent front moved <b>${f.toFixed(1)} cm</b>.<br>Rf = ${d.toFixed(1)} ÷ ${f.toFixed(1)} = <b>${(d/f).toFixed(2)}</b> <small>(same for the same dye in any pen)</small>` : '<small>Run the solvent first.</small>';
+  };
+  host.querySelector('[data-t]').addEventListener('input', draw); draw();
+};
+
+/* 2(b) halogen displacement */
+SIMS.halo = (host) => {
+  const H = ['chlorine','bromine','iodine'], X = ['chloride','bromide','iodide'], sym = ['Cl','Br','I'];
+  const colour = ['colourless solution','orange/brown solution','brown solution'];
+  host.innerHTML = `<div class="box"><h3>Halogen displacement</h3>
+    <label>Halogen added</label><div class="btns" data-h>${H.map((h,i)=>`<button class="btn" data-i="${i}" aria-pressed="${i===0}">${h}</button>`).join('')}</div>
+    <label>Potassium halide solution</label><div class="btns" data-x>${X.map((h,i)=>`<button class="btn" data-i="${i}" aria-pressed="${i===1}">potassium ${h}</button>`).join('')}</div>
+    <div class="out" data-o></div></div>`;
+  let h = 0, x = 1;
+  const upd = () => {
+    host.querySelectorAll('[data-h] .btn').forEach((b,i)=>b.setAttribute('aria-pressed', i===h));
+    host.querySelectorAll('[data-x] .btn').forEach((b,i)=>b.setAttribute('aria-pressed', i===x));
+    host.querySelector('[data-o]').innerHTML = h < x
+      ? `<span class="ok">Reaction.</span> ${H[h]} is more reactive than ${X[x]}'s halogen, so it displaces it. Solution turns ${colour[x]}.<br>${sym[h]}₂ + 2K${sym[x]} → 2K${sym[h]} + ${sym[x]}₂`
+      : `<span class="bad">No reaction.</span> ${H[h]} is not more reactive than ${H[x]}, so it cannot displace ${X[x]} ions.`;
+  };
+  host.querySelectorAll('[data-h] .btn').forEach(b=>b.onclick=()=>{h=+b.dataset.i;upd();});
+  host.querySelectorAll('[data-x] .btn').forEach(b=>b.onclick=()=>{x=+b.dataset.i;upd();}); upd();
+};
+
+/* 2(d) metal displacement */
+SIMS.metdisp = (host) => {
+  const M = ['magnesium','zinc','iron','copper','silver'], S = {magnesium:'Mg',zinc:'Zn',iron:'Fe',copper:'Cu',silver:'Ag'};
+  const col = {magnesium:'colourless',zinc:'colourless',iron:'pale green',copper:'blue',silver:'colourless'};
+  host.innerHTML = `<div class="box"><h3>Metal in a salt solution</h3>
+    <label>Metal added (strip)</label><div class="btns" data-m>${M.map((m,i)=>`<button class="btn" data-i="${i}" aria-pressed="${i===2}">${m}</button>`).join('')}</div>
+    <label>Solution of the sulfate of</label><div class="btns" data-s>${M.slice(0,4).map((m,i)=>`<button class="btn" data-i="${i}" aria-pressed="${i===3}">${m}</button>`).join('')}</div>
+    <div class="out" data-o></div><small class="note">Order of reactivity used: magnesium, zinc, iron, copper, silver.</small></div>`;
+  let a = 2, b = 3;
+  const upd = () => {
+    host.querySelectorAll('[data-m] .btn').forEach((e,i)=>e.setAttribute('aria-pressed', i===a));
+    host.querySelectorAll('[data-s] .btn').forEach((e,i)=>e.setAttribute('aria-pressed', i===b));
+    const A = M[a], B = M[b];
+    host.querySelector('[data-o]').innerHTML = a < b
+      ? `<span class="ok">Displacement.</span> ${A} is more reactive than ${B}, so ${B} metal is deposited on the strip and the solution changes from ${col[B]} to ${col[A]}.<br>${S[A]} + ${S[B]}SO₄ → ${S[A]}SO₄ + ${S[B]}`
+      : `<span class="bad">No reaction.</span> ${A} is ${a===b?'the same metal':'less reactive than '+B}, so it cannot displace ${B} from its salt.`;
+  };
+  host.querySelectorAll('[data-m] .btn').forEach(e=>e.onclick=()=>{a=+e.dataset.i;upd();});
+  host.querySelectorAll('[data-s] .btn').forEach(e=>e.onclick=()=>{b=+e.dataset.i;upd();}); upd();
+};
+
+/* 2(e) indicators */
+SIMS.indic = (host) => {
+  const UI = ['#e53935','#e53935','#ef5350','#fb8c00','#fb8c00','#fdd835','#fdd835','#43a047','#26a69a','#1e88e5','#1e88e5','#5e35b1','#5e35b1','#5e35b1','#5e35b1'];
+  host.innerHTML = `<div class="box"><h3>pH and indicators</h3>
+    <label>pH: <b data-v>7</b></label><input type="range" min="0" max="14" value="7" data-p>
+    <div class="btns" data-sw style="gap:14px"></div><div class="out" data-o></div>
+    <small class="note">Universal indicator colours are approximate. Litmus, phenolphthalein and methyl orange only tell acid from alkali.</small></div>`;
+  const upd = () => {
+    const p = +host.querySelector('[data-p]').value; host.querySelector('[data-v]').textContent = p;
+    const acid = p < 7, alk = p > 7;
+    const items = [['universal indicator', UI[p], ''],
+      ['litmus', acid?'#e53935':alk?'#3f51b5':'#8e63a8', acid?'red':alk?'blue':'purple'],
+      ['phenolphthalein', alk?'#e91e8c':'#e8eef7', alk?'pink':'colourless'],
+      ['methyl orange', acid?'#e53935':alk?'#fdd835':'#fb8c00', acid?'red':alk?'yellow':'orange']];
+    host.querySelector('[data-sw]').innerHTML = items.map(([n,c,t])=>`<div style="text-align:center"><div class="swatch" style="background:${c};width:76px"></div><small>${n}${t?'<br>'+t:''}</small></div>`).join('');
+    host.querySelector('[data-o]').innerHTML = `pH ${p}: <b>${p<=3?'strongly acidic':p<=6?'weakly acidic':p===7?'neutral':p<=10?'weakly alkaline':'strongly alkaline'}</b> (spec 2.29)`;
+  };
+  host.querySelector('[data-p]').addEventListener('input', upd); upd();
+};
+
+/* 2(g) flame tests */
+SIMS.flame = (host) => {
+  const F = [['Li⁺','lithium','red','#e53935'],['Na⁺','sodium','yellow','#fdd835'],['K⁺','potassium','lilac','#b39ddb'],['Ca²⁺','calcium','orange-red','#ff7043'],['Cu²⁺','copper(II)','blue-green','#26c6a0']];
+  host.innerHTML = `<div class="box"><h3>Flame tests</h3><div class="btns" data-b>${F.map((f,i)=>`<button class="btn" data-i="${i}" aria-pressed="${i===0}">${f[0]}</button>`).join('')}</div>
+    <svg viewBox="0 0 320 150" class="stage" role="img" aria-label="Flame test"><rect x="145" y="110" width="30" height="30" fill="var(--muted)"/><path data-f d="M160 110 C130 80 150 50 160 20 C170 50 190 80 160 110Z"/></svg>
+    <div class="out" data-o></div></div>`;
+  const upd = i => { host.querySelectorAll('[data-b] .btn').forEach((b,j)=>b.setAttribute('aria-pressed', i===j));
+    host.querySelector('[data-f]').setAttribute('fill', F[i][3]);
+    host.querySelector('[data-o]').innerHTML = `${F[i][1]} compound → <b>${F[i][2]}</b> flame`; };
+  host.querySelectorAll('[data-b] .btn').forEach(b=>b.onclick=()=>upd(+b.dataset.i)); upd(0);
+};
+
+/* 2(c) syringe oxygen-in-air calculator */
+SIMS.airO2 = (host) => {
+  host.innerHTML = `<div class="box"><h3>% oxygen in air (syringe and hot copper)</h3><div class="grid2">
+    <div><label>Volume of air at the start (cm³)</label><input type="number" value="100" data-a></div>
+    <div><label>Volume left at the end (cm³)</label><input type="number" value="79" data-b></div></div><div class="out" data-o></div></div>`;
+  const upd = () => { const a = +host.querySelector('[data-a]').value, b = +host.querySelector('[data-b]').value;
+    host.querySelector('[data-o]').innerHTML = a>0 && b>=0 && b<=a ? `Oxygen used = ${a} − ${b} = ${a-b} cm³<br>% oxygen = ${a-b} ÷ ${a} × 100 = <b>${((a-b)/a*100).toFixed(1)}%</b>` : 'Enter sensible volumes.'; };
+  host.querySelectorAll('input').forEach(i=>i.addEventListener('input',upd)); upd();
+};
+
+/* SVG diagrams built from data */
+const phSVG = () => { const C = ['#e53935','#e53935','#ef5350','#fb8c00','#fb8c00','#fdd835','#fdd835','#43a047','#26a69a','#1e88e5','#1e88e5','#5e35b1','#5e35b1','#5e35b1','#5e35b1'];
+  return SVGW(120, C.map((c,i)=>`<rect x="${10+i*20}" y="30" width="20" height="36" fill="${c}"/><text class="lblm" x="${20+i*20}" y="84">${i}</text>`).join('')
+    + `<text class="lblm" x="50" y="20">strongly acidic 0–3</text><text class="lblm" x="150" y="20" style="fill:var(--muted)">weak 4–6</text><text class="lblm" x="170" y="108">7 neutral</text><text class="lblm" x="228" y="20">weak 8–10</text><text class="lblm" x="285" y="108">strongly alkaline 11–14</text>`, 'pH scale'); };
+const airSVG = () => { const D = [['nitrogen',78,'#4fd1c5'],['oxygen',21,'#f6ad55'],['argon',0.9,'#a9b6cc'],['carbon dioxide',0.04,'#fc8181']];
+  return SVGW(150, D.map((d,i)=>`<text x="10" y="${28+i*30}" style="font-size:12px">${d[0]}</text><rect x="110" y="${14+i*30}" width="${Math.max(2,d[1]*2.4)}" height="18" fill="${d[2]}"/><text x="${116+Math.max(2,d[1]*2.4)}" y="${28+i*30}" style="font-size:12px">about ${d[1]}%</text>`).join(''), 'Gases in dry air'); };
+const ladderSVG = () => { const R = [['potassium','K'],['sodium','Na'],['lithium','Li'],['calcium','Ca'],['magnesium','Mg'],['aluminium','Al'],['zinc','Zn'],['iron','Fe'],['copper','Cu'],['silver','Ag'],['gold','Au']];
+  return SVGW(250, R.map((r,i)=>`<rect x="70" y="${6+i*21}" width="${180-i*10}" height="18" rx="4" fill="${i<4?'#f6ad55':i<8?'#4fd1c5':'#a9b6cc'}" opacity=".85"/><text x="76" y="${19+i*21}" style="font-size:12px;fill:#06201d">${r[1]}  ${r[0]}</text>`).join('')
+    + `<text class="lblm" x="30" y="30">most</text><text class="lblm" x="30" y="42">reactive</text><text class="lblm" x="30" y="226">least</text>`, 'Reactivity series'); };
+const statesSVG = () => SVGW(130, `<text x="30" y="40" class="lbl">solid</text><text x="160" y="40" class="lbl">liquid</text><text x="290" y="40" class="lbl">gas</text>
+  <path d="M60 30 H125" stroke="var(--accent)" marker-end="url(#a)"/><path d="M125 50 H60" stroke="var(--warn)"/><path d="M195 30 H260" stroke="var(--accent)"/><path d="M260 50 H195" stroke="var(--warn)"/>
+  <text class="lblm" x="92" y="24">melting</text><text class="lblm" x="92" y="64">freezing</text><text class="lblm" x="228" y="24">boiling</text><text class="lblm" x="228" y="64">condensing</text>
+  <path d="M30 80 H290" stroke="var(--accent)"/><text class="lblm" x="160" y="76">sublimation (solid → gas, heat)</text><text class="lblm" x="160" y="104">heating gives particles energy; cooling takes it away</text>`, 'Changes of state');
+const shellSVG = () => SVGW(200, `<circle cx="160" cy="100" r="22" fill="#4fd1c5"/><text x="160" y="104" text-anchor="middle" style="fill:#06201d">p, n</text>
+  <circle cx="160" cy="100" r="46" fill="none" stroke="#a9b6cc" stroke-dasharray="4 4"/><circle cx="206" cy="100" r="5" fill="#fff"/><circle cx="114" cy="100" r="5" fill="#fff"/>
+  <circle cx="160" cy="100" r="76" fill="none" stroke="#a9b6cc" stroke-dasharray="4 4"/><circle cx="160" cy="24" r="5" fill="#fff"/><circle cx="236" cy="100" r="5" fill="#fff"/><circle cx="160" cy="176" r="5" fill="#fff"/><circle cx="84" cy="100" r="5" fill="#fff"/>
+  <text x="160" y="196" text-anchor="middle">nucleus: protons + neutrons · electrons in shells (2, 8, 8…)</text>`, 'Atom');
+const energySVG = () => SVGW(130, `<text class="lbl" x="80" y="20">Exothermic</text><path d="M20 40 H70 V90 H140" stroke="var(--accent)" fill="none" stroke-width="2"/><text class="lblm" x="80" y="115">heat released, temperature rises, ΔH negative</text>
+  <text class="lbl" x="240" y="20">Endothermic</text><path d="M180 90 H230 V40 H300" stroke="var(--warn)" fill="none" stroke-width="2"/><text class="lblm" x="240" y="115">heat taken in, temperature falls, ΔH positive</text>`, 'Exothermic and endothermic');
+
+/* ===== Topics 1 and 2 (4SD0 Issue 4, Chemistry content). All practice questions are original. ===== */
+const DATE = '2026-11-20', VER = 'pending (Verifier)';
+const MSQ = n => `Pearson Edexcel 4CH1 mark scheme, ${n}`;
+const TOPICS = [
+ {name:'1. Principles of Chemistry', subs:[
+  {id:'1a', name:'States of matter', crumb:'1 Principles › (a) States of matter', pts:'1.1–1.4', page:'27',
+   triple:'1.5–1.7 (solubility in g per 100 g, solubility curves, solubility practical) are triple only and are not on this page.',
+   concepts:[
+    ['The three states','<b>Solid:</b> particles in a regular arrangement, very close, vibrating about fixed positions, lowest energy. <b>Liquid:</b> close together but irregular, able to move past each other, more energy. <b>Gas:</b> far apart, moving randomly and quickly in all directions, most energy.'],
+    ['Changes of state','Melting (solid→liquid) and boiling (liquid→gas) need heating: the particles gain energy. Freezing and condensing happen on cooling: the particles lose energy. Sublimation is solid→gas without becoming a liquid.'],
+    ['Diffusion and dilution','Particles move randomly, so they spread from where they are crowded to where they are not until evenly mixed. This explains a coloured solution spreading through water and a gas spreading through air. Diluting a coloured solution makes the colour paler because the same coloured particles are spread through a larger volume.'],
+    ['Solutions','A <b>solute</b> dissolves in a <b>solvent</b> to make a <b>solution</b>. A <b>saturated solution</b> cannot dissolve any more solute at that temperature.']],
+   keywords:['vibrate about fixed positions','regular arrangement','random','melting','freezing','boiling','condensing','sublimation','diffusion','solvent','solute','saturated solution'],
+   eqs:['solid ⇄ liquid ⇄ gas'], svg:statesSVG(),
+   worked:{q:'Ammonia gas and hydrogen chloride gas are released at opposite ends of a glass tube. A white ring forms nearer the hydrogen chloride end. Explain this.', steps:['Both gases are made of particles moving randomly, so they spread (diffuse) along the tube.','Where they meet they react to form white solid ammonium chloride.','Ammonia particles are lighter, move faster and travel further in the same time, so the ring forms nearer the hydrogen chloride end.']},
+   qs:[
+    [2,'Describe the arrangement and movement of the particles in a solid.',['regular arrangement / particles close together','particles vibrate about fixed positions'],'The particles are in a regular arrangement, close together, and vibrate about fixed positions.'],
+    [3,'A drop of blue ink is added to a beaker of still water. After an hour the whole liquid is pale blue. Explain this using particles.',['particles of ink and water move randomly','ink particles spread from where there are many to where there are few (diffusion)','until the particles are evenly mixed'],'The particles move randomly. The ink particles diffuse from the crowded region to the region with few of them until they are evenly spread.'],
+    [3,'Solid iodine is warmed and turns directly into a gas. Name this change of state, say how it is achieved and describe what happens to the energy of the particles.',['sublimation','heating','particles gain energy'],'Sublimation, achieved by heating; the particles gain energy.'],
+    [2,'What is a saturated solution?',['a solution that cannot dissolve any more solute','at that temperature'],'A solution in which no more solute can dissolve at that temperature.']],
+   summary:['Solid: regular, fixed, vibrate. Liquid: close, move past. Gas: far apart, random, fast.','Melting/boiling need heat in; freezing/condensing take heat out; sublimation solid→gas.','Diffusion = random movement from high to low concentration.','Solute + solvent = solution; saturated = no more dissolves at that temperature.'],
+   src:['Spec 4SD0 Issue 4, p.27, points 1.1–1.4','Particle descriptions: MS 2023 Nov Paper 1C Q1(a) (“vibrate around a fixed position”, “regular arrangement of particles”)','“saturated”: MS 2023 Jan Paper 1C Q11(a)'], flag:['Ammonia/hydrogen chloride ring example: standard demonstration, not checked against a paper (NÃO CONFIRMADO)']},
+
+  {id:'1b', name:'Elements, compounds and mixtures', crumb:'1 Principles › (b) Elements, compounds and mixtures', pts:'1.8–1.13', page:'27–28',
+   triple:'',
+   concepts:[
+    ['Classifying','An <b>element</b> has one type of atom. A <b>compound</b> has two or more elements chemically bonded in a fixed ratio. A <b>mixture</b> is not chemically joined and can be separated physically.'],
+    ['Purity','A pure substance has a fixed melting point and boiling point (water: 0 °C and 100 °C). A mixture melts or boils over a range of temperatures.'],
+    ['Separating','<b>Filtration:</b> insoluble solid (residue) from liquid (filtrate). <b>Crystallisation:</b> heat to evaporate some solvent, cool, crystals form. <b>Simple distillation:</b> a solvent from a solution (boil, condense). <b>Fractional distillation:</b> liquids with different boiling points (column hotter at the bottom). <b>Paper chromatography:</b> dissolved substances such as dyes.'],
+    ['Chromatograms and Rf','Draw the start line in pencil (ink would dissolve and interfere). Pure substance → one spot. Same dye → same height. Rf = distance moved by the spot ÷ distance moved by the solvent front. Rf has no unit and is less than 1.'],
+    ['Practical (1.13)','Investigate paper chromatography with inks or food colourings: start line above the solvent level, cover the beaker, remove before the solvent reaches the top, mark the solvent front.']],
+   keywords:['element','compound','mixture','fixed melting point','residue','filtrate','crystallisation','condenser','solvent front','Rf'],
+   eqs:['Rf = distance moved by spot ÷ distance moved by solvent front'],
+   worked:{q:'On a chromatogram the solvent front moved 8.0 cm. Pen P has spots at 2.4 cm and 5.6 cm. A reference dye has Rf = 0.70. Does P contain the reference dye?', steps:['Rf of spot 1 = 2.4 ÷ 8.0 = 0.30','Rf of spot 2 = 5.6 ÷ 8.0 = 0.70','The second spot matches 0.70, so P contains the reference dye (and one other).']},
+   qs:[
+    [2,'A mixture of sand and salt water is filtered. Name the residue and the filtrate.',['residue is sand','filtrate is salt solution (salt water)'],'Residue: sand. Filtrate: the salt solution.'],
+    [3,'A spot moves 3.6 cm while the solvent front moves 7.2 cm. Calculate the Rf value.',['Rf = distance moved by spot ÷ distance moved by solvent front','3.6 ÷ 7.2','0.5'],'Rf = 3.6 ÷ 7.2 = 0.5'],
+    [2,'Why is the start line drawn in pencil rather than ink?',['ink would dissolve in the solvent','pencil does not dissolve, so it does not interfere with the results'],'Ink would dissolve and run up the paper, interfering with the chromatogram. Pencil does not dissolve.'],
+    [3,'Describe how to obtain pure water from salt solution by simple distillation.',['heat/boil the solution','water vapour passes into the condenser and cools / condenses to liquid water','salt stays behind in the flask'],'Boil the solution; the water vapour is cooled in the condenser and condenses into pure water that is collected; the salt is left in the flask.'],
+    [2,'A solid melts between 120 °C and 128 °C. Is it a pure substance? Explain.',['no / it is a mixture','a pure substance melts at one fixed temperature (a mixture over a range)'],'It is a mixture, because a pure substance has a fixed melting point and this melts over a range.']],
+   summary:['Element: one type of atom. Compound: bonded, fixed ratio. Mixture: not bonded.','Pure = fixed mp and bp. Mixture = range.','Filtration → residue/filtrate. Crystallisation → crystals. Simple distillation → solvent. Fractional → liquids by bp. Chromatography → dyes.','Rf = spot ÷ front (<1, no unit). Same dye = same Rf.'],
+   src:['Spec 4SD0 Issue 4, p.27–28, points 1.8–1.13','MS 2025 Jun Paper 1C Q3(a) (pencil/ink), Q3(d) (Rf calculation)','MS 2024 Nov Paper 1C Q4 (“distance moved by the spot ÷ distance moved by the solvent front”)','MS 2023 Jan Paper 1C Q11(a)(i) (crystallisation), MS 2024 Nov Paper 2C Q3 (fixed boiling point)'], flag:[]},
+
+  {id:'1c', name:'Atomic structure', crumb:'1 Principles › (c) Atomic structure', pts:'1.14–1.17', page:'28',
+   triple:'',
+   concepts:[
+    ['Atoms and molecules','An atom is the smallest part of an element that can exist. A molecule is two or more atoms joined by covalent bonds.'],
+    ['Sub-atomic particles',tbl(['Particle','Relative mass','Relative charge','Position'],[['proton','1','+1','nucleus'],['neutron','1','0','nucleus'],['electron','very small (about 1/1840)','−1','shells around the nucleus']])],
+    ['Key terms','<b>Atomic number</b> = number of protons. <b>Mass number</b> = protons + neutrons. <b>Isotopes</b> = atoms of the same element (same number of protons) with different numbers of neutrons. <b>Relative atomic mass (Ar)</b> = weighted average mass of the isotopes compared with 1/12 of a carbon-12 atom.'],
+    ['Calculating Ar','Ar = Σ(isotope mass × % abundance) ÷ 100.'],
+    ['Same chemistry','Isotopes have the same number of electrons, so they react in the same way.']],
+   keywords:['proton','neutron','electron','nucleus','atomic number','mass number','isotopes','relative atomic mass'],
+   eqs:['neutrons = mass number − atomic number','Ar = Σ(mass × abundance) ÷ 100'], svg:shellSVG(),
+   worked:{q:'Gallium has two isotopes: Ga-69 (60%) and Ga-71 (40%). Calculate its relative atomic mass.', steps:['(69 × 60 + 71 × 40) ÷ 100','= (4140 + 2840) ÷ 100','= 69.8']},
+   qs:[
+    [3,'An atom has atomic number 19 and mass number 39. State the number of protons, neutrons and electrons.',['protons 19','neutrons 20 (39 − 19)','electrons 19'],'Protons 19; neutrons 39 − 19 = 20; electrons 19 (neutral atom).'],
+    [2,'What is meant by the term isotopes?',['same number of protons','different number of neutrons'],'Atoms of the same element with the same number of protons but different numbers of neutrons.'],
+    [3,'Lithium has two isotopes: Li-6 (7.5%) and Li-7 (92.5%). Calculate the relative atomic mass of lithium.',['(7.5 × 6 + 92.5 × 7) ÷ 100','6.925','6.9 (or 6.93)'],'(7.5 × 6 + 92.5 × 7) ÷ 100 = 6.925 ≈ 6.9'],
+    [2,'Explain why two isotopes of the same element have the same chemical properties.',['they have the same number of electrons','so the same outer-shell electrons (same electronic configuration)'],'They have the same number of electrons, so the same electronic configuration, so they react in the same way.']],
+   summary:['Proton +1 (mass 1), neutron 0 (mass 1), electron −1 (tiny).','Atomic number = protons; mass number = protons + neutrons.','Isotopes: same protons, different neutrons.','Ar = Σ(mass × %) ÷ 100.'],
+   src:['Spec 4SD0 Issue 4, p.28, points 1.14–1.17','MS 2023 Jan Paper 2C Q1(a) (“different number of neutrons”); MS 2023 Nov Paper 1C Q2(a) (“same number of protons”)'], flag:['Electron relative mass “about 1/1840”: standard value, spec wording not checked (NÃO CONFIRMADO)','Isotope-same-chemistry answer wording: not checked in a mark scheme (NÃO CONFIRMADO)']},
+
+  {id:'1d', name:'The Periodic Table', crumb:'1 Principles › (d) The Periodic Table', pts:'1.18–1.24', page:'29',
+   triple:'',
+   concepts:[
+    ['Layout','Elements are in order of atomic number. Rows are <b>periods</b> (period number = number of occupied shells). Columns are <b>groups</b> (group number = outer electrons for Groups 1–7; Group 0 is the noble gases).'],
+    ['Electronic configurations','Fill shells 2, 8, 8 for the first 20 elements. Example: sulfur (16) = 2,8,6 → Period 3, Group 6. Calcium (20) = 2,8,8,2.'],
+    ['Metals and non-metals','Metals are on the left and in the middle; non-metals on the right. Metals conduct electricity and form basic oxides; non-metals (except graphite) do not conduct and form acidic oxides.'],
+    ['Similar properties','Elements in a group have the same number of outer electrons, so they react in similar ways.'],
+    ['Noble gases','Group 0 elements have a full outer shell, so they do not readily react.']],
+   keywords:['period','group','atomic number','outer shell','electronic configuration','full outer shell','metal','non-metal'],
+   eqs:['period = number of shells','group = number of outer electrons (Groups 1–7)'],
+   worked:{q:'Give the electronic configuration of phosphorus (atomic number 15) and state its group and period.', steps:['15 electrons: 2 + 8 + 5','Configuration 2,8,5','3 shells → Period 3; 5 outer electrons → Group 5']},
+   qs:[
+    [2,'Give the electronic configuration of chlorine (atomic number 17) and its group.',['2,8,7','Group 7'],'2,8,7; Group 7.'],
+    [2,'Explain why neon does not readily react.',['it has a full outer shell','so it does not need to lose, gain or share electrons'],'Neon has a full outer shell of electrons, so it does not need to gain, lose or share electrons.'],
+    [2,'Explain why sodium and potassium have similar chemical properties.',['they are in the same group','they have the same number of outer electrons (1)'],'Both are in Group 1 and have one electron in their outer shell.'],
+    [2,'An element is a brittle solid that does not conduct electricity and forms an acidic oxide. Is it a metal or a non-metal?',['non-metal','reason: does not conduct / forms an acidic oxide'],'A non-metal: it does not conduct and its oxide is acidic.']],
+   summary:['Order of atomic number; periods = shells, groups = outer electrons.','First 20: fill 2, 8, 8, 2.','Metals: conduct, basic oxides. Non-metals: do not conduct, acidic oxides.','Same group = same outer electrons = similar chemistry. Group 0 = full shell.'],
+   src:['Spec 4SD0 Issue 4, p.29, points 1.18–1.24','MS 2023 Jan Paper 1C Q3(a) (“neon has a full outer shell”); MS 2024 Nov Paper 1C Q (“same/similar chemical properties”)'], flag:[]},
+
+  {id:'1e', name:'Formulae, equations and calculations', crumb:'1 Principles › (e) Formulae, equations and calculations', pts:'1.25–1.33, 1.36', page:'29',
+   triple:'1.34 (calculations with volume and concentration in mol/dm³) and 1.35 (gas volumes, molar volume) are triple only and are not on this page.',
+   concepts:[
+    ['Equations','Word equations and balanced symbol equations with state symbols (s) (l) (g) (aq). Balance by changing the big numbers in front, never the small numbers inside formulae.'],
+    ['Mr and the mole','Mr = sum of the Ar values (brackets multiply). The mole is the unit of amount of substance. Moles = mass (g) ÷ Mr.'],
+    ['Reacting masses','Use the equation ratio: find moles of the known substance, convert with the ratio, then change moles to mass.'],
+    ['Percentage yield and percentage by mass','% yield = actual yield ÷ theoretical yield × 100. % of an element = (Ar × atoms) ÷ Mr × 100.'],
+    ['Formulae from data','<b>Empirical formula</b> = simplest whole-number ratio of atoms. <b>Molecular formula</b> = actual numbers of atoms. Divide each mass by Ar, divide by the smallest, scale to whole numbers. Water of crystallisation: moles of water ÷ moles of anhydrous salt = x.'],
+    ['Practical (1.36)','Find the formula of magnesium oxide by heating magnesium in a crucible with the lid slightly open (combustion), or of copper(II) oxide by passing hydrogen over it (reduction). Weigh before and after; the mass change is oxygen.']],
+   keywords:['relative formula mass','mole','balanced equation','state symbols','percentage yield','empirical formula','molecular formula','water of crystallisation'],
+   eqs:['moles = mass ÷ Mr','% yield = actual ÷ theoretical × 100','% element = Ar × atoms ÷ Mr × 100'],
+   worked:{q:'What mass of Fe₂O₃ is needed to make 28 g of Fe? (Fe 56, O 16) Fe₂O₃ + 3CO → 2Fe + 3CO₂', steps:['Grams → moles: 28 ÷ 56 = 0.5 mol Fe','Ratio: Fe₂O₃ : Fe = 1 : 2, so DIVIDE the moles of Fe by 2: 0.5 ÷ 2 = 0.25 mol Fe₂O₃','Moles → grams: MULTIPLY by Mr of Fe₂O₃ (160): 0.25 × 160 = 40 g']},
+   qs:[
+    [2,'Calculate the relative formula mass of calcium hydroxide, Ca(OH)₂ (Ca 40, O 16, H 1).',['40 + 2 × (16 + 1)','74'],'40 + 2 × 17 = 74'],
+    [3,'Calcium carbonate decomposes: CaCO₃ → CaO + CO₂. Calculate the mass of carbon dioxide formed from 10 g of CaCO₃ (Ca 40, C 12, O 16).',['moles CaCO₃ = 10 ÷ 100 = 0.1','moles CO₂ = 0.1','mass CO₂ = 0.1 × 44 = 4.4 g'],'0.1 mol CaCO₃ → 0.1 mol CO₂ → 4.4 g'],
+    [3,'A reaction should make 4.0 g of product (theoretical) but only 3.0 g is collected. Calculate the percentage yield.',['3.0 ÷ 4.0 × 100','75%'],'3.0 ÷ 4.0 × 100 = 75%'],
+    [4,'A hydrocarbon contains 3.0 g of carbon and 0.5 g of hydrogen (C 12, H 1). Its Mr is 42. Find the empirical and molecular formulae.',['C: 3.0 ÷ 12 = 0.25 and H: 0.5 ÷ 1 = 0.5','ratio 1 : 2','empirical formula CH₂','molecular formula C₃H₆ (42 ÷ 14 = 3)'],'Ratio C : H = 0.25 : 0.5 = 1 : 2, so CH₂; 42 ÷ 14 = 3, so C₃H₆.'],
+    [3,'5.00 g of hydrated copper(II) sulfate gives 3.20 g of anhydrous CuSO₄ (CuSO₄ Mr 160, H₂O Mr 18). Find x in CuSO₄·xH₂O.',['mass of water = 1.80 g, moles 0.10','moles CuSO₄ = 3.20 ÷ 160 = 0.020','x = 5'],'Water 1.80 ÷ 18 = 0.10 mol; CuSO₄ 0.020 mol; ratio 1 : 5, so x = 5.'],
+    [2,'Balance: Al + O₂ → Al₂O₃',['correct formulae kept','4Al + 3O₂ → 2Al₂O₃'],'4Al + 3O₂ → 2Al₂O₃']],
+   summary:['Moles = mass ÷ Mr.','Use the equation ratio for reacting masses.','% yield = actual ÷ theoretical × 100.','Empirical formula: ÷ Ar, ÷ smallest, whole numbers; molecular = n × empirical.','Water of crystallisation x = moles water ÷ moles salt.'],
+   src:['Spec 4SD0 Issue 4, p.29, points 1.25–1.33, 1.36','MS 2025 Jun Paper 1C Q4(b) (Mr and %), Q6(e) (moles, % yield wording), Q4(c) (balancing)'], flag:['Question numbers in my worked examples are my own numbers; the method wording follows the mark schemes above']},
+
+  {id:'1f', name:'Ionic bonding', crumb:'1 Principles › (f) Ionic bonding', pts:'1.37–1.43', page:'30',
+   triple:'',
+   concepts:[
+    ['Forming ions','Metals lose outer electrons to form positive ions. Non-metals gain electrons to form negative ions, giving a full outer shell.'],
+    ['Charges to know',tbl(['Ion','Charge'],[['Groups 1, 2, 3 metals','1+, 2+, 3+'],['Groups 5, 6, 7 non-metals','3−, 2−, 1−'],['Ag, Cu, Fe(II), Fe(III), Pb, Zn','Ag⁺, Cu²⁺, Fe²⁺, Fe³⁺, Pb²⁺, Zn²⁺'],['H⁺, OH⁻, NH₄⁺','1+, 1−, 1+'],['CO₃²⁻, NO₃⁻, SO₄²⁻','2−, 1−, 2−']])],
+    ['Writing formulae','Balance the charges so the compound is neutral: Al³⁺ and SO₄²⁻ → Al₂(SO₄)₃; Ca²⁺ and NO₃⁻ → Ca(NO₃)₂.'],
+    ['Dot-and-cross','Show only the outer electrons. Arrow/transfer from the metal to the non-metal; draw both ions with charges in brackets.'],
+    ['Properties','Ionic bonding is the electrostatic attraction between oppositely charged ions in a giant lattice. High melting and boiling points (strong forces, a lot of energy to overcome). Solid: does not conduct (ions fixed). Molten or in solution: conducts (ions free to move).']],
+   keywords:['ion','electron transfer','electrostatic attraction','oppositely charged ions','giant ionic lattice','ions free to move'],
+   eqs:['Na → Na⁺ + e⁻','Cl + e⁻ → Cl⁻','Mg + O → Mg²⁺ + O²⁻'],
+   worked:{q:'Describe the formation of magnesium oxide using electron transfer.', steps:['Magnesium (2,8,2) loses its 2 outer electrons → Mg²⁺ (2,8)','Oxygen (2,6) gains 2 electrons → O²⁻ (2,8)','The oppositely charged ions attract: electrostatic attraction = ionic bond. Formula MgO']},
+   qs:[
+    [2,'Write the formula of calcium nitrate.',['Ca²⁺ and NO₃⁻','Ca(NO₃)₂'],'Ca(NO₃)₂'],
+    [2,'Write the formula of aluminium sulfate.',['Al³⁺ and SO₄²⁻','Al₂(SO₄)₃'],'Al₂(SO₄)₃'],
+    [3,'Explain why sodium chloride has a high melting point.',['giant (ionic) lattice','strong electrostatic forces between oppositely charged ions','a lot of energy needed to overcome them'],'It has a giant ionic lattice; the electrostatic forces between oppositely charged ions are strong, so a lot of energy is needed to overcome them.'],
+    [3,'Explain why solid sodium chloride does not conduct electricity but molten sodium chloride does.',['solid: ions in fixed positions','molten: ions are free to move','so they can carry charge'],'In the solid the ions are fixed; when molten the ions are free to move and carry charge.'],
+    [3,'Describe what happens to the electrons when lithium reacts with fluorine.',['lithium loses 1 electron (Li⁺)','fluorine gains 1 electron (F⁻)','ions attract (electrostatic attraction)'],'Li loses one electron to form Li⁺; F gains it to form F⁻; the oppositely charged ions attract.']],
+   summary:['Metals lose electrons (+), non-metals gain (−).','Balance charges for formulae.','Ionic bond = electrostatic attraction between oppositely charged ions.','High mp: giant lattice, strong forces. Conducts only when molten or aqueous.'],
+   src:['Spec 4SD0 Issue 4, p.30, points 1.37–1.43','MS 2023 Jan Paper 1C Q8(a), MS 2024 Nov Paper 1C Q11(a) (giant ionic lattice, strong forces, a lot of energy)','MS 2024 Jun Paper 2C Q2 (ions free to move when molten)'], flag:[]},
+
+  {id:'1g', name:'Covalent bonding', crumb:'1 Principles › (g) Covalent bonding', pts:'1.44–1.51', page:'30',
+   triple:'1.52–1.60 (metallic lattices, metallic bonding properties) are triple only and are not on this page. Electrolysis is triple only (spec 1.55C–1.60C), so it is shown as topic 3d and marked triple only.',
+   concepts:[
+    ['The covalent bond','A pair of electrons shared between two atoms. In terms of forces, it is the electrostatic attraction between the shared pair and the nuclei of both atoms.'],
+    ['Dot-and-cross diagrams','H₂, O₂ (double bond), N₂ (triple bond), F₂ Cl₂, HCl, H₂O (2 pairs shared, 2 lone pairs), NH₃ (3 shared, 1 lone), CO₂ (two double bonds), CH₄, C₂H₆, C₂H₄ and molecules with halogens. Show outer electrons only.'],
+    ['Simple molecules','Low melting and boiling points because of weak intermolecular forces (the covalent bonds do not break). Boiling point increases as relative molecular mass increases. They do not conduct electricity.'],
+    ['Giant covalent structures','Many strong covalent bonds throughout: high melting point, hard.'],
+    ['Diamond, graphite and C₆₀','<b>Diamond:</b> each carbon bonded to four others, very hard, does not conduct. <b>Graphite:</b> each carbon bonded to three others in layers, one delocalised electron each, so it conducts; layers slide so it is soft. <b>C₆₀ fullerene:</b> a simple molecule, so it is soft with a lower melting point.']],
+   keywords:['shared pair of electrons','electrostatic attraction','intermolecular forces','giant covalent','delocalised electrons','layers'],
+   eqs:['H· + ·H → H:H','2 H + O → H₂O'],
+   worked:{q:'How many shared pairs and lone pairs does the nitrogen atom have in ammonia, NH₃?', steps:['Nitrogen has 5 outer electrons, hydrogen has 1 each','Nitrogen shares 3 pairs, one with each hydrogen','5 − 3 = 2 electrons left = 1 lone pair']},
+   qs:[
+    [2,'What is a covalent bond?',['a shared pair of electrons','(electrostatic) attraction between the shared pair and the nuclei'],'A shared pair of electrons: the electrostatic attraction between the shared pair and the nuclei of the two atoms.'],
+    [3,'Explain why methane has a low boiling point.',['simple molecular / small molecules','weak intermolecular forces','little energy needed to overcome them (not covalent bonds)'],'Methane is made of small molecules with weak intermolecular forces, so little energy is needed to separate them. The covalent bonds do not break.'],
+    [3,'Explain why hexane has a higher boiling point than butane.',['hexane has larger molecules','stronger intermolecular forces','more energy needed to overcome them'],'Hexane molecules are larger, so the intermolecular forces are stronger and more energy is needed.'],
+    [4,'Explain why graphite conducts electricity but diamond does not.',['graphite: each carbon bonded to three others','one electron per carbon is delocalised','delocalised electrons are free to move / carry charge','diamond: all four electrons in bonds, none free'],'In graphite each carbon bonds to three others, leaving one delocalised electron that can move and carry charge. In diamond every outer electron is in a bond.'],
+    [2,'Draw (describe) the dot-and-cross diagram for water: how many shared pairs and lone pairs on oxygen?',['2 shared pairs','2 lone pairs'],'Oxygen shares one pair with each hydrogen (2 shared pairs) and has 2 lone pairs.']],
+   summary:['Covalent bond = shared pair, attraction to both nuclei.','Simple molecules: weak intermolecular forces, low mp, no conduction.','Larger molecules → higher boiling point.','Diamond hard, no conduction. Graphite layers + delocalised electrons conducts. C₆₀ simple.'],
+   src:['Spec 4SD0 Issue 4, p.30, points 1.44–1.51','MS 2023 Jan Paper 1C Q9(a) (attraction between shared pair), MS 2025 Jun Paper 1C Q5(d) (hexane), Q8(a) (graphite)','MS 2023 Nov Paper 1C Q8(a) (graphite has delocalised electrons)'], flag:[]}
+ ]},
+
+ {name:'2. Inorganic Chemistry', subs:[
+  {id:'2a', name:'Group 1 (alkali metals)', crumb:'2 Inorganic › (a) Group 1', pts:'2.1–2.3', page:'31',
+   triple:'2.4 (explaining the Group 1 trend using electronic configurations) is triple only. The “why” box below is marked as triple-only extension.',
+   concepts:[
+    ['Reaction with water','Lithium, sodium and potassium all react with water to give a metal hydroxide and hydrogen: they fizz, float, move on the surface and get smaller. The solution is alkaline (universal indicator blue/purple, pH 10–14). This shared pattern shows they are a family.'],
+    ['Trend','Reactivity increases down the group: potassium reacts more vigorously than sodium, which is more than lithium.'],
+    ['Why (triple only extension, 2.4)','Down the group the outer electron is further from the nucleus, so there is less attraction to the nucleus and it is lost more easily.'],
+    ['Predicting','Rubidium (below potassium) would be more reactive than potassium, form RbOH and react very vigorously with water.']],
+   keywords:['alkali metals','effervescence','floats','hydroxide','hydrogen','outer electron further from the nucleus','less attraction to the nucleus'],
+   eqs:['2Li + 2H₂O → 2LiOH + H₂','2Na + 2H₂O → 2NaOH + H₂','2K + 2H₂O → 2KOH + H₂'],
+   svg:SVGW(120,`<text x="14" y="24" style="font-size:13px">Li  →  Na  →  K  →  Rb</text><text x="14" y="50" style="font-size:13px">reactivity increases down the group</text><text x="14" y="74" style="font-size:13px">outer electron further from the nucleus</text><text x="14" y="98" style="font-size:13px">so it is lost more easily</text>`,'Group 1 trend'),
+   worked:{q:'Predict what you would see when a small piece of potassium is added to water and write the equation.', steps:['More vigorous than sodium: fizzes (effervescence), moves on the surface, floats, gets smaller and disappears (the hydrogen may ignite)','Solution becomes alkaline (potassium hydroxide)','2K + 2H₂O → 2KOH + H₂']},
+   qs:[
+    [3,'State three observations when a piece of sodium is added to water.',['effervescence / fizzing','moves on the surface / floats','gets smaller / disappears'],'It fizzes, floats and moves on the surface, and gets smaller until it disappears.'],
+    [2,'Write the balanced equation for potassium reacting with water.',['correct formulae (KOH, H₂)','balanced 2K + 2H₂O → 2KOH + H₂'],'2K + 2H₂O → 2KOH + H₂'],
+    [3,'(Triple-only extension, 2.4) Explain why potassium is more reactive than lithium.',['outer electron is further from the nucleus in potassium','less attraction to the nucleus','electron lost more easily'],'In potassium the outer electron is further from the nucleus, so it is less strongly attracted and is lost more easily.'],
+    [2,'Predict the reactivity of rubidium compared with potassium and the pH of its solution in water.',['more reactive','pH 10–14 / alkaline']  ,'More reactive than potassium; the solution is alkaline (pH 10–14).']],
+   summary:['Group 1 + water → hydroxide + hydrogen (alkaline).','Reactivity increases down the group.','Outer electron further away → less attraction → lost more easily.','Rb: more reactive than K.'],
+   src:['Spec 4SD0 Issue 4, p.31, points 2.1–2.3','MS 2025 Jun Paper 1C Q2 (effervescence, moves, floats, gets smaller; lithium hydroxide and hydrogen; blue/purple, pH 10 and 14)','Triple-only extension: MS 2024 Jun Paper 2C Q1(a) (“outer shell is further from the nucleus”, “less attraction to the nucleus”)'], flag:[]},
+
+  {id:'2b', name:'Group 7 (halogens)', crumb:'2 Inorganic › (b) Group 7', pts:'2.5–2.7', page:'31',
+   triple:'2.4 and 2.8 (explaining the group trends using electronic configurations) are triple only and are not on this page.',
+   concepts:[
+    ['Appearance and trends',tbl(['Halogen','Colour','State at room temperature'],[['chlorine','pale green','gas'],['bromine','red-brown','liquid'],['iodine','grey (purple vapour)','solid']])+'Down the group the melting and boiling points increase and the colour gets darker.'],
+    ['Predicting','Astatine (below iodine) would be a dark solid with a higher melting point than iodine.'],
+    ['Displacement','A more reactive halogen displaces a less reactive halogen from a solution of its halide. Reactivity decreases down the group: Cl > Br > I. Chlorine displaces bromine and iodine; bromine displaces iodine; bromine cannot displace chlorine.']],
+   keywords:['halogens','displacement','more reactive','boiling point increases','darker'],
+   eqs:['Cl₂ + 2KBr → 2KCl + Br₂','Br₂ + 2KI → 2KBr + I₂'],
+   worked:{q:'Chlorine water is added to potassium iodide solution. What happens and why?', steps:['Chlorine is more reactive than iodine','Chlorine displaces iodine: the solution turns brown (iodine forms)','Cl₂ + 2KI → 2KCl + I₂']},
+   qs:[
+    [3,'Chlorine gas is bubbled into potassium bromide solution. State the observation and write the equation.',['solution turns orange / brown','chlorine displaces bromine','Cl₂ + 2KBr → 2KCl + Br₂'],'The solution turns orange/brown as bromine forms: Cl₂ + 2KBr → 2KCl + Br₂.'],
+    [2,'Explain why bromine does not react with potassium chloride solution.',['bromine is less reactive than chlorine','so it cannot displace chlorine'],'Bromine is less reactive than chlorine, so it cannot displace chloride ions.'],
+    [2,'State the trend in boiling point down Group 7 and predict the state of astatine at room temperature.',['boiling point increases down the group','astatine is a solid'],'Boiling point increases; astatine is a solid.'],
+    [1,'Give the colour and state of iodine at room temperature.',['grey solid'],'Grey solid (it gives a purple vapour on heating).']],
+   summary:['Cl pale green gas, Br red-brown liquid, I grey solid.','Mp/bp increase down, darker.','Reactivity decreases down: Cl > Br > I.','More reactive halogen displaces a less reactive one from its halide.'],
+   src:['Spec 4SD0 Issue 4, p.31, points 2.5–2.7','MS 2023 Nov Paper 2C Q1(c) (iodine is a grey solid)','MS 2023 Jun Paper 1C Q7 (chlorine more reactive than bromine; bromine cannot displace chlorine)'], flag:['Chlorine “pale green gas” and bromine “red-brown liquid”: standard colours, no matching line found in the mark schemes (NÃO CONFIRMADO)','Displacement colours (orange/brown solution): not confirmed in a mark scheme (NÃO CONFIRMADO)']},
+
+  {id:'2c', name:'Gases in the atmosphere', crumb:'2 Inorganic › (c) Gases in the atmosphere', pts:'2.9–2.14', page:'31–32',
+   triple:'',
+   concepts:[
+    ['Dry air','About 78% nitrogen, 21% oxygen, about 0.9% argon and about 0.04% carbon dioxide (by volume).'],
+    ['% oxygen in air','Heat copper (or iron wool or phosphorus) in a fixed volume of air. The oxygen is used up. % oxygen = (volume used ÷ starting volume) × 100 ≈ 21%.'],
+    ['Burning elements in oxygen','Magnesium → bright white flame, white solid magnesium oxide. Hydrogen → water. Sulfur → sulfur dioxide.'],
+    ['Thermal decomposition','Metal carbonates break down when heated into the metal oxide and carbon dioxide: CuCO₃ → CuO + CO₂ (green solid turns black).'],
+    ['Greenhouse gas','Carbon dioxide is a greenhouse gas. Increasing amounts in the atmosphere may contribute to climate change.']],
+   keywords:['nitrogen','oxygen','argon','carbon dioxide','thermal decomposition','greenhouse gas','climate change'],
+   eqs:['2Mg + O₂ → 2MgO','2H₂ + O₂ → 2H₂O','S + O₂ → SO₂','CuCO₃ → CuO + CO₂'], svg:airSVG(),
+   worked:{q:'100 cm³ of air is passed over hot copper until the volume stops changing at 79 cm³. Calculate the percentage of oxygen.', steps:['Oxygen used = 100 − 79 = 21 cm³','% oxygen = 21 ÷ 100 × 100 = 21%']},
+   qs:[
+    [2,'Name the two most abundant gases in dry air.',['nitrogen','oxygen'],'Nitrogen (about 78%) and oxygen (about 21%).'],
+    [3,'In an experiment 80 cm³ of air is passed over heated copper. 63 cm³ of gas is left. Calculate the percentage of oxygen in the air.',['80 − 63 = 17 cm³','17 ÷ 80 × 100','21 (%) (21.25)'],'Oxygen used = 17 cm³; 17 ÷ 80 × 100 = 21%.'],
+    [3,'Write the equation for the thermal decomposition of copper(II) carbonate and state the colour change.',['CuCO₃ → CuO + CO₂','green','to black'],'CuCO₃ → CuO + CO₂; green solid turns black.'],
+    [3,'Magnesium burns in oxygen. State what you see and write the equation.',['bright (white) flame','white solid forms','2Mg + O₂ → 2MgO'],'Bright white flame and a white powder: 2Mg + O₂ → 2MgO.'],
+    [2,'Explain why increasing carbon dioxide in the air may be a problem.',['carbon dioxide is a greenhouse gas','contributes to climate change / global warming'],'It is a greenhouse gas and so may contribute to climate change.']],
+   summary:['Air: 78% N₂, 21% O₂, 0.9% Ar, 0.04% CO₂.','% O₂ = volume used ÷ start × 100 ≈ 21%.','Metal carbonate → oxide + CO₂ on heating.','CO₂ = greenhouse gas → climate change.'],
+   src:['Spec 4SD0 Issue 4, p.31–32, points 2.9–2.14','MS 2023 Jun Paper 2C Q (“carbon dioxide is a greenhouse gas”, “climate change / global warming”)','MS 2023 Nov Paper 2C (white solid / powder for magnesium oxide)'], flag:['The percentages by volume (78, 21, 0.9, 0.04) are not stated in the spec text I extracted, and I did not find them in the mark schemes: NÃO CONFIRMADO, Verifier please confirm','Sulfur → sulfur dioxide and copper carbonate colours: standard, not located in a mark scheme (NÃO CONFIRMADO)']},
+
+  {id:'2d', name:'Reactivity series', crumb:'2 Inorganic › (d) Reactivity series', pts:'2.15–2.21', page:'32',
+   triple:'2.22–2.27 (extraction of metals from ores, the blast furnace) are triple only and are not on this page.',
+   concepts:[
+    ['Order to learn','potassium, sodium, lithium, calcium, magnesium, aluminium, zinc, iron, copper, silver, gold (most to least reactive).'],
+    ['Evidence','More reactive metals react with water and dilute hydrochloric or sulfuric acid more vigorously (fizzing = hydrogen). A more reactive metal displaces a less reactive metal from its oxide or its salt solution.'],
+    ['Rusting','Iron rusts when it is in contact with <b>oxygen and water</b>. Rust is hydrated iron(III) oxide.'],
+    ['Preventing rust','<b>Barrier:</b> paint, oil, plastic. <b>Galvanising:</b> coat with zinc. <b>Sacrificial protection:</b> a more reactive metal (zinc, magnesium) corrodes instead of the iron.'],
+    ['Redox','Oxidation = gain of oxygen / loss of electrons. Reduction = loss of oxygen / gain of electrons. Redox = both together. The oxidising agent oxidises something else (it is reduced). The reducing agent reduces something else (it is oxidised).'],
+    ['Practical (2.21)','React magnesium, zinc and iron with dilute hydrochloric and sulfuric acid and compare the fizzing.']],
+   keywords:['reactivity series','displacement','oxygen and water','barrier','galvanising','sacrificial protection','oxidation','reduction','oxidising agent','reducing agent'],
+   eqs:['Fe + CuSO₄ → FeSO₄ + Cu','Mg + CuO → MgO + Cu','Zn + 2HCl → ZnCl₂ + H₂'], svg:ladderSVG(),
+   worked:{q:'In Mg + CuO → MgO + Cu, state what is oxidised, what is reduced and the reducing agent.', steps:['Magnesium gains oxygen → oxidised','Copper(II) oxide loses oxygen → reduced','The reducing agent is the substance that is oxidised: magnesium']},
+   qs:[
+    [2,'Put these in order of decreasing reactivity: iron, calcium, copper, zinc.',['calcium, zinc, iron, copper (3 or 4 correct in order = 2 marks)'],'calcium, zinc, iron, copper'],
+    [3,'An iron nail is placed in copper(II) sulfate solution. State two observations and write the equation.',['brown/pink-brown solid on the nail','blue solution fades (pale green)','Fe + CuSO₄ → FeSO₄ + Cu'],'A pink-brown deposit of copper forms and the blue solution fades to pale green: Fe + CuSO₄ → FeSO₄ + Cu.'],
+    [2,'State the two conditions needed for iron to rust.',['oxygen (air)','water'],'Oxygen (air) and water.'],
+    [3,'Explain why a zinc-coated (galvanised) iron roof does not rust quickly even where the coating is scratched.',['zinc is more reactive than iron','zinc corrodes instead of the iron','sacrificial protection'],'Zinc is more reactive than iron, so it corrodes instead (sacrificial protection).'],
+    [3,'In Fe₂O₃ + 3CO → 2Fe + 3CO₂ state what is oxidised and what is reduced, giving a reason for each.',['Fe₂O₃ loses oxygen so is reduced','CO gains oxygen so is oxidised'],'Iron(III) oxide loses oxygen and is reduced; carbon monoxide gains oxygen and is oxidised.']],
+   summary:['K Na Li Ca Mg Al Zn Fe Cu Ag Au.','More reactive displaces less reactive.','Rust needs oxygen + water. Barrier, galvanising, sacrificial.','OIL RIG / gain-loss of oxygen. Reducing agent is oxidised.'],
+   src:['Spec 4SD0 Issue 4, p.32, points 2.15–2.21','MS 2025 Jun Paper 1C Q6 (oxygen and water; galvanisation; order of reactivity; Fe₂O₃ loses oxygen so is reduced)','MS 2024 Nov Paper 1C (“paint acts as a barrier”, “zinc is more reactive than iron”), MS 2023 Jun Paper 1C Q2 (pink-brown copper)','MS 2023 Jan Paper 1C (“magnesium is the reducing agent”)'], flag:['Fe + CuSO₄ colour change to pale green: standard, not located in a mark scheme (NÃO CONFIRMADO)']},
+
+  {id:'2e', name:'Acids and alkalis', crumb:'2 Inorganic › (e) Acids and alkalis', pts:'2.28–2.32', page:'33',
+   triple:'2.33 (acid–alkali titration) is triple only and is not on this page.',
+   concepts:[
+    ['Indicators',tbl(['Indicator','In acid','In alkali'],[['litmus','red','blue'],['phenolphthalein','colourless','pink'],['methyl orange','red','yellow']])],
+    ['pH scale','0–3 strongly acidic, 4–6 weakly acidic, 7 neutral, 8–10 weakly alkaline, 11–14 strongly alkaline.'],
+    ['Universal indicator','A mixture of indicators that goes through a range of colours (red → orange → yellow → green → blue → purple) to give an approximate pH.'],
+    ['Ions','Acids in water are a source of hydrogen ions, H⁺. Alkalis in water are a source of hydroxide ions, OH⁻.'],
+    ['Neutralisation','Alkalis neutralise acids: H⁺ + OH⁻ → H₂O.']],
+   keywords:['litmus','phenolphthalein','methyl orange','universal indicator','pH','H⁺','OH⁻','neutralisation'],
+   eqs:['H⁺(aq) + OH⁻(aq) → H₂O(l)'], svg:phSVG(),
+   worked:{q:'A solution turns universal indicator blue-purple. State its approximate pH, whether it is acidic or alkaline and which ion is present in excess.', steps:['Blue/purple means pH about 10–14','This is alkaline (strongly alkaline if 11–14)','Excess hydroxide ions, OH⁻']},
+   qs:[
+    [2,'State the colour of phenolphthalein in (i) sodium hydroxide solution and (ii) hydrochloric acid.',['(i) pink','(ii) colourless'],'(i) pink (ii) colourless'],
+    [2,'Classify a solution of pH 2 and a solution of pH 13.',['pH 2 strongly acidic','pH 13 strongly alkaline'],'pH 2: strongly acidic; pH 13: strongly alkaline.'],
+    [2,'What ion do acids produce in water, and what ion do alkalis produce?',['acids: H⁺ (hydrogen ions)','alkalis: OH⁻ (hydroxide ions)'],'Acids: H⁺. Alkalis: OH⁻.'],
+    [2,'Write the ionic equation, with state symbols, for neutralisation.',['H⁺ + OH⁻ → H₂O','state symbols (aq) (aq) (l)'],'H⁺(aq) + OH⁻(aq) → H₂O(l)']],
+   summary:['Litmus red/blue; phenolphthalein colourless/pink; methyl orange red/yellow (acid/alkali).','pH 0–3, 4–6, 7, 8–10, 11–14.','Acids: H⁺. Alkalis: OH⁻.','Neutralisation: H⁺ + OH⁻ → H₂O.'],
+   src:['Spec 4SD0 Issue 4, p.33, points 2.28–2.32','MS 2023 Nov Paper 2C Q (methyl orange/phenolphthalein/litmus accepted), MS 2024 Jun Paper 1C Q (phenolphthalein turns pink; litmus red)','MS 2025 Jun Paper 1C Q2(c) (blue/purple, pH 10–14, alkaline)','MS 2023 Jun Paper 2C (OH⁻ reacts with H⁺)'], flag:['Methyl orange colours (red in acid, yellow in alkali) and universal indicator colour order: standard, not located in a mark scheme (NÃO CONFIRMADO)']},
+
+  {id:'2f', name:'Acids, bases and salts', crumb:'2 Inorganic › (f) Acids, bases and salt preparations', pts:'2.34–2.39, 2.42', page:'33',
+   triple:'2.40 (salt from acid and alkali), 2.41 and 2.43 are triple only and are not on this page.',
+   concepts:[
+    ['Solubility rules','All common sodium, potassium and ammonium salts are soluble. All nitrates are soluble. Chlorides are soluble except silver and lead(II). Sulfates are soluble except barium, calcium and lead(II). Carbonates are insoluble except sodium, potassium, ammonium. Hydroxides are insoluble except sodium, potassium and calcium (calcium hydroxide is slightly soluble).'],
+    ['Acids and bases','An acid is a proton donor; a base is a proton acceptor. Metal oxides, metal hydroxides and ammonia are bases. An alkali is a base that is soluble in water.'],
+    ['Making salts','Acid + metal → salt + hydrogen. Acid + base (oxide or hydroxide) → salt + water. Acid + carbonate → salt + water + carbon dioxide. (Nitric acid with metals is not needed.) Hydrochloric acid → chlorides, sulfuric acid → sulfates, nitric acid → nitrates.'],
+    ['Preparing a soluble salt from an insoluble solid','Warm the acid; add the insoluble solid in excess and stir until no more reacts; filter off the excess; heat the filtrate to evaporate some water (saturated); leave to cool and crystallise; filter the crystals and dry them between filter paper.'],
+    ['Practical (2.42)','Hydrated copper(II) sulfate from copper(II) oxide and dilute sulfuric acid: blue crystals CuSO₄·5H₂O.']],
+   keywords:['proton donor','proton acceptor','excess','filter','crystallise','soluble','insoluble','base','alkali'],
+   eqs:['CuO + H₂SO₄ → CuSO₄ + H₂O','Mg + 2HCl → MgCl₂ + H₂','CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂','NH₃ + H⁺ → NH₄⁺'],
+   worked:{q:'Describe how to make a pure dry sample of copper(II) sulfate crystals from copper(II) oxide.', steps:['Warm dilute sulfuric acid; add copper(II) oxide in small amounts, stirring, until some stays undissolved (excess, so all the acid has reacted)','Filter to remove the excess copper(II) oxide','Heat the filtrate to evaporate some water until saturated, then leave to cool and crystallise','Filter off the crystals and dry them between filter paper']},
+   qs:[
+    [3,'Using the solubility rules, state whether each is soluble or insoluble: silver chloride, sodium carbonate, barium sulfate.',['silver chloride insoluble','sodium carbonate soluble','barium sulfate insoluble'],'Silver chloride: insoluble; sodium carbonate: soluble; barium sulfate: insoluble.'],
+    [2,'Write the equation for magnesium reacting with sulfuric acid.',['Mg + H₂SO₄ → MgSO₄','+ H₂ (balanced)'],'Mg + H₂SO₄ → MgSO₄ + H₂'],
+    [2,'Write the word equation for calcium carbonate reacting with hydrochloric acid.',['calcium chloride + water','+ carbon dioxide'],'calcium carbonate + hydrochloric acid → calcium chloride + water + carbon dioxide'],
+    [2,'In NH₃ + H⁺ → NH₄⁺ explain why ammonia is acting as a base.',['it accepts a proton','a base is a proton acceptor'],'Ammonia accepts a proton (H⁺), and a base is a proton acceptor.'],
+    [5,'Describe how to prepare pure dry crystals of copper(II) sulfate starting from copper(II) oxide.',['add excess copper(II) oxide to warm dilute sulfuric acid and stir','filter off the excess copper(II) oxide','evaporate (heat) the filtrate to saturation','leave to cool and crystallise','filter the crystals and dry them'],'Add excess CuO to warm dilute H₂SO₄, stir, filter off the excess CuO, heat the filtrate to saturation, leave to cool and crystallise, filter and dry the crystals.']],
+   summary:['Na/K/NH₄ salts and nitrates soluble; AgCl, PbCl₂, BaSO₄, CaSO₄, PbSO₄ insoluble; most carbonates and hydroxides insoluble.','Acid = proton donor; base = proton acceptor; alkali = soluble base.','Salt prep: excess insoluble solid → filter → evaporate → crystallise → dry.'],
+   src:['Spec 4SD0 Issue 4, p.33, points 2.34–2.39, 2.42','MS 2023 Jan Paper 1C Q11(a) (“filter off the excess”, “leave the solution to cool (and crystallise)”, “pour/filter off excess liquid”, “leave to dry”)','MS 2023 Nov Paper 1C Q10 (filter off the crystals, dry between filter paper)','MS 2023 Jun Paper 2C (donates a proton)'], flag:['Copper(II) sulfate crystals blue CuSO₄·5H₂O: standard, spec only says hydrated copper(II) sulfate (NÃO CONFIRMADO for the formula)']},
+
+  {id:'2g', name:'Chemical tests', crumb:'2 Inorganic › (g) Chemical tests', pts:'2.44–2.50', page:'34',
+   triple:'',
+   concepts:[
+    ['Gases',tbl(['Gas','Test','Result'],[['hydrogen','lit splint','squeaky pop'],['oxygen','glowing splint','relights'],['carbon dioxide','limewater','turns cloudy / milky'],['ammonia','damp red litmus paper','turns blue'],['chlorine','damp (blue) litmus paper','turns red then is bleached white']])],
+    ['Flame tests','Clean a wire (dip in acid), dip in the solid, hold in a blue Bunsen flame. Li⁺ red, Na⁺ yellow, K⁺ lilac, Ca²⁺ orange-red, Cu²⁺ blue-green.'],
+    ['Cations with sodium hydroxide',tbl(['Ion','Result with NaOH(aq)'],[['NH₄⁺','warm: ammonia gas (damp red litmus turns blue)'],['Cu²⁺','blue precipitate'],['Fe²⁺','green precipitate'],['Fe³⁺','brown precipitate']])],
+    ['Anions',tbl(['Ion','Test','Result'],[['Cl⁻','acidified silver nitrate','white precipitate'],['Br⁻','acidified silver nitrate','cream precipitate'],['I⁻','acidified silver nitrate','yellow precipitate'],['SO₄²⁻','acidified barium chloride','white precipitate'],['CO₃²⁻','add hydrochloric acid','fizzes: carbon dioxide turns limewater cloudy']])],
+    ['Water','Anhydrous copper(II) sulfate turns from white to blue. To show water is pure: it boils at exactly 100 °C (or freezes at 0 °C).']],
+   keywords:['squeaky pop','relights a glowing splint','limewater','damp red litmus','flame test','precipitate','acidified silver nitrate','anhydrous copper(II) sulfate'],
+   eqs:['CuSO₄ (white) + 5H₂O ⇌ CuSO₄·5H₂O (blue)'],
+   worked:{q:'A white solid gives a lilac flame, fizzes with hydrochloric acid and the gas turns limewater cloudy. Name the solid.', steps:['Lilac flame → potassium ions','Fizzing with acid and cloudy limewater → carbonate ions','The solid is potassium carbonate']},
+   qs:[
+    [2,'Describe the test for hydrogen and the positive result.',['lit splint','squeaky pop'],'Hold a lit splint at the mouth of the tube; it gives a squeaky pop.'],
+    [3,'Describe how to test for ammonia gas.',['damp red litmus paper','turns blue'],'Hold damp red litmus paper in the gas; it turns blue.'],
+    [2,'State the flame colours of sodium ions and copper(II) ions.',['sodium: yellow','copper(II): blue-green'],'Sodium: yellow. Copper(II): blue-green.'],
+    [3,'Describe a test to show that a solution contains iron(III) ions.',['add sodium hydroxide solution','brown precipitate'],'Add sodium hydroxide solution; a brown precipitate shows Fe³⁺.'],
+    [3,'A solution gives a cream precipitate with acidified silver nitrate. Name the ion and explain why the silver nitrate is acidified.',['bromide ion','to remove / prevent other ions (such as carbonate) giving a precipitate'],'Bromide ions; the acid stops carbonate ions giving a precipitate with silver nitrate.'],
+    [2,'How can you show that a liquid is pure water?',['boiling point is exactly 100 °C','(or freezing point 0 °C)'],'Measure its boiling point (100 °C) or freezing point (0 °C).']],
+   summary:['H₂ pop; O₂ relights; CO₂ limewater milky; NH₃ damp red litmus blue; Cl₂ bleaches.','Flames: Li red, Na yellow, K lilac, Ca orange-red, Cu blue-green.','NaOH: Cu²⁺ blue, Fe²⁺ green, Fe³⁺ brown; NH₄⁺ → ammonia.','AgNO₃: white/cream/yellow; BaCl₂ white for sulfate; HCl for carbonate.','Water: anhydrous CuSO₄ white → blue.'],
+   src:['Spec 4SD0 Issue 4, p.34, points 2.44–2.50','MS 2023 Jun Paper 1C Q2 (squeaky pop), MS 2023 Nov Paper 1C Q5 (relights a glowing splint), MS 2024 Jun Paper 1C Q7 (red litmus turns blue), Q1 (litmus bleached)','MS 2023 Jun Paper 2C Q5 (blue precipitate), MS 2023 Nov Paper 1C Q7 (green precipitate = Fe²⁺; cream precipitate = bromide; white precipitate = chloride), MS 2025 Jun Paper 1C Q6(d) (brown precipitate)','MS 2023 Jan Paper 1C (anhydrous copper(II) sulfate white to blue; boiling point 100 °C / 0 °C)'], flag:['Yellow precipitate for iodide, white precipitate for sulfate with barium chloride, and the lit-splint wording for hydrogen: not located in a mark scheme (NÃO CONFIRMADO)','Wording for limewater with carbonate test: matches MS 2023 Jun Paper 1C Q5']}
+ ]}
+];
+
+/* ===== Topics 3 and 4 (4SD0 Issue 4, Chemistry content). Original practice questions. ===== */
+TOPICS.push(
+ {name:'3. Physical Chemistry', subs:[
+  {id:'3a', name:'Energetics', crumb:'3 Physical › (a) Energetics', pts:'3.1–3.4, 3.8', page:'35',
+   triple:'3.5–3.7 (energy level diagrams, bond energies) are triple only and are not on this page.',
+   concepts:[
+    ['Exothermic and endothermic','<b>Exothermic:</b> heat energy is given out, the temperature of the surroundings rises (combustion, neutralisation). <b>Endothermic:</b> heat energy is taken in, the temperature falls (many salts dissolving).'],
+    ['Calorimetry','Burn a fuel under a beaker of water, or react solutions in an insulated cup, and record the temperature change. A polystyrene cup with a lid loses less heat than a glass beaker.'],
+    ['Heat energy change','Q = m × c × ΔT. Q in joules, m = mass of water (g) (1 cm³ ≈ 1 g), c = 4.2 J/g/°C, ΔT = temperature change in °C.'],
+    ['Molar enthalpy change','ΔH = −Q ÷ n for an exothermic reaction (n = moles of the substance reacted or burned). Divide by 1000 to give kJ/mol. The sign is negative for exothermic, positive for endothermic.'],
+    ['Practical (3.8)','Measure the temperature change when salts dissolve, in neutralisation, in displacement reactions (e.g. zinc and copper(II) sulfate) and in combustion of alcohols.']],
+   keywords:['exothermic','endothermic','temperature change','Q = mcΔT','molar enthalpy change','insulator','heat loss'],
+   eqs:['Q = m × c × ΔT','ΔH = −Q ÷ n (J/mol, ÷ 1000 for kJ/mol)'], svg:energySVG(),
+   worked:{q:'Burning 0.60 g of propan-1-ol (Mr 60) heats 200 g of water by 9.0 °C. Calculate ΔH in kJ/mol (c = 4.2 J/g/°C).', steps:['Q = 200 × 4.2 × 9.0 = 7560 J','moles = 0.60 ÷ 60 = 0.010','ΔH = −7560 ÷ 0.010 = −756 000 J/mol = −756 kJ/mol']},
+   qs:[
+    [2,'Explain what is meant by an endothermic reaction.',['heat energy is taken in','from the surroundings (temperature falls)'],'A reaction that takes in heat energy from the surroundings, so the temperature falls.'],
+    [2,'Calculate the heat energy change when 50 g of water is warmed by 6.0 °C (c = 4.2 J/g/°C).',['50 × 4.2 × 6.0','1260 J'],'Q = 50 × 4.2 × 6.0 = 1260 J'],
+    [3,'In a neutralisation the heat released is 1260 J and 0.025 mol of acid reacted. Calculate ΔH in kJ/mol.',['1260 ÷ 0.025 = 50 400 J/mol','÷ 1000 = 50.4 kJ/mol','negative sign (−50.4 kJ/mol)'],'ΔH = −1260 ÷ 0.025 = −50 400 J/mol = −50.4 kJ/mol'],
+    [2,'Why is a polystyrene cup with a lid better than a glass beaker for measuring temperature changes?',['polystyrene is a better insulator','less heat is lost to the surroundings'],'Polystyrene is a better insulator, so less heat is lost.'],
+    [2,'The temperature of a solution falls from 22 °C to 17 °C when a salt dissolves. State the type of reaction and the sign of ΔH.',['endothermic','ΔH positive'],'Endothermic; ΔH is positive.']],
+   summary:['Exo: heat out, T rises, ΔH −. Endo: heat in, T falls, ΔH +.','Q = mcΔT (c = 4.2 J/g/°C).','ΔH = −Q ÷ n; ÷ 1000 for kJ/mol.','Insulate (polystyrene, lid) to reduce heat loss.'],
+   src:['Spec 4SD0 Issue 4, p.35, points 3.1–3.4, 3.8','MS 2023 Jun Paper 1C Q (Q = 100 × 4.2 × 35), MS 2023 Jan Paper 1C (50 × 4.2), MS 2023 Nov Paper 2C Q (polystyrene is a better insulator, less heat is lost)','MS 2025 Jun Paper 1C Q7(c)(i) (polystyrene cup / lid, less heat is lost)'], flag:['Sign convention for ΔH (negative for exothermic) and kJ conversion: standard, not located in a mark scheme line (NÃO CONFIRMADO)']},
+
+  {id:'3b', name:'Rates of reaction', crumb:'3 Physical › (b) Rates of reaction', pts:'3.9–3.13, 3.15, 3.16', page:'35–36',
+   triple:'3.14 (reaction profile diagrams) is triple only and is not on this page.',
+   concepts:[
+    ['Factors','Rate increases with larger surface area of a solid (smaller pieces), higher concentration of a solution, higher pressure of a gas, higher temperature, and a catalyst.'],
+    ['Collision theory','Reactions need collisions with at least the activation energy. A faster rate means more collisions per unit time and more successful collisions per unit time.'],
+    ['Explaining each factor','<b>Surface area:</b> more particles exposed → more frequent collisions. <b>Concentration or pressure:</b> particles closer together → more frequent collisions. <b>Temperature:</b> particles move faster and have more energy → more frequent collisions and more are successful.'],
+    ['Catalysts','A catalyst increases the rate but is chemically unchanged at the end. It provides an alternative pathway with a lower activation energy.'],
+    ['Practicals','3.15: marble chips (large and small) with different concentrations of hydrochloric acid, measuring gas volume or loss of mass. 3.16: decomposition of hydrogen peroxide with different solid catalysts (e.g. manganese(IV) oxide), 2H₂O₂ → 2H₂O + O₂.']],
+   keywords:['collision theory','activation energy','more collisions per unit time','successful collisions','surface area','catalyst','alternative pathway','lower activation energy'],
+   eqs:['CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂','2H₂O₂ → 2H₂O + O₂ (catalyst MnO₂)'],
+   worked:{q:'Explain why powdered marble reacts faster with hydrochloric acid than large marble chips of the same mass.', steps:['The powder has a greater surface area','More marble particles are exposed to the acid','More collisions per unit time, so a faster rate']},
+   qs:[
+    [3,'Explain, using particles, why increasing the temperature increases the rate of reaction.',['particles move faster / have more energy','more collisions per unit time','more successful collisions (more have at least the activation energy)'],'Particles move faster and have more energy, so there are more collisions per unit time and more of them are successful.'],
+    [2,'What is a catalyst?',['a substance that increases the rate of reaction','chemically unchanged at the end'],'A substance that speeds up a reaction and is unchanged chemically at the end.'],
+    [2,'Explain how a catalyst works.',['provides an alternative pathway','with a lower activation energy'],'It provides an alternative pathway with a lower activation energy.'],
+    [3,'In the marble chips experiment the graph of gas volume against time becomes less steep. Explain why.',['the rate decreases','concentration of acid falls / reactants used up','fewer collisions per unit time'],'The rate falls because the acid is used up, so its concentration falls and there are fewer collisions per unit time.'],
+    [2,'Give two variables that must be kept the same when comparing the effect of acid concentration.',['same mass / size of marble chips','same volume and temperature of acid']  ,'Mass and size (surface area) of marble chips, volume of acid and temperature.']],
+   summary:['Rate ↑: surface area, concentration, pressure, temperature, catalyst.','Rate = more collisions per unit time and more successful collisions.','Catalyst: alternative pathway, lower activation energy, unchanged.','Rate is fastest at the start and falls as reactants are used up.'],
+   src:['Spec 4SD0 Issue 4, p.35–36, points 3.9–3.13, 3.15, 3.16','MS 2024 Jun Paper 1C, MS 2024 Nov Paper 1C (“more collisions per unit time”, “more successful collisions per unit time”)','MS 2023 Jun and 2023 Nov Paper 1C (“provides an alternative pathway/route”, “with a lower activation energy”)'], flag:[]},
+
+  {id:'3c', name:'Reversible reactions', crumb:'3 Physical › (c) Reversible reactions', pts:'3.17–3.18', page:'36',
+   triple:'3.19–3.22 (dynamic equilibrium, effect of temperature and pressure) are triple only and are not on this page.',
+   concepts:[
+    ['The symbol','Some reactions go both ways. This is shown by ⇌ in the equation.'],
+    ['Hydrated copper(II) sulfate','Heating blue hydrated copper(II) sulfate drives off water and leaves white anhydrous copper(II) sulfate. Adding water to the white solid turns it blue again (and gets warm). CuSO₄·5H₂O ⇌ CuSO₄ + 5H₂O.'],
+    ['Ammonium chloride','On heating, white ammonium chloride breaks down into ammonia and hydrogen chloride. These gases recombine into white ammonium chloride on the cooler part of the tube. NH₄Cl ⇌ NH₃ + HCl.']],
+   keywords:['reversible','⇌','hydrated','anhydrous','thermal decomposition','ammonium chloride'],
+   eqs:['CuSO₄·5H₂O ⇌ CuSO₄ + 5H₂O','NH₄Cl ⇌ NH₃ + HCl'],
+   worked:{q:'White anhydrous copper(II) sulfate is left in damp air. Describe what happens and what this shows.', steps:['It takes in water and turns from white to blue','The change is reversed by heating','The reaction is reversible: CuSO₄ + 5H₂O ⇌ CuSO₄·5H₂O']},
+   qs:[
+    [1,'What does the symbol ⇌ show?',['the reaction is reversible / goes both ways'],'The reaction is reversible: it can go in both directions.'],
+    [3,'Describe what you see when blue hydrated copper(II) sulfate is heated and then water is added to the product.',['blue solid turns white','steam / water given off','adding water turns it back to blue'],'It turns from blue to white as water is driven off; adding water turns it blue again.'],
+    [3,'Ammonium chloride is heated at the bottom of a test tube. Describe what you see and explain.',['solid disappears from the hot end','white solid forms higher up the tube (cooler part)','ammonia and hydrogen chloride recombine: reversible reaction'],'The solid disappears from the bottom and white solid appears higher up as ammonia and hydrogen chloride recombine on cooling.']],
+   summary:['⇌ = reversible.','CuSO₄·5H₂O (blue) ⇌ CuSO₄ (white) + 5H₂O.','NH₄Cl ⇌ NH₃ + HCl (recombines when cooled).'],
+   src:['Spec 4SD0 Issue 4, p.36, points 3.17–3.18','MS 2023 Jan Paper 1C Q (“reversible”), MS 2025 Jun Paper 2C (“reversible (reaction)”)','MS 2023 Jun Paper 1C Q (“A pure sample of hydrated copper(II) sulfate”)'], flag:['Description of the ammonium chloride experiment: standard, not located in a mark scheme (NÃO CONFIRMADO)']}
+,
+  {id:'3d', name:'Electrolysis', crumb:'3 Physical › (d) Electrolysis', pts:'1.55C–1.60C (triple only)', page:'spec Principles (i), p.15',
+   triple:'Electrolysis is triple only. In the spec it is Principles (i), points 1.55C–1.60C, and every point is marked C (International GCSE only). Double award students can skip this topic.',
+   concepts:[
+    ['What it is','Electrolysis uses electricity to split an ionic compound (the electrolyte). It only works when the ions can move: molten or dissolved, not solid.'],
+    ['Electrodes','The <b>cathode</b> is the negative electrode: positive ions move there and GAIN electrons (reduction). The <b>anode</b> is the positive electrode: negative ions move there and LOSE electrons (oxidation).'],
+    ['Molten lead(II) bromide','Lead forms at the cathode: Pb²⁺ + 2e⁻ → Pb. Bromine forms at the anode: 2Br⁻ → Br₂ + 2e⁻.'],
+    ['Remember','OIL RIG: Oxidation Is Loss (of electrons), Reduction Is Gain (of electrons).']],
+   keywords:['electrolysis','electrolyte','cathode','anode','ions','molten','oxidation','reduction','OIL RIG'],
+   eqs:['cathode: Pb²⁺ + 2e⁻ → Pb','anode: 2Br⁻ → Br₂ + 2e⁻'],
+   worked:{q:'Molten lead(II) bromide is electrolysed. Explain why it only conducts when molten, and say what forms at the cathode.', steps:['Solid: the ions are fixed in a lattice, so they cannot move to the electrodes','Molten: the ions are free to move and carry charge','At the cathode Pb²⁺ gains 2 electrons: Pb²⁺ + 2e⁻ → Pb (lead)']},
+   summary:['Electrolysis splits an ionic compound with electricity; the ions must be free to move (molten or dissolved).','Cathode (−): positive ions gain electrons (reduction). Anode (+): negative ions lose electrons (oxidation).','Molten PbBr₂: lead at the cathode, bromine at the anode.','OIL RIG: Oxidation Is Loss, Reduction Is Gain.'],
+   qs:[
+    [4,'Explain why molten lead(II) bromide conducts electricity but solid lead(II) bromide does not.',['ions are free to move when molten','solid: ions in fixed positions, cannot carry charge'],'Molten: the ions are free to move and carry charge. Solid: the ions are fixed in position, so they cannot carry charge.'],
+    [2,'Write the equation for the formation of lead at the cathode.',['Pb²⁺ + 2e⁻ → Pb'],'Pb²⁺ + 2e⁻ → Pb (reduction: gain of electrons).'],
+    [1,'At which electrode does bromine form?',['anode (positive electrode)'],'The anode: 2Br⁻ → Br₂ + 2e⁻.']],
+   src:['MS 2024 June Paper 2C Q(c)(i)–(iii), molten lead(II) bromide (points: lattice, free ions, cathode Pb²⁺ + 2e⁻ → Pb)'],
+   flag:['Spec points 1.55C–1.60C checked against the 4CH1 spec (Issue 3, p.15). OIL RIG and the anode equation follow point 1.59C; the exact mark-scheme wording is not checked yet']},
+ ]},
+
+ {name:'4. Organic Chemistry', subs:[
+  {id:'4a', name:'Introduction to organic chemistry', crumb:'4 Organic › (a) Introduction', pts:'4.1–4.6', page:'37',
+   triple:'',
+   concepts:[
+    ['Terms','A <b>hydrocarbon</b> contains hydrogen and carbon only. A <b>homologous series</b> is a family with the same general formula and functional group and similar chemical properties. The <b>functional group</b> is the atom or group that decides the reactions. <b>Isomers</b> have the same molecular formula but different structural/displayed formulae.'],
+    ['Formulae','Empirical (simplest ratio), molecular (actual atoms), general (CₙH₂ₙ₊₂), structural (CH₃CH₂CH₃) and displayed (all atoms and bonds).'],
+    ['Naming (up to 6 carbons)','meth- 1, eth- 2, prop- 3, but- 4, pent- 5, hex- 6. Alkanes end in -ane; alkenes end in -ene.'],
+    ['Isomers','C₄H₁₀ has two isomers: butane and 2-methylpropane. Draw all bonds when asked for displayed formulae.'],
+    ['Reaction types','<b>Substitution:</b> one atom replaced by another. <b>Addition:</b> two molecules join to give one product (across a C=C bond). <b>Combustion:</b> burning in oxygen.']],
+   keywords:['hydrocarbon','homologous series','functional group','isomers','structural formula','displayed formula','substitution','addition','combustion'],
+   eqs:['alkane: CₙH₂ₙ₊₂','alkene: CₙH₂ₙ'],
+   worked:{q:'Draw (name) the two isomers of C₄H₁₀.', steps:['Straight chain of four carbons: CH₃CH₂CH₂CH₃ = butane','Branched: CH₃CH(CH₃)CH₃ = 2-methylpropane','Both have the formula C₄H₁₀, so they are isomers']},
+   qs:[
+    [1,'What is a hydrocarbon?',['a compound of hydrogen and carbon only'],'A compound containing hydrogen and carbon only.'],
+    [2,'What is meant by isomers?',['same molecular formula','different structural / displayed formulae'],'Compounds with the same molecular formula but different structural formulae.'],
+    [3,'Name the two isomers of C₄H₁₀.',['butane','2-methylpropane','both correct for 3 marks'],'Butane and 2-methylpropane.'],
+    [2,'Classify these reactions: (i) CH₄ + Br₂ → CH₃Br + HBr (ii) C₂H₄ + Br₂ → C₂H₄Br₂',['(i) substitution','(ii) addition'],'(i) substitution (ii) addition'],
+    [2,'Name the compounds CH₃CH₂CH₃ and CH₃CH=CH₂.',['propane','propene'],'Propane and propene.']],
+   summary:['Hydrocarbon = H and C only.','Homologous series: same general formula, same functional group.','Isomers: same molecular formula, different structure.','meth eth prop but pent hex. Substitution / addition / combustion.'],
+   src:['Spec 4SD0 Issue 4, p.37, points 4.1–4.6','MS 2023 Jan and 2023 Nov Paper 1C (“same molecular formula”), MS 2025 Jun Paper 1C Q5(c) (isomers: same molecular formula, different structural/displayed formulae)','MS 2023 Jun Paper 1C (“same general formula”, “same functional group”)'], flag:[]},
+
+  {id:'4b', name:'Crude oil', crumb:'4 Organic › (b) Crude oil', pts:'4.7–4.18', page:'37–38',
+   triple:'',
+   concepts:[
+    ['Crude oil','A mixture of hydrocarbons. Separated by fractional distillation into fractions: refinery gases, gasoline, kerosene, diesel, fuel oil, bitumen.'],
+    ['How it works','Crude oil is heated and vaporised, and enters the column. The column is hotter at the bottom than the top. Vapours rise and condense at their boiling points; each fraction is drawn off at a different height.'],
+    ['Trends from top to bottom','Boiling point increases, viscosity (stickiness) increases, colour gets darker, ease of ignition decreases. Longer chains → stronger intermolecular forces → higher boiling point.'],
+    ['Fuels and combustion','A fuel releases heat when burned. Complete combustion: carbon dioxide + water. Incomplete combustion (limited oxygen): carbon monoxide and/or carbon (soot) + water. Carbon monoxide is poisonous because it reduces the capacity of the blood to carry oxygen.'],
+    ['Pollutants and acid rain','In car engines the high temperature makes nitrogen and oxygen from the air react to form oxides of nitrogen. Sulfur impurities in fuels form sulfur dioxide on burning. Sulfur dioxide and nitrogen oxides dissolve in rain to form acid rain.'],
+    ['Cracking','Long-chain alkanes are broken into shorter alkanes and alkenes using a silica or alumina catalyst at 600–700 °C. It is needed because the demand for short-chain fractions (e.g. gasoline) is greater than the supply from crude oil, while there is surplus of long chains.']],
+   keywords:['fractional distillation','fractions','boiling point','viscosity','complete combustion','incomplete combustion','carbon monoxide','acid rain','cracking','silica or alumina'],
+   eqs:['C₃H₈ + 5O₂ → 3CO₂ + 4H₂O (complete)','C₁₀H₂₂ → C₈H₁₈ + C₂H₄ (cracking)','N₂ + O₂ → 2NO (engine)'],
+   worked:{q:'Decane, C₁₀H₂₂, is cracked into octane and one other product. Give the formula of the other product and say why it is useful.', steps:['C₁₀H₂₂ → C₈H₁₈ + ?  so ? = C₂H₄ (ethene)','Ethene is an alkene: used to make polymers (poly(ethene))','Octane is a shorter-chain alkane used as a fuel']},
+   qs:[
+    [3,'Describe how fractional distillation separates crude oil.',['crude oil is heated / vaporised','column hotter at the bottom than the top','vapours condense at their boiling points (fractions drawn off at different heights)'],'Crude oil is vaporised and fed into a column that is hotter at the bottom; each fraction condenses at its boiling point and is drawn off at a different height.'],
+    [2,'State how the boiling point and viscosity change from refinery gases to bitumen.',['boiling point increases','viscosity increases'],'Both increase.'],
+    [2,'Write the balanced equation for the complete combustion of propane, C₃H₈.',['correct products CO₂ and H₂O','C₃H₈ + 5O₂ → 3CO₂ + 4H₂O'],'C₃H₈ + 5O₂ → 3CO₂ + 4H₂O'],
+    [2,'Explain why carbon monoxide is poisonous.',['it reduces the capacity of the blood','to carry oxygen'],'It reduces the capacity of the blood to transport oxygen.'],
+    [3,'Explain how burning fuels in car engines can cause acid rain.',['nitrogen and oxygen from the air react at high temperature','forming oxides of nitrogen (and sulfur dioxide from sulfur impurities)','these dissolve in rain to form acid rain'],'At the high temperature of the engine nitrogen and oxygen react to form nitrogen oxides; with sulfur dioxide from sulfur impurities they dissolve in rain to make acid rain.'],
+    [3,'State the catalyst and temperature used for cracking and explain why cracking is needed.',['silica or alumina','600–700 °C','demand for short-chain fractions is greater than supply'],'Silica or alumina at 600–700 °C; needed because demand for short-chain hydrocarbons is greater than the supply.']],
+   summary:['Crude oil = hydrocarbon mixture; fractions: refinery gases, gasoline, kerosene, diesel, fuel oil, bitumen.','Column hotter at the bottom; vapours condense at their boiling points.','Down the column: bp, viscosity, colour darkness increase.','Incomplete combustion → CO (poisonous) or C. N₂ + O₂ in engines → NOx; S impurities → SO₂; both → acid rain.','Cracking: silica/alumina, 600–700 °C; supply vs demand.'],
+   src:['Spec 4SD0 Issue 4, p.37–38, points 4.7–4.18','MS 2024 Jun Paper 2C Q3 (names of fractions A refinery gases / F bitumen; surplus supply, greater demand), MS 2023 Jan and 2024 Nov Paper 2C (“column is hotter at the bottom than the top”)','MS 2025 Jun Paper 1C Q5(b) (carbon, water; carbon monoxide reduces the capacity of blood to transport oxygen), MS 2023 Jan Paper 1C (nitrogen and oxygen from air; acid rain)'], flag:['Colour/ignition trend wording and the 600–700 °C and silica/alumina values come from the spec 4.17; not located in a Paper 1C mark scheme line','Sulfur dioxide from sulfur impurities and viscosity trend wording: standard (NÃO CONFIRMADO in a mark scheme)']},
+
+  {id:'4c', name:'Alkanes', crumb:'4 Organic › (c) Alkanes', pts:'4.19–4.22', page:'38',
+   triple:'',
+   concepts:[
+    ['General formula and saturation','CₙH₂ₙ₊₂. Alkanes are <b>saturated</b>: they contain only single bonds, so no more atoms can be added.'],
+    ['Names and structures',tbl(['Name','Formula','Structure'],[['methane','CH₄','CH₄'],['ethane','C₂H₆','CH₃CH₃'],['propane','C₃H₈','CH₃CH₂CH₃'],['butane','C₄H₁₀','CH₃CH₂CH₂CH₃'],['pentane','C₅H₁₂','CH₃CH₂CH₂CH₂CH₃']])],
+    ['Reaction with halogens','With bromine in ultraviolet (UV) light, one hydrogen is replaced by a halogen atom: substitution (mono-substitution only). CH₄ + Br₂ → CH₃Br + HBr. In the dark there is no reaction.']],
+   keywords:['alkane','saturated','single bonds only','substitution','ultraviolet','CₙH₂ₙ₊₂'],
+   eqs:['CₙH₂ₙ₊₂','CH₄ + Br₂ → CH₃Br + HBr','C₂H₆ + Br₂ → C₂H₅Br + HBr'],
+   worked:{q:'Write the equation for propane reacting with chlorine in UV light (mono-substitution).', steps:['Substitution replaces one H by one Cl and makes HCl','C₃H₈ + Cl₂ → C₃H₇Cl + HCl']},
+   qs:[
+    [1,'Give the general formula of the alkanes.',['CₙH₂ₙ₊₂'],'CₙH₂ₙ₊₂'],
+    [3,'Explain why butane is described as a saturated hydrocarbon.',['contains hydrogen and carbon only','only single bonds'],'Butane contains only hydrogen and carbon atoms and only single bonds (no double bonds).'],
+    [2,'Write the equation for ethane reacting with bromine in UV light.',['correct formulae C₂H₅Br and HBr','C₂H₆ + Br₂ → C₂H₅Br + HBr'],'C₂H₆ + Br₂ → C₂H₅Br + HBr'],
+    [1,'State the condition needed for methane to react with bromine.',['ultraviolet (UV) light'],'Ultraviolet light.'],
+    [2,'Draw the displayed formula of propane (describe): how many C–C and C–H bonds?',['2 C–C bonds','8 C–H bonds'],'Propane has 2 C–C bonds and 8 C–H bonds.']],
+   summary:['CₙH₂ₙ₊₂, saturated (single bonds only).','methane to pentane.','Alkane + Br₂ (UV) → substitution: C₂H₆ + Br₂ → C₂H₅Br + HBr.'],
+   src:['Spec 4SD0 Issue 4, p.38, points 4.19–4.22','MS 2023 Nov Paper 1C Q5 (“all single bonds / only single bonds”, ultraviolet/UV)','MS 2025 Jun Paper 1C Q5(a) (“butane contains hydrogen and carbon (atoms) only”, “only single bonds”), MS 2023 Nov Paper 1C (alkanes general formula CnH2n+2)'], flag:[]},
+
+  {id:'4d', name:'Alkenes', crumb:'4 Organic › (d) Alkenes', pts:'4.23–4.28', page:'38',
+   triple:'4.29–4.43 (alcohols, carboxylic acids, esters) are triple only and are not on this page.',
+   concepts:[
+    ['Structure','Alkenes contain the functional group C=C. General formula CₙH₂ₙ. They are <b>unsaturated</b> because they have a double bond.'],
+    ['Names (up to 4 carbons)','ethene C₂H₄, propene C₃H₆, but-1-ene and but-2-ene C₄H₈ (unbranched isomers).'],
+    ['Addition with bromine','The double bond opens and one Br adds to each carbon, giving a dibromoalkane: C₂H₄ + Br₂ → C₂H₄Br₂. No UV light needed, no HBr made.'],
+    ['Bromine water test','Shake with orange bromine water. Alkene: turns colourless. Alkane: stays orange.']],
+   keywords:['alkene','C=C','unsaturated','addition','bromine water','decolourised','dibromoalkane'],
+   eqs:['CₙH₂ₙ','C₂H₄ + Br₂ → C₂H₄Br₂','C₃H₆ + Br₂ → C₃H₆Br₂'],
+   worked:{q:'Write the equation for propene reacting with bromine and name the product.', steps:['Addition: Br adds to each carbon of C=C, no HBr','C₃H₆ + Br₂ → C₃H₆Br₂','Product: 1,2-dibromopropane']},
+   qs:[
+    [2,'State the general formula of alkenes and give the functional group.',['CₙH₂ₙ','C=C'],'CₙH₂ₙ; the functional group is C=C.'],
+    [3,'Explain why propene is described as unsaturated.',['it is a hydrocarbon (C and H only)','contains a C=C double bond','so can add more atoms'],'Propene contains a C=C double bond so more atoms can be added across it.'],
+    [3,'Describe what you see when bromine water is shaken separately with ethane and ethene.',['ethane: stays orange / no change','ethene: orange to colourless (decolourised)'],'Ethane: stays orange. Ethene: bromine water turns from orange to colourless.'],
+    [2,'Write the equation for ethene reacting with bromine.',['C₂H₄ + Br₂','→ C₂H₄Br₂ (balanced)'],'C₂H₄ + Br₂ → C₂H₄Br₂'],
+    [2,'Name the two unbranched isomers of C₄H₈ that are alkenes.',['but-1-ene','but-2-ene'],'But-1-ene and but-2-ene.']],
+   summary:['Alkene: C=C, CₙH₂ₙ, unsaturated.','Addition with Br₂ → dibromoalkane, no HBr.','Bromine water: alkene decolourises (orange → colourless); alkane stays orange.'],
+   src:['Spec 4SD0 Issue 4, p.38, points 4.23–4.28','MS 2023 Jun Paper 1C Q (“bromine water decolourised / turns from orange/yellow to colourless”), MS 2023 Nov Paper 1C (“general formula of alkenes is CnH2n”)'], flag:['Name 1,2-dibromopropane: standard, not located in a mark scheme (NÃO CONFIRMADO)']},
+
+  {id:'4e', name:'Synthetic polymers', crumb:'4 Organic › (e) Synthetic polymers', pts:'4.44–4.47', page:'38',
+   triple:'4.48–4.50 (condensation polymers, polyesters) are triple only and are not on this page.',
+   concepts:[
+    ['Addition polymers','Many small molecules called <b>monomers</b> (alkenes) join to make a long chain. The C=C double bond opens in each monomer; the polymer has only single bonds. n CH₂=CH₂ → [CH₂–CH₂]ₙ.'],
+    ['Repeat units','poly(ethene): –[CH₂–CH₂]–. poly(propene): –[CH₂–CH(CH₃)]–. poly(chloroethene): –[CH₂–CHCl]–. poly(tetrafluoroethene) (PTFE): –[CF₂–CF₂]–. The repeat unit has the two carbon atoms with bonds at both ends.'],
+    ['Monomer ↔ polymer','To find the monomer, take the two carbons of the repeat unit and put a double bond between them. To find the polymer, open the double bond and add bonds at both ends.'],
+    ['Disposal problems','Addition polymers are inert, so they do not biodegrade and stay in landfill. Burning can produce toxic gases (for example hydrogen chloride from poly(chloroethene)).']],
+   keywords:['monomer','addition polymer','repeat unit','poly(ethene)','poly(propene)','poly(chloroethene)','PTFE','inert','biodegrade','toxic gases'],
+   eqs:['n C₂H₄ → –[CH₂–CH₂]ₙ–','n CH₂=CHCl → –[CH₂–CHCl]ₙ–'],
+   worked:{q:'The repeat unit of a polymer is –[CH₂–CHCH₃]–. Give the monomer.', steps:['Take the two carbons of the repeat unit','Put a double bond between them: CH₂=CHCH₃','The monomer is propene (so the polymer is poly(propene))']},
+   qs:[
+    [2,'What is an addition polymer?',['formed by joining many small molecules (monomers)','the monomers contain C=C which opens / only one product'],'A long molecule made by joining many small monomer molecules, with the C=C double bonds opening.'],
+    [2,'Draw (write) the repeat unit of poly(chloroethene).',['–[CH₂–CHCl]–','bonds / brackets shown at both ends'],'–[CH₂–CHCl]–'],
+    [2,'Give the monomer of PTFE (name or formula).',['tetrafluoroethene','CF₂=CF₂'],'Tetrafluoroethene, CF₂=CF₂.'],
+    [2,'Give two problems with disposing of addition polymers.',['inert / do not biodegrade (stay in landfill)','burning produces toxic gases'],'They are inert and do not biodegrade; burning can produce toxic gases.'],
+    [2,'The monomer is propene, CH₃CH=CH₂. Draw (write) the repeat unit of poly(propene).',['–[CH₂–CH(CH₃)]–','single bonds only, bonds shown at both ends'],'–[CH₂–CH(CH₃)]–']],
+   summary:['Monomer (C=C) → polymer by addition, only single bonds in the polymer.','Repeat unit: two carbons, bonds at both ends.','Poly(ethene), poly(propene), poly(chloroethene), PTFE.','Disposal: inert (no biodegradation), toxic gases when burned.'],
+   src:['Spec 4SD0 Issue 4, p.38, points 4.44–4.47','MS 2023 Jan Paper 1C (“inert / unreactive”, “burning produces toxic gases”, brackets/double bond in monomer)','MS 2023 Jun Paper 1C Examiner Report (repeat unit shows bonds at both ends)'], flag:['PTFE repeat unit and monomer tetrafluoroethene: from the spec wording; not located in a mark scheme (NÃO CONFIRMADO)']}
+ ]}
+);
+
+/* Wire visuals: animations (STEPS), simulators (SIMS). Every key below exists in the code above. */
+const MAP = {
+ '1a':{sims:['states']},
+ '1b':{anims:['filt','distB'],sims:['chromO']},
+ '1c':{sims:['atom']},
+ '1d':{sims:['ptable']},
+ '1e':{ownAnim:true,balance:true,sims:['yield']},
+ '1f':{anims:['ionic'],sims:['bondIonic']},
+ '1g':{anims:['cov'],sims:['bondCov']},
+ '2a':{},
+ '2b':{sims:['halo']},
+ '2c':{sims:['airO2']},
+ '2d':{sims:['metdisp']},
+ '2e':{sims:['indic']},
+ '2f':{ownAnim:true},
+ '2g':{sims:['flame']},
+ '3a':{sims:['energy']},
+ '3b':{anims:['collide','surf'],sims:['rate']},
+ '3c':{ownAnim:true},
+ '3d':{ownAnim:true},
+ '4a':{sims:['iso','isoList','isoGuess','isoBuild']},
+ '4b':{anims:['fracB'],sims:['frac']},
+ '4c':{anims:['subst'],sims:['iso','isoList','isoGuess','isoBuild']},
+ '4d':{anims:['addene'],sims:['bromine']},
+ '4e':{sims:['poly']}
+};
+const ANIM = {
+ '2f':{title:'Making copper(II) sulfate crystals', steps:[
+  {cap:'Warm dilute sulfuric acid in a beaker. Add copper(II) oxide a little at a time and stir.', svg:'<rect x="110" y="50" width="100" height="90" rx="6" fill="none" stroke="var(--muted)" stroke-width="2"/><rect x="112" y="80" width="96" height="58" fill="#4a9ede" opacity=".5"/><text x="160" y="40" text-anchor="middle">H₂SO₄ (warm) + CuO</text><circle cx="140" cy="125" r="5" fill="#222"/><circle cx="160" cy="130" r="5" fill="#222"/>'},
+  {cap:'Keep adding until some black CuO is left over (excess). Then all the acid has reacted.', svg:'<rect x="110" y="50" width="100" height="90" rx="6" fill="none" stroke="var(--muted)" stroke-width="2"/><rect x="112" y="80" width="96" height="58" fill="#2e86c1" opacity=".7"/><circle cx="130" cy="132" r="5" fill="#222"/><circle cx="150" cy="135" r="5" fill="#222"/><circle cx="170" cy="133" r="5" fill="#222"/><text x="160" y="40" text-anchor="middle">blue solution + excess CuO</text>'},
+  {cap:'Filter to remove the excess copper(II) oxide. The blue solution (filtrate) is copper(II) sulfate.', svg:'<path d="M110 40 L210 40 L170 90 L150 90 Z" fill="none" stroke="var(--muted)" stroke-width="2"/><circle cx="150" cy="55" r="5" fill="#222"/><circle cx="170" cy="55" r="5" fill="#222"/><rect x="130" y="110" width="60" height="40" fill="#2e86c1" opacity=".7"/><text x="160" y="30" text-anchor="middle">filter paper holds CuO (residue)</text>'},
+  {cap:'Heat to evaporate some water until the solution is saturated, then leave it to cool and crystallise.', svg:'<rect x="120" y="60" width="80" height="70" rx="6" fill="none" stroke="var(--muted)" stroke-width="2"/><rect x="122" y="90" width="76" height="38" fill="#2e86c1" opacity=".7"/><path d="M135 58 q5 -14 0 -28 M160 58 q5 -14 0 -28 M185 58 q5 -14 0 -28" stroke="var(--muted)" fill="none"/><text x="160" y="150" text-anchor="middle">steam leaves; solution gets more concentrated</text>'},
+  {cap:'Filter off the blue crystals and dry them between filter paper. Result: pure dry CuSO₄·5H₂O.', svg:'<polygon points="140,100 160,85 180,100 180,125 160,140 140,125" fill="#2e86c1"/><polygon points="115,125 125,115 140,125 135,140 120,140" fill="#2e86c1"/><polygon points="190,125 205,118 212,135 200,145" fill="#2e86c1"/><text x="160" y="165" text-anchor="middle">blue crystals of hydrated copper(II) sulfate</text>'}
+ ]},
+ '3c':{title:'A reversible reaction: copper(II) sulfate', steps:[
+  {cap:'Blue hydrated copper(II) sulfate, CuSO₄·5H₂O.', svg:'<rect x="120" y="60" width="80" height="60" rx="8" fill="#2e86c1"/><text x="160" y="95" text-anchor="middle" style="fill:#fff">CuSO₄·5H₂O</text><text x="160" y="150" text-anchor="middle">blue</text>'},
+  {cap:'Heat it. Water is driven off as steam and the solid turns white (anhydrous CuSO₄).', svg:'<rect x="120" y="80" width="80" height="50" rx="8" fill="#e8eef7"/><text x="160" y="110" text-anchor="middle" style="fill:#222">CuSO₄</text><path d="M140 70 q5 -14 0 -28 M165 70 q5 -14 0 -28 M190 70 q5 -14 0 -28" stroke="var(--muted)" fill="none"/><text x="160" y="155" text-anchor="middle">white + steam</text>'},
+  {cap:'Add water. The white solid turns blue again (and gets warm): CuSO₄ + 5H₂O ⇌ CuSO₄·5H₂O.', svg:'<rect x="120" y="70" width="80" height="60" rx="8" fill="#2e86c1"/><text x="160" y="105" text-anchor="middle" style="fill:#fff">CuSO₄·5H₂O</text><text x="160" y="155" text-anchor="middle">reversible: ⇌</text>'}
+ ]}
+};
+
+/* 1e worked example: the mole map with numbers moving, one step at a time */
+function moleSVG(on, arrowOn, shown){
+  const boxes = [[4,'g Fe','28 g'],[88,'mol Fe','0.5 mol'],[172,'mol Fe₂O₃','0.25 mol'],[256,'g Fe₂O₃','40 g']];
+  const arrows = ['÷ 56','÷ 2','× 160'];
+  let s = `<text x="160" y="22" text-anchor="middle" class="lblm">Fe₂O₃ + 3CO → 2Fe + 3CO₂    Fe₂O₃ : Fe = 1 : 2</text>`;
+  boxes.forEach(([x,l,v],i) => { const act = i === on, val = i < shown ? v : '?';
+    s += `<rect x="${x}" y="50" width="60" height="56" rx="8" fill="${act?'var(--accent)':'var(--panel2)'}" stroke="var(--accent)" stroke-width="${act?3:1}"/>
+      <text x="${x+30}" y="68" text-anchor="middle" style="fill:${act?'#06201d':'var(--muted)'};font:500 10px var(--f-body)">${l}</text>
+      <text x="${x+30}" y="92" text-anchor="middle" style="fill:${act?'#06201d':'var(--fg)'};font:600 13px var(--f-head)">${val}</text>`; });
+  arrows.forEach((t,i) => { const x1 = boxes[i][0]+60, x2 = boxes[i+1][0], on2 = i === arrowOn;
+    s += `<line x1="${x1+2}" y1="78" x2="${x2-4}" y2="78" stroke="${on2?'var(--accent)':'var(--muted)'}" stroke-width="${on2?3:1.5}"/>
+      <text x="${(x1+x2)/2}" y="126" text-anchor="middle" style="fill:${on2?'var(--accent)':'var(--muted)'};font:600 12px var(--f-head)">${t}</text>`; });
+  return `<svg viewBox="0 0 320 150" class="stage" role="img" aria-label="Mole map step">${s}</svg>`;
+}
+ANIM['1e'] = {title:'Mole map: grams → moles → grams', steps:[
+  {cap:'The question: what mass of Fe₂O₃ is needed to make 28 g of Fe? Read the equation: Fe₂O₃ is 1 part and Fe is 2 parts. Mr: Fe = 56, Fe₂O₃ = 160.', svg: moleSVG(0,-1,1)},
+  {cap:'Step 1, grams → moles: DIVIDE the grams by Mr. 28 ÷ 56 = 0.5 mol of Fe.', svg: moleSVG(1,0,2)},
+  {cap:'Step 2, the ratio (the step people forget): the equation says 2 Fe come from 1 Fe₂O₃. So DIVIDE the moles of Fe by 2: 0.5 ÷ 2 = 0.25 mol of Fe₂O₃.', svg: moleSVG(1,1,2)},
+  {cap:'Step 3, moles → grams: MULTIPLY the moles by Mr of Fe₂O₃ (160). 0.25 × 160 = 40 g.', svg: moleSVG(3,2,4)},
+  {cap:'Answer: 40 g of Fe₂O₃. Check that the unit is grams and the size makes sense.', svg: moleSVG(3,-1,4)},
+  {cap:'Memory rule: grams → moles = ÷ Mr. Moles → grams = × Mr. Between two substances: moles wanted = moles you have × (number wanted) ÷ (number you have).', svg:`<svg viewBox="0 0 320 150" class="stage" role="img" aria-label="Memory rule"><text x="160" y="40" text-anchor="middle" class="lbl">grams  ÷ Mr  →  moles</text><text x="160" y="75" text-anchor="middle" class="lbl">moles  × Mr  →  grams</text><text x="160" y="110" text-anchor="middle" class="lbl">moles × (wanted) ÷ (have)  →  moles</text></svg>`}
+]};
+
+/* 3d electrolysis of molten lead(II) bromide, step by step */
+function eSVG(ions, extra){
+  const col = {Pb:'#8e9bd6', Br:'#e0a458'}, lab = {Pb:'Pb²⁺', Br:'Br⁻'};
+  const body = ions.map(([x,y,t]) => `<circle cx="${x}" cy="${y}" r="12" fill="${col[t]}"/><text x="${x}" y="${y+4}" text-anchor="middle" style="font:600 9px var(--f-body);fill:#111">${lab[t]}</text>`).join('');
+  return `<svg viewBox="0 0 320 170" class="stage" role="img" aria-label="Electrolysis of molten lead(II) bromide">
+    <rect x="60" y="20" width="200" height="130" rx="8" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <rect x="82" y="34" width="8" height="110" fill="var(--muted)"/><text x="86" y="28" text-anchor="middle" class="lblm">cathode (−)</text>
+    <rect x="230" y="34" width="8" height="110" fill="var(--muted)"/><text x="234" y="28" text-anchor="middle" class="lblm">anode (+)</text>
+    ${body}${extra||''}</svg>`;
+}
+ANIM['3d'] = {title:'Electrolysis of molten lead(II) bromide', steps:[
+  {cap:'Solid lead(II) bromide: the ions are fixed in a lattice. They cannot move, so no current flows.', svg: eSVG([[120,70,'Pb'],[160,70,'Br'],[200,70,'Pb'],[120,110,'Br'],[160,110,'Pb'],[200,110,'Br']], '<text x="160" y="160" text-anchor="middle" class="lblm">solid: fixed ions</text>')},
+  {cap:'Melt it. The ions are now free to move and carry charge. This is why the molten compound conducts.', svg: eSVG([[110,64,'Pb'],[190,58,'Br'],[140,112,'Pb'],[210,100,'Br'],[125,132,'Br'],[178,78,'Pb']], '<text x="160" y="160" text-anchor="middle" class="lblm">molten: free ions</text>')},
+  {cap:'Pb²⁺ (positive) moves to the cathode (−). Each Pb²⁺ gains 2 electrons: Pb²⁺ + 2e⁻ → Pb. This is reduction (gain of electrons).', svg: eSVG([[96,78,'Pb'],[100,122,'Pb'],[200,70,'Br'],[186,120,'Br'],[150,96,'Br']], '<text x="86" y="158" text-anchor="middle" style="font:600 11px var(--f-head);fill:var(--accent)">Pb²⁺ + 2e⁻ → Pb</text>')},
+  {cap:'Br⁻ (negative) moves to the anode (+). Each Br⁻ loses an electron: 2Br⁻ → Br₂ + 2e⁻. This is oxidation (loss of electrons).', svg: eSVG([[226,78,'Br'],[230,122,'Br'],[104,90,'Pb'],[108,128,'Pb']], '<text x="234" y="158" text-anchor="middle" style="font:600 11px var(--f-head);fill:var(--accent)">2Br⁻ → Br₂ + 2e⁻</text>')},
+  {cap:'Result: lead metal forms at the cathode, and bromine gas forms at the anode. Remember OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons).', svg: eSVG([], '<text x="86" y="150" text-anchor="middle" style="font:600 11px var(--f-head);fill:var(--fg)">Pb</text><text x="234" y="150" text-anchor="middle" style="font:600 11px var(--f-head);fill:var(--fg)">Br₂</text><text x="160" y="95" text-anchor="middle" style="font:600 13px var(--f-head);fill:var(--fg)">OIL RIG</text>')}
+]};
+
+/* balancing equations: user-controlled, shows atom counts */
+const BAL_EQS = [
+ {name:'H₂ + O₂ → H₂O', L:[['H₂',{H:2}],['O₂',{O:2}]], R:[['H₂O',{H:2,O:1}]], ans:[2,1,2],
+  how:['Oxygen first: O₂ gives 2 O on the left, H₂O has 1 O each. Put 2 in front of H₂O so the right has 2 O.','Hydrogen: the right now has 4 H, the left has 2. Put 2 in front of H₂.']},
+ {name:'Mg + HCl → MgCl₂ + H₂', L:[['Mg',{Mg:1}],['HCl',{H:1,Cl:1}]], R:[['MgCl₂',{Mg:1,Cl:2}],['H₂',{H:2}]], ans:[1,2,1,1],
+  how:['Chlorine: MgCl₂ has 2 Cl on the right, HCl has 1 on the left. Put 2 in front of HCl.','Hydrogen: 2 HCl gives 2 H on the left, H₂ gives 2 H on the right. Magnesium is 1 each. Balanced.']},
+ {name:'C₄H₁₀ + O₂ → CO₂ + H₂O (combustion)', comb:true, L:[['C₄H₁₀',{C:4,H:10}],['O₂',{O:2}]], R:[['CO₂',{C:1,O:2}],['H₂O',{H:2,O:1}]], ans:[2,13,8,10],
+  how:['Carbon: C₄H₁₀ has 4 C, so put 4 in front of CO₂.','Hydrogen: C₄H₁₀ has 10 H, so put 5 in front of H₂O (5 × 2 = 10 H).','Oxygen LAST: the right has 4 × 2 + 5 × 1 = 13 O atoms, so you need 13 ÷ 2 = 6.5 O₂. A half is not allowed, so DOUBLE everything: 2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O.']},
+ {name:'CH₄ + O₂ → CO₂ + H₂O (combustion)', comb:true, L:[['CH₄',{C:1,H:4}],['O₂',{O:2}]], R:[['CO₂',{C:1,O:2}],['H₂O',{H:2,O:1}]], ans:[1,2,1,2],
+  how:['Carbon: 1 C, so 1 CO₂.','Hydrogen: 4 H, so 2 H₂O.','Oxygen LAST: the right has 2 + 2 = 4 O atoms, so 4 ÷ 2 = 2 O₂.']},
+ {name:'Al + O₂ → Al₂O₃', L:[['Al',{Al:1}],['O₂',{O:2}]], R:[['Al₂O₃',{Al:2,O:3}]], ans:[4,3,2],
+  how:['Put 2 in front of Al₂O₃: the right now has 4 Al and 6 O.','Oxygen: 6 O on the right, so 3 O₂ on the left (3 × 2 = 6).','Aluminium: the left has 1 Al, so put 4 in front of Al.']}
+];
+let bEq = 0, bCoef = [], bHint = false;
+function bInit(){ const e = BAL_EQS[bEq]; bCoef = e.L.concat(e.R).map(()=>1); bHint = false; }
+function balanceHTML(){
+  return `<div class="card"><h3 style="margin-top:0">Balancing equations</h3>
+    <p class="note">Change the numbers in front of each formula. Each element's atoms are counted on both sides.</p>
+    <div class="btns">${BAL_EQS.map((e,i)=>`<button class="btn" data-beq="${i}" aria-pressed="${i===bEq}">${e.name}</button>`).join('')}<button class="btn" data-bhint>Show answer</button></div>
+    <div data-bal></div></div>`;
+}
+function bRender(){
+  const box = document.querySelector('[data-bal]'); if (!box) return;
+  const e = BAL_EQS[bEq], tot = {L:{}, R:{}};
+  e.L.forEach(([f,a],i)=>Object.entries(a).forEach(([k,v])=>tot.L[k]=(tot.L[k]||0)+v*bCoef[i]));
+  e.R.forEach(([f,a],j)=>Object.entries(a).forEach(([k,v])=>tot.R[k]=(tot.R[k]||0)+v*bCoef[e.L.length+j]));
+  const els = [...new Set([...Object.keys(tot.L), ...Object.keys(tot.R)])];
+  const ok = els.every(k => (tot.L[k]||0) === (tot.R[k]||0));
+  const side = (list, off) => list.map(([f,a],i) => { const n = bCoef[off+i];
+    return `<div class="sp"><div class="cr"><button class="btn" data-bc="${off+i}" data-d="-1">−</button><b>${n}</b><button class="btn" data-bc="${off+i}" data-d="1">+</button><span>${f}</span></div>
+    <small class="note">${Object.entries(a).map(([k,v])=>k+' '+(v*n)).join(', ')} atoms</small></div>`; }).join('<span class="arrow">+</span>');
+  const recipe = e.comb ? `<div class="card" style="margin:8px 0"><b>Combustion recipe:</b> 1) carbon → one CO₂ per C. 2) hydrogen → H₂O (each pair of H makes one H₂O). 3) oxygen LAST: count the O atoms on the right, ÷ 2 for O₂. If you get a half, double everything.</div>` : '';
+  const how = bHint ? `<ol class="steps">${e.how.map(x=>`<li>${x}</li>`).join('')}</ol>` : '';
+  box.innerHTML = `${recipe}<div class="eqrow">${side(e.L,0)}<span class="arrow">→</span>${side(e.R,e.L.length)}</div>
+    <table class="tbl"><tr><th>Element</th><th>Left</th><th>Right</th></tr>${els.map(k=>{ const c=(tot.L[k]||0)===(tot.R[k]||0)?'ok':'bad'; return `<tr><td>${k}</td><td class="${c}">${tot.L[k]||0}</td><td class="${c}">${tot.R[k]||0}</td></tr>`; }).join('')}</table>
+    <div class="out ${ok?'ok':'bad'}" style="font:600 15px var(--f-head)">${ok ? 'Balanced: every element has the same number of atoms on each side.' : 'Not balanced yet: a red row means the atoms do not match.'}</div>
+    ${bHint ? `<p class="note">Answer: ${e.ans.join(', ')} (left to right).</p>${how}` : ''}`;
+}
+/* step animator */
+function stepperHTML(id){
+  const A = ANIM[id];
+  return `<div class="card" data-stp="${id}"><h3 style="margin-top:0">Animation: ${A.title}</h3>
+    <svg viewBox="0 0 320 170" class="stage" data-sv></svg>
+    <div class="out" data-cap style="font:500 15px var(--f-body);min-height:3em"></div>
+    <div class="btns"><button class="btn" data-sp="prev">Prev</button><button class="btn" data-sp="play">Play</button><button class="btn" data-sp="next">Next</button><span class="note" data-cnt></span></div></div>`;
+}
+const STP = {};
+function stepRender(id){
+  const A = ANIM[id], st = STP[id] || (STP[id] = {i:0, timer:null});
+  const card = document.querySelector(`[data-stp="${id}"]`); if (!card) return;
+  card.querySelector('[data-sv]').innerHTML = A.steps[st.i].svg;
+  card.querySelector('[data-cap]').textContent = (st.i+1) + '. ' + A.steps[st.i].cap;
+  card.querySelector('[data-cnt]').textContent = (st.i+1) + ' / ' + A.steps.length;
+}
+function stepStop(id){ const st = STP[id]; if (st && st.timer) { clearInterval(st.timer); st.timer = null; } const card = document.querySelector(`[data-stp="${id}"]`); if (card) card.querySelector('[data-sp="play"]').textContent = 'Play'; }
+
+const $ = (s,r=document)=>r.querySelector(s);
+const nav = $('#nav'), main = $('#main');
+const flat = [];
+TOPICS.forEach((t,ti)=>{
+  const h = document.createElement('div'); h.className='topic'; h.textContent=t.name; nav.appendChild(h);
+  t.subs.forEach((s,si)=>{
+    const b=document.createElement('button'); b.className='subbtn'; b.textContent=s.id+' '+s.name; b.type='button';
+    b.onclick=()=>show(ti,si); nav.appendChild(b); flat.push({ti,si,b});
+  });
+});
+
+const RLS = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)) || []; } catch(e){ return []; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+function renderOwn(id){
+  const box = main.querySelector(`[data-olist="${id}"]`); if (!box) return;
+  box.innerHTML = RLS.get('revQ_'+id).map((x,i)=>`<div class="q"><div class="meta">Your question ${i+1}</div><p>${HS(x.q)}</p><div class="ms on">${HS(x.a||'(no answer saved)')}</div><div class="btns"><button class="btn warn" data-odel="${id}" data-oi="${i}">Delete</button></div></div>`).join('');
+}
+function show(ti,si){
+  const t=TOPICS[ti], s=t.subs[si], W=MAP[s.id]||{};
+  flat.forEach(x=>x.b.setAttribute('aria-current', x.ti===ti&&x.si===si?'true':'false'));
+  const head = `<div class="card reveal"><div class="crumb">${s.crumb}</div><h2>${s.name} <span class="tag both">Double + Triple</span></h2>
+    <p class="note">Spec 4SD0 points ${s.pts} (Issue 4, p.${s.page}). Paper 4SD0/1C = 4CH1/1C.</p>
+    ${s.triple ? `<p class="hint">Triple only, not taught here: ${s.triple}</p>` : ''}</div>`;
+  let widgets = '';
+  if (s.svg) widgets += `<div class="mode">Diagram</div>${s.svg}`;
+  (W.anims||[]).forEach(k => widgets += `<div class="mode">Animation: watch the steps</div><div data-anim="${k}"></div>`);
+  if (W.ownAnim) widgets += `<div class="mode">Animation: watch the steps</div>${stepperHTML(s.id)}`;
+  (W.sims||[]).forEach(k => widgets += `<div class="mode">Simulator: you control it</div><div id="w-${k}"></div>`);
+  const visCard = widgets ? `<div class="card"><h3 style="margin-top:0">1 · See it</h3>${widgets}</div>` : '';
+  const balanceCard = W.balance ? balanceHTML() : '';
+  const expl = `<div class="card"><h3 style="margin-top:0">2 · Step by step</h3>${s.concepts.map(([h,tx])=>`<div class="concept step"><b>${h}</b><br>${tx}</div>`).join('')}
+    <h3>Spec points and mark-scheme keywords</h3><div class="kw">${s.keywords.map(k=>`<span>${k}</span>`).join('')}</div>
+    <h3>Key equations and symbols</h3>${s.eqs.map(e=>`<div class="eq">${e}</div>`).join('')}</div>`;
+  const wk = s.worked ? `<div class="card"><h3 style="margin-top:0">3 · Worked example</h3><p>${s.worked.q}</p><ol class="steps">${s.worked.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>` : '';
+  const sum = `<div class="card"><h3 style="margin-top:0">4 · Summary to copy into your notes</h3><ul class="pts">${s.summary.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="btns"><button class="btn" data-sumcopy="${s.id}">Copy summary</button><span class="note" data-sumok></span></div></div>`;
+  const qCard = `<div class="card"><h3 style="margin-top:0">5 · Exam-style questions (original, written for this site)</h3>
+    <p class="note">Write your answer, then press “Mark myself”. Tick each mark-scheme point you made, then read the model answer.</p>
+    ${s.qs.map((x,i)=>`<div class="q"><span class="marks">${x[0]} mark${x[0]>1?'s':''}</span><div>${x[1]}</div>
+      <textarea aria-label="your answer" placeholder="Type your answer here"></textarea>
+      <div style="margin-top:8px"><button class="btn" data-rev="${i}">Mark myself</button></div>
+      <div class="ms" data-ms="${i}"><b>Mark-scheme points. Tick the ones you wrote:</b>
+        <ul style="list-style:none;padding-left:0">${x[2].map((p,j)=>`<li><label style="display:flex;gap:8px;font-size:14px;color:var(--fg)"><input type="checkbox" data-pt="${i}">${p}</label></li>`).join('')}</ul>
+        <div class="out" data-sc="${i}">Ticked 0 of ${x[2].length}</div>
+        <p><b>Model answer:</b> ${x[3]}</p></div></div>`).join('')}</div>`;
+  const ownCard = `<div class="card"><h3 style="margin-top:0">Add your own question</h3>
+    <p class="note">Saved in this browser only. Use "Copy all my questions" and send the text to Claude to add them to the page for good.</p>
+    <label>Question</label><textarea data-oq></textarea>
+    <label>Answer (optional)</label><textarea data-oa></textarea>
+    <div class="btns"><button class="btn" data-oadd="${s.id}">Save question</button><button class="btn" data-ocopy>Copy all my questions</button></div>
+    <textarea data-oout readonly style="min-height:90px"></textarea>
+    <div data-olist="${s.id}"></div></div>`;
+  const foot = `<div class="card"><h3 style="margin-top:0">Sources</h3>
+    <p class="note"><b>Fonte:</b> ${s.src.join(' · ')}</p>
+    ${s.flag && s.flag.length ? `<p class="hint"><b>For the Verifier (NÃO CONFIRMADO):</b> ${s.flag.join(' · ')}</p>` : ''}
+    <p class="note"><b>Verificado por:</b> ${VER} · <b>Data:</b> ${DATE}</p></div>`;
+  main.innerHTML = head + visCard + balanceCard + expl + wk + sum + qCard + ownCard + foot;
+
+  (W.anims||[]).forEach(k => { const el = main.querySelector(`[data-anim="${k}"]`); if (el) mountStepper(el, k); });
+  if (W.ownAnim) stepRender(s.id);
+  (W.sims||[]).forEach(k => { const el = document.getElementById('w-'+k); if (el && SIMS[k]) SIMS[k](el); });
+  if (W.balance) { bInit(); bRender(); }
+  renderOwn(s.id);
+  main.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>{ const m=main.querySelector(`[data-ms="${b.dataset.rev}"]`); m.classList.toggle('on'); b.textContent=m.classList.contains('on')?'Hide':'Mark myself'; });
+  main.querySelectorAll('[data-pt]').forEach(c=>c.onchange=()=>{ const i=c.dataset.pt, all=main.querySelectorAll(`[data-pt="${i}"]`), n=[...all].filter(z=>z.checked).length; main.querySelector(`[data-sc="${i}"]`).textContent=`Ticked ${n} of ${all.length}`; });
+  const sc = main.querySelector('[data-sumcopy]');
+  if (sc) sc.onclick = () => { const txt = s.name+'\n'+s.summary.map(x=>'- '+x.replace(/<[^>]+>/g,'')).join('\n'); const ok = main.querySelector('[data-sumok]');
+    try { navigator.clipboard.writeText(txt).then(()=>ok.textContent='Copied.', ()=>ok.textContent='Select and copy the text above.'); } catch(e){ ok.textContent='Select and copy the text above.'; } };
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+main.addEventListener('click', e => {
+  const sp = e.target.closest('[data-sp]');
+  if (sp) {
+    const card = sp.closest('[data-stp]'); if (!card) return;
+    const id = card.dataset.stp, st = STP[id], n = ANIM[id].steps.length;
+    if (sp.dataset.sp === 'prev') { stepStop(id); st.i = Math.max(0, st.i-1); }
+    if (sp.dataset.sp === 'next') { stepStop(id); st.i = Math.min(n-1, st.i+1); }
+    if (sp.dataset.sp === 'play') {
+      if (st.timer) { stepStop(id); return; }
+      sp.textContent = 'Pause'; if (st.i === n-1) st.i = 0;
+      st.timer = setInterval(() => { if (st.i >= n-1) { stepStop(id); return; } st.i++; stepRender(id); }, 3200);
+    }
+    stepRender(id); return;
+  }
+  const be = e.target.closest('[data-beq]');
+  if (be) { bEq = +be.dataset.beq; bInit(); main.querySelectorAll('[data-beq]').forEach(b=>b.setAttribute('aria-pressed', b===be?'true':'false')); bRender(); return; }
+  const bc = e.target.closest('[data-bc]');
+  if (bc) { const i = +bc.dataset.bc; bCoef[i] = Math.max(1, bCoef[i] + +bc.dataset.d); bRender(); return; }
+  if (e.target.closest('[data-bhint]')) { bHint = !bHint; bRender(); return; }
+  const add = e.target.closest('[data-oadd]');
+  if (add) {
+    const id = add.dataset.oadd, q = main.querySelector('[data-oq]').value.trim(), a = main.querySelector('[data-oa]').value.trim();
+    if (!q) return;
+    const list = RLS.get('revQ_'+id); list.push({q, a}); RLS.set('revQ_'+id, list);
+    main.querySelector('[data-oq]').value=''; main.querySelector('[data-oa]').value='';
+    renderOwn(id); return;
+  }
+  const del = e.target.closest('[data-odel]');
+  if (del) { const id = del.dataset.odel, list = RLS.get('revQ_'+id); list.splice(+del.dataset.oi,1); RLS.set('revQ_'+id, list); renderOwn(id); return; }
+  if (e.target.closest('[data-ocopy]')) {
+    const out = {}; TOPICS.forEach(t=>t.subs.forEach(s=>{ const l = RLS.get('revQ_'+s.id); if (l.length) out[s.id] = l; }));
+    main.querySelector('[data-oout]').value = JSON.stringify(out, null, 2);
+  }
+});
+show(0,0);
+</script>
+
+
+</body></html>

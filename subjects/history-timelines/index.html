@@ -1,0 +1,1609 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>History Revision Timelines</title>
+<style>
+/* Layout concept: tab bar selects a topic; a vertical dossier-style timeline
+   reveals events one at a time (autoplay or manual), each stamped with a
+   date, title, key facts, and which exam question it maps to. */
+:root {
+  --bg: #13171f;
+  --surface: #1b212b;
+  --surface2: #232a36;
+  --fg: #e9e4d8;
+  --muted: #8d97a8;
+  --accent: #c9a24b;
+  --accent-fg: #13171f;
+  --flag: #a3503f;
+  --border: #2c3340;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #eef0ea;
+  --surface: #ffffff;
+  --surface2: #e3e6dd;
+  --fg: #1b212b;
+  --muted: #5b6475;
+  --accent: #8a6a1f;
+  --accent-fg: #ffffff;
+  --flag: #8a3b2f;
+  --border: #d4d7cc;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #eef0ea;
+    --surface: #ffffff;
+    --surface2: #e3e6dd;
+    --fg: #1b212b;
+    --muted: #5b6475;
+    --accent: #8a6a1f;
+    --accent-fg: #ffffff;
+    --flag: #8a3b2f;
+    --border: #d4d7cc;
+    color-scheme: light;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 5vw, 30px);
+  margin: 0 0 4px;
+  text-wrap: balance;
+}
+.subtitle { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.tab {
+  font-family: var(--font-display);
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.tab:hover { border-color: var(--accent); color: var(--fg); }
+.tab.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.btn {
+  font-family: var(--font-display);
+  font-size: 13px;
+  background: var(--surface2);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.dots { display: flex; gap: 5px; flex-wrap: wrap; flex: 1; min-width: 0; }
+.dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+}
+.dot.seen { background: var(--muted); }
+.dot.current { background: var(--accent); transform: scale(1.3); }
+.speed { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+select {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--surface2);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+
+.timeline { position: relative; padding-left: 20px; border-left: 2px solid var(--border); min-height: 200px; }
+.event {
+  position: relative;
+  margin-bottom: 22px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: reveal .5s ease forwards;
+}
+@media (prefers-reduced-motion: reduce) { .event { animation-duration: .01s; } }
+@keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+.event::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+.event-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: .03em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.flag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  background: var(--flag);
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: .02em;
+}
+.event-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  margin: 3px 0 6px;
+  text-wrap: balance;
+}
+.event-facts {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.event-facts ul { margin: 0; padding-left: 18px; }
+.event-facts li { margin-bottom: 3px; }
+.event-facts li:last-child { margin-bottom: 0; }
+
+.progress-label { font-size: 12px; color: var(--muted); margin-top: 10px; font-family: var(--font-mono); }
+footer { margin-top: 28px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+
+.tab.glossary-tab { border-style: dashed; }
+.glossary-grid { display: flex; flex-direction: column; gap: 10px; }
+.gterm {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.gterm dt {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.gterm dd { margin: 0; font-size: 14px; line-height: 1.55; }
+
+.fm-grid { display: flex; flex-direction: column; gap: 14px; }
+.fm-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.fm-q {
+  font-family: var(--font-display);
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+.fm-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .02em;
+  display: block;
+  margin-bottom: 6px;
+}
+.fm-card ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
+.fm-card li { margin-bottom: 2px; }
+.study { font-size: 1.2rem; line-height: 1.65; }
+.study h3 { font-size: 1.9rem; margin: 1.4rem 0 0.6rem; }
+.study li { margin: 0.5rem 0; }
+.study .fm-q { font-size: 1.35rem; margin: 0.4rem 0; }
+.study details summary { font-size: 1.1rem; cursor: pointer; margin: 0.4rem 0; }
+.euromap { width: 100%; height: auto; border-radius: 12px; margin: 0.6rem 0 1rem; }
+.euromap text { fill: #f1e7cf; font-size: 22px; font-family: Inter, sans-serif; }
+.euromap circle { fill: #a3503f; stroke: #c9a24b; stroke-width: 2; }
+.euromap .clabel { fill: #cfc7b0; opacity: 0.8; letter-spacing: 0.08em; font-weight: 600; }
+.euromap .stop { opacity: 0; transition: opacity 0.4s ease; }
+.euromap .stop.on { opacity: 1; }
+.euromap .xmark { fill: none; stroke: #f2c14e; stroke-width: 2.5; stroke-linecap: round; }
+.euromap .stop.current .xmark { stroke: #ffffff; }
+.euromap .seg { fill: none; stroke: #c9a24b; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.8s ease; }
+.euromap .seg.on { stroke-dashoffset: 0; }
+.ans { width: 100%; font: inherit; font-size: 1.1rem; line-height: 1.5; background: #1f2a38; color: #f1e7cf; border: 1.5px solid #c9a24b; border-radius: 10px; padding: 0.7rem; margin: 0.5rem 0 0.7rem; box-sizing: border-box; }
+.fm-lab { display: block; font-size: 1rem; color: #c9a24b; font-weight: 700; }
+.check { margin-top: 0.9rem; padding: 1rem 1.1rem; border-radius: 12px; background: #1f2a38; color: #f1e7cf; font-size: 1.1rem; line-height: 1.5; }
+.check h4 { color: #c9a24b; margin: 0.8rem 0 0.3rem; font-size: 1.2rem; }
+.check ul { padding-left: 1.3rem; margin: 0.3rem 0; }
+.check .levels { font-style: italic; opacity: 0.9; }
+.mapwrap { margin: 0.6rem 0 1rem; }
+.mapctl { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.euromap .stop text { font-size: 17px; font-weight: 700; paint-order: stroke; stroke: #16324a; stroke-width: 4px; stroke-linejoin: round; }
+.mapbtn { font: inherit; font-size: 1.1rem; padding: 0.55rem 1.1rem; border-radius: 999px; border: 1.5px solid #c9a24b; background: #c9a24b; color: #1a1f2a; font-weight: 700; cursor: pointer; }
+.mapbtn.ghost { background: transparent; color: #f1e7cf; }
+.mapcap { margin-top: 0.6rem; padding: 0.9rem 1.1rem; border-radius: 12px; background: #1f2a38; color: #f1e7cf; font-size: 1.2rem; line-height: 1.5; min-height: 3.5rem; }
+.mpt { opacity: 0; animation: mpin 0.5s forwards; }
+@keyframes mpin { to { opacity: 1; } }
+.mroute { fill: none; stroke: #c9a24b; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; animation: mdraw 0.8s forwards; }
+@keyframes mdraw { to { stroke-dashoffset: 0; } }
+</style>
+
+<h1 id="pageTitle">History Revision Timelines</h1>
+<p class="subtitle">Watch each topic unfold event by event, or step through manually. Key dates and facts for each topic.</p>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="controls">
+  <button class="btn" id="prevBtn">◀ Prev</button>
+  <button class="btn primary" id="playBtn">▶ Play</button>
+  <button class="btn" id="nextBtn">Next ▶</button>
+  <div class="dots" id="dots"></div>
+  <div class="speed">
+    speed
+    <select id="speedSel">
+      <option value="4000">slow</option>
+      <option value="2500" selected>normal</option>
+      <option value="1400">fast</option>
+    </select>
+  </div>
+</div>
+
+<div class="timeline" id="timeline"></div>
+<div class="progress-label" id="progressLabel"></div>
+
+<footer>Tip: click any dot to jump straight to that event. Pause and re-read before moving on — the goal is to be able to recall the date + facts without looking.</footer>
+
+<script>
+const TOPICS = [
+  {
+    id: "versailles",
+    label: "Versailles",
+    title: "The Treaty of Versailles",
+    events: [
+      { date: "11 Nov 1918", flag: "Context", title: "Armistice ends WWI", facts: [
+        "Fighting stops; Kaiser Wilhelm II abdicates and flees to the Netherlands.",
+        "Germany signs the Armistice believing peace would follow Wilson's fair '14 Points'."
+      ]},
+      { date: "Jan 1919", flag: "P2", title: "Paris Peace Conference opens", facts: [
+        "The 'Big Three': Woodrow Wilson (USA), Georges Clemenceau (France), David Lloyd George (Britain).",
+        "Germany is NOT invited to negotiate — only told the terms afterwards."
+      ]},
+      { date: "28 Jun 1919", flag: "P1 Q5 · P2", title: "Treaty of Versailles signed", facts: [
+        "Signed in the Hall of Mirrors, Versailles.",
+        "Reparations: £6.6 billion (fixed 1921). Army cut to 100,000 soldiers.",
+        "Article 231: the War Guilt Clause — Germany forced to accept blame for the war.",
+        "Rhineland demilitarised; Anschluss with Austria banned.",
+        "Arms: no air force, no submarines, only 6 naval ships allowed.",
+        "Land lost: Alsace-Lorraine, Polish Corridor, the Saar (League-run 15 yrs), all colonies."
+      ]},
+      { date: "Jan 1920", flag: "League", title: "League of Nations founded", facts: [
+        "Wilson's 14th Point becomes reality.",
+        "Germany NOT allowed to join at first — seen as a punishment.",
+        "USA never joins — Congress refused to ratify Versailles."
+      ]}
+    ]
+  },
+  {
+    id: "weimar",
+    label: "Weimar Republic",
+    title: "Weimar Republic — Crisis & Recovery",
+    events: [
+      { date: "Jan 1919", flag: "P1 Q11", title: "Ebert becomes President; Constitution drafted", facts: [
+        "Friedrich Ebert (SPD) becomes first democratically elected President.",
+        "Weimar Constitution: proportional representation (→ many small parties, weak government).",
+        "Article 48: President can rule by emergency decree without parliament."
+      ]},
+      { date: "Jan 1919", flag: "P1 Q11", title: "Spartacist Revolt", facts: [
+        "Communist KPD uprising in Berlin, led by Rosa Luxemburg & Karl Liebknecht.",
+        "They wanted a communist revolution like Russia's in 1917.",
+        "Crushed by Ebert using the Freikorps (ex-soldier militias).",
+        "Both Luxemburg and Liebknecht were captured and murdered."
+      ]},
+      { date: "1920", flag: "P1 Q11", title: "Kapp Putsch", facts: [
+        "Right-wing nationalist Wolfgang Kapp tries to overthrow the government.",
+        "Freikorps troops who were being disbanded supported the putsch.",
+        "Berlin's workers responded with a general strike, paralysing the city.",
+        "It collapsed within days and Kapp fled the country."
+      ]},
+      { date: "1923", flag: "P1 Q11", title: "Occupation of the Ruhr & Hyperinflation", facts: [
+        "France & Belgium invade the Ruhr after Germany defaults on reparations.",
+        "Government orders passive resistance — printed money to pay striking workers.",
+        "Hyperinflation: a loaf of bread cost 201 billion marks by Nov 1923; savings wiped out."
+      ]},
+      { date: "Aug 1923", flag: "P1 Q11", title: "Stresemann becomes Chancellor", facts: [
+        "Introduces the Rentenmark — new, controlled currency; old notes burned.",
+        "Calls off passive resistance in the Ruhr."
+      ]},
+      { date: "1924", flag: "P1 Q11", title: "Dawes Plan", facts: [
+        "$3 billion in US loans to rebuild German industry.",
+        "Reparations payments rescheduled over a longer period."
+      ]},
+      { date: "1925", flag: "P1 Q11", title: "Locarno Pact", facts: ["Germany agrees to respect its western borders with France & Belgium."]},
+      { date: "1926", flag: "P1 Q11", title: "Germany joins the League of Nations", facts: ["Seen by some as Germany accepting the Treaty of Versailles — unpopular with the right."]},
+      { date: "1928", flag: "P1 Q11", title: "Kellogg-Briand Pact", facts: ["Germany and other powers agree to settle disputes without war."]},
+      { date: "1929", flag: "P1 Q11", title: "Young Plan & Wall Street Crash", facts: [
+        "Young Plan further reduces reparations.",
+        "Stresemann dies, aged 51.",
+        "Wall Street Crash — US recalls loans, Dawes Plan money dries up, Depression begins."
+      ]}
+    ]
+  },
+  {
+    id: "league",
+    label: "League of Nations",
+    title: "League of Nations — Successes & Failures",
+    events: [
+      { date: "Jan 1920", flag: "League", title: "League founded", facts: [
+        "Aims: collective security, disarmament, improve living & working conditions.",
+        "Weaknesses: no army of its own, USA never a member, needed unanimous votes to act."
+      ]},
+      { date: "1921", flag: "League", title: "Early peacekeeping successes", facts: [
+        "Aaland Islands (1921): Sweden/Finland dispute resolved peacefully — islands stay Finnish.",
+        "Upper Silesia (1921): border dispute between Germany/Poland settled by plebiscite, area split between them."
+      ]},
+      { date: "1923", flag: "League", title: "Corfu Incident", facts: [
+        "An Italian general is murdered in Greece; Mussolini bombs and occupies Corfu.",
+        "League pressured into letting Italy have its way — shows Great Powers can ignore it."
+      ]},
+      { date: "1932–34", flag: "League", title: "World Disarmament Conference fails", facts: [
+        "Germany demands equal rearmament rights; France refuses to disarm without security guarantees.",
+        "Collapses — Germany later leaves it entirely in 1933."
+      ]},
+      { date: "Sep 1931", flag: "League", title: "Mukden Incident → Japan invades Manchuria", facts: [
+        "Japan stages an explosion on its own railway as an excuse to invade.",
+        "China appeals to the League."
+      ]},
+      { date: "Sep 1932", flag: "League", title: "Lytton Report", facts: ["League's investigation concludes Japan was the aggressor."]},
+      { date: "Mar 1933", flag: "League", title: "Japan leaves the League", facts: [
+        "League approves the Lytton Report — condemns Japan.",
+        "Japan simply walks out. Exposes the League has no power to enforce its decisions."
+      ]},
+      { date: "Oct 1935", flag: "League", title: "Italy invades Abyssinia", facts: [
+        "Mussolini invades Abyssinia (Ethiopia) for empire and prestige.",
+        "League imposes weak sanctions — does NOT ban oil, coal, steel, or close the Suez Canal."
+      ]},
+      { date: "Dec 1935", flag: "League", title: "Hoare-Laval Pact leaked", facts: [
+        "Secret plan by Sir Samuel Hoare (British Foreign Secretary) & Pierre Laval (French PM).",
+        "Would give Mussolini two-thirds of Abyssinia to end the war.",
+        "Leaked to the press — public outrage; both Hoare and Laval resign."
+      ]},
+      { date: "May 1936", flag: "League", title: "Addis Ababa falls", facts: [
+        "Haile Selassie flees to Britain.",
+        "League's credibility is destroyed — pushes Italy towards an alliance with Hitler."
+      ]}
+    ]
+  },
+  {
+    id: "hitlerfp",
+    label: "Hitler's Foreign Policy",
+    title: "Hitler's Foreign Policy — Road to WW2",
+    events: [
+      { date: "30 Jan 1933", flag: "P1 Q6/Q12", title: "Hitler appointed Chancellor", facts: ["Appointed by President Hindenburg after backroom deal with von Papen."]},
+      { date: "Oct 1933", flag: "P1 Q6", title: "Germany leaves the League & Disarmament Conference", facts: ["First open break from Versailles-era cooperation."]},
+      { date: "1934", flag: "P1 Q6", title: "Non-aggression pact with Poland; Austria attempt fails", facts: [
+        "10-year non-aggression pact signed with Poland.",
+        "July 1934: Austrian Nazis assassinate Chancellor Dollfuss, attempting a coup.",
+        "Mussolini moves Italian troops to the Austrian border to deter Hitler — coup fails."
+      ]},
+      { date: "Jan 1935", flag: "P1 Q6", title: "Saar plebiscite", facts: ["~90% vote to rejoin Germany — legal, Versailles-promised vote. Big propaganda win."]},
+      { date: "1935", flag: "P1 Q6", title: "Conscription & Anglo-German Naval Agreement", facts: [
+        "Conscription reintroduced — breaks Versailles' 100,000-man army limit.",
+        "Britain lets Germany build a navy up to 35% the size of Britain's — Britain breaks Versailles itself, without consulting France or the League."
+      ]},
+      { date: "Mar 1936", flag: "P1 Q6", title: "Remilitarisation of the Rhineland", facts: [
+        "German troops march into the demilitarised Rhineland — a huge gamble.",
+        "Britain and France do not act — boosts Hitler's confidence massively."
+      ]},
+      { date: "Oct 1936", flag: "P1 Q6", title: "Rome-Berlin Axis formed", facts: ["Abyssinia crisis pushed Italy away from Britain/France and towards Hitler."]},
+      { date: "1936–39", flag: "P1 Q6", title: "Spanish Civil War", facts: [
+        "1936: war starts between Franco's Nationalists and the Republican government.",
+        "Hitler sends the German 'Condor Legion' (air & tank units) to support Franco.",
+        "April 1937: Condor Legion bombs the town of Guernica, killing many civilians.",
+        "Germany tests new weapons/bombing tactics ahead of WW2; Franco wins in 1939."
+      ]},
+      { date: "11-12 Mar 1938", flag: "P1 Q6", title: "Anschluss with Austria", facts: [
+        "German troops march into Austria; Chancellor Schuschnigg forced to resign.",
+        "Nazi Seyss-Inquart installed as Chancellor, invites Germany in.",
+        "A plebiscite afterwards shows ~99% in favour (widely seen as rigged); Austria formally annexed."
+      ]},
+      { date: "29 Sep 1938", flag: "P1 Q6", title: "Munich Agreement", facts: [
+        "Hitler, Chamberlain, Mussolini, Daladier meet; Czechoslovakia not invited.",
+        "Hitler gets the Sudetenland in exchange for promising no further demands — Appeasement."
+      ]},
+      { date: "Mar 1939", flag: "P1 Q6", title: "Hitler breaks Munich", facts: [
+        "Takes the rest of Czechoslovakia — proves his word can't be trusted.",
+        "Britain guarantees to defend Poland if attacked."
+      ]},
+      { date: "23 Aug 1939", flag: "P1 Q6", title: "Nazi-Soviet Pact", facts: [
+        "Public: non-aggression pact between Germany and the USSR.",
+        "Secret: agreement to divide Poland and Eastern Europe between them."
+      ]},
+      { date: "1 Sep 1939", flag: "P1 Q6", title: "Invasion of Poland", facts: ["Germany invades Poland."]},
+      { date: "3 Sep 1939", flag: "P1 Q6", title: "Britain & France declare war", facts: [
+        "Britain's ultimatum: stop fighting in Poland by 11am or face war.",
+        "Germany doesn't respond — Chamberlain announces war on the radio at 11:15am."
+      ]}
+    ]
+  }
+];
+
+const GLOSSARY = [
+  { term: "Reparations", def: "Compensation payments forced on the loser of a war to cover the winners' costs/damage. Germany's reparations were set at £6.6 billion in 1921." },
+  { term: "War Guilt Clause (Article 231)", def: "The Treaty of Versailles clause forcing Germany to accept full legal blame for causing WWI — the legal basis used to justify reparations." },
+  { term: "Demilitarised zone", def: "An area where a country is banned from stationing troops or building military defences. The Rhineland (both banks of the Rhine) was demilitarised by Versailles." },
+  { term: "Anschluss", def: "Political union between Germany and Austria. Banned by the Treaty of Versailles; achieved by Hitler in March 1938." },
+  { term: "Plebiscite", def: "A direct public vote on a single question. Used for the Saar (1935, rejoin Germany?) and the Anschluss (1938, rigged ~99% yes)." },
+  { term: "Conscription", def: "Compulsory enrollment of citizens into the armed forces by law. Versailles limited Germany's army to 100,000; Hitler reintroduced conscription in 1935." },
+  { term: "Appeasement", def: "A diplomatic policy of giving in to an aggressive power's demands to avoid war. Chamberlain's approach to Hitler up to 1938." },
+  { term: "Rome-Berlin Axis", def: "The alliance between Nazi Germany and Fascist Italy, formed in October 1936 after the Abyssinian Crisis pushed Italy away from Britain and France." },
+  { term: "Non-aggression pact", def: "A formal agreement between two states not to attack each other. Germany signed one with Poland (1934) and the USSR (1939, with a secret protocol to divide Poland)." },
+  { term: "Hyperinflation", def: "Extremely rapid, out-of-control rise in prices, making currency worthless almost overnight. Hit Germany in 1923 after the Ruhr occupation." },
+  { term: "Proportional representation", def: "An electoral system where parties win seats in parliament in proportion to the votes they get. Used in the Weimar Constitution — led to many small parties and weak coalition governments." },
+  { term: "Article 48", def: "Part of the Weimar Constitution letting the President rule by emergency decree, bypassing parliament. Its vague wording meant it was overused, and later abused by Hitler." },
+  { term: "Freikorps", def: "Right-wing ex-soldier militias. Used by Ebert's government to crush the left-wing Spartacist Revolt in 1919." },
+  { term: "Putsch", def: "An attempt to seize power by force — a coup. Examples: the Kapp Putsch (1920), the Munich Putsch (1923)." },
+  { term: "Collective security", def: "The League of Nations' founding idea that an attack on one member nation would be treated as an attack on all members, who would act together to stop it." },
+  { term: "Sanctions", def: "Economic penalties (e.g. bans on trading certain goods) used to pressure or punish a state, without using military force. The League's sanctions on Italy over Abyssinia famously excluded oil, coal, and steel." },
+  { term: "Rentenmark", def: "The new, strictly limited-supply currency Stresemann introduced in August 1923 to end hyperinflation, replacing the worthless old mark." },
+  { term: "Self-determination", def: "A people's right to form their own independent country and choose their own government — one of Wilson's 14 Points." },
+  { term: "Lebensraum", def: "'Living space' — Hitler's idea that Germany needed to expand eastward into Eastern Europe/USSR territory to gain land and resources for the German people." },
+  { term: "Totalitarian state", def: "A state where the government controls almost every aspect of public and private life, tolerating no opposition." }
+];
+
+const FOURMARK = [
+  { q: "Describe the main terms of the Treaty of Versailles.", tag: "P1 Q5(a)", facts: [
+    "Reparations were set at £6.6 billion (fixed in 1921).",
+    "Germany's army was reduced to 100,000 soldiers.",
+    "The War Guilt Clause (Article 231) forced Germany to accept blame for the war.",
+    "Germany lost land: Alsace-Lorraine, the Polish Corridor, the Saar, and all its colonies."
+  ]},
+  { q: "What happened to Germany's colonies in the Treaty of Versailles?", tag: "P1 Q5(a)", facts: [
+    "Germany lost all of its overseas colonies — it was stripped of its entire empire.",
+    "They were handed to the Allies as League of Nations 'mandates' (administered on the League's behalf, not fully annexed).",
+    "German East Africa went to Britain; German South-West Africa went to South Africa.",
+    "Cameroon and Togoland were split between Britain and France."
+  ]},
+  { q: "Describe the economic consequences of the Treaty of Versailles for Germany, 1919–23.", tag: "P1 Q5(a)", facts: [
+    "Germany had to pay reparations of £6.6 billion, fixed in 1921.",
+    "Germany lost industrial land, including the Saar coalfields and Alsace-Lorraine's iron ore.",
+    "In 1923, France and Belgium occupied the Ruhr after Germany defaulted on payments.",
+    "Hyperinflation followed — by November 1923, a loaf of bread cost 201 billion marks."
+  ]},
+  { q: "What happened in the Ruhr as a consequence of the Treaty of Versailles?", tag: "P1 Q5(a)", facts: [
+    "Germany defaulted on reparations payments in late 1922.",
+    "In January 1923, French and Belgian troops occupied the Ruhr, Germany's main industrial region.",
+    "The German government ordered passive resistance — Ruhr workers went on strike and refused to cooperate.",
+    "France responded harshly — resisters were arrested and over 100 Germans were killed; the occupation lasted until 1925."
+  ]},
+  { q: "Describe German rearmament in the 1930s.", tag: "P1 Q6(a)", facts: [
+    "Conscription was reintroduced in 1935, breaking the 100,000-man limit.",
+    "The Anglo-German Naval Agreement (1935) let Germany build a navy up to 35% the size of Britain's.",
+    "Hitler rebuilt the Luftwaffe (air force), which Versailles had banned entirely.",
+    "The Rhineland was remilitarised in March 1936, also breaking the Treaty."
+  ]},
+  { q: "Describe German involvement in the Spanish Civil War.", tag: "P1 Q6(a)", facts: [
+    "The Spanish Civil War began in 1936, between General Franco's Nationalists and the Republican government.",
+    "Hitler sent the German 'Condor Legion' (air and tank units) to support Franco.",
+    "The Condor Legion bombed the town of Guernica in April 1937, killing many civilians.",
+    "Germany used the war to test new weapons and bombing tactics ahead of WW2; Franco's Nationalists won in 1939."
+  ]},
+  { q: "What happened in the Saar in 1935?", tag: "P1 Q6(a)", facts: [
+    "The League of Nations held a plebiscite in January 1935, as promised at Versailles.",
+    "About 90% of the Saar's population voted to rejoin Germany.",
+    "The vote was legal and overseen by the League.",
+    "It gave Hitler a major propaganda and morale boost."
+  ]},
+  { q: "Describe the key events of the Anschluss, 1938.", tag: "P1 Q6(a)", facts: [
+    "Hitler encouraged Austrian Nazis to agitate for union with Germany.",
+    "On 11-12 March 1938, German troops marched into Austria; Chancellor Schuschnigg was forced to resign.",
+    "A Nazi, Seyss-Inquart, was installed as the new Austrian Chancellor and invited Germany in.",
+    "A plebiscite afterwards showed around 99% in favour (widely seen as rigged); Austria was formally annexed."
+  ]},
+  { q: "What happened in the Ruhr in 1923?", tag: "P1 Q11(a)", facts: [
+    "France and Belgium invaded the Ruhr after Germany missed a reparations payment.",
+    "The German government told workers to use passive resistance (strikes, non-cooperation).",
+    "The government printed money to pay the striking workers.",
+    "This flood of money caused hyperinflation across Germany."
+  ]},
+  { q: "What did Stresemann do in 1923 to deal with hyperinflation?", tag: "P1 Q11(a)", facts: [
+    "He introduced a new currency, the Rentenmark, in August 1923.",
+    "The old, worthless currency notes were taken out of circulation and burned.",
+    "He called off passive resistance in the Ruhr.",
+    "He promised to resume reparations payments, which led France to leave the Ruhr."
+  ]},
+  { q: "Describe the Spartacist Revolt, January 1919.", tag: "P1 Q11(a)", facts: [
+    "The KPD (Communists), led by Rosa Luxemburg and Karl Liebknecht, tried to seize power in Berlin.",
+    "They wanted a communist revolution like Russia's in 1917.",
+    "President Ebert used the Freikorps (ex-soldier militias) to crush the revolt.",
+    "Luxemburg and Liebknecht were captured and murdered."
+  ]},
+  { q: "Describe the Kapp Putsch, 1920.", tag: "P1 Q11(a)", facts: [
+    "Right-wing nationalists, led by Wolfgang Kapp, tried to overthrow the Weimar government.",
+    "Freikorps troops who were being disbanded supported the putsch.",
+    "Berlin's workers responded with a general strike, paralysing the city.",
+    "The putsch collapsed within days and Kapp fled the country."
+  ]},
+  { q: "Who was Franz von Papen?", tag: "P1 Q12(a)", facts: [
+    "A rich, Catholic nobleman and member of the Centre Party.",
+    "He was appointed Chancellor in 1932 after Brüning was sacked.",
+    "In January 1933 he made a deal with Hitler: Hitler as Chancellor, von Papen as Vice-Chancellor.",
+    "He believed he could control and 'tame' Hitler once in government — he was wrong."
+  ]},
+  { q: "Describe what happened during the Reichstag Fire, February 1933.", tag: "P1 Q12(a)", facts: [
+    "The German parliament building burned down on 27 February 1933.",
+    "A Dutch communist, Marinus van der Lubbe, was arrested at the scene.",
+    "Hitler blamed the Communists for the fire and used it as a pretext to act.",
+    "The Reichstag Fire Decree followed, suspending civil liberties and banning the Communist Party."
+  ]},
+  { q: "Describe what happened during the Night of the Long Knives, June 1934.", tag: "P1 Q12(a)", facts: [
+    "On 30 June 1934, the SS and police arrested and killed dozens of SA leaders.",
+    "SA leader Ernst Röhm was arrested and shot the next day.",
+    "Former Chancellor Kurt von Schleicher was also killed.",
+    "Over 1,000 of Hitler's opponents were killed in total, removing rivals inside and outside the Nazi Party."
+  ]}
+];
+
+let currentTopic = 0, currentEvent = -1, playing = false, timer = null, showingGlossary = false, showingFourMark = false;
+
+const tabsEl = document.getElementById("tabs");
+const timelineEl = document.getElementById("timeline");
+const dotsEl = document.getElementById("dots");
+const progressLabel = document.getElementById("progressLabel");
+const playBtn = document.getElementById("playBtn");
+const pageTitle = document.getElementById("pageTitle");
+
+// STUDY: one entry per topic, same order as TOPICS. Edit here to update notes, timeline and questions.
+const STUDY = [
+  { notes: [
+      "The Big Three wanted different things: USA (Wilson) a fair peace and the League; France (Clemenceau) punishment, Alsace-Lorraine back and security; Britain (Lloyd George) in the middle, punish but not too much, plus colonies.",
+      "Reparations £6.6 billion (fixed 1921). Army limited to 100,000 soldiers. Navy limited to 6 warships, no submarines, no air force.",
+      "Article 231 (War Guilt Clause): Germany accepted blame for the war, which justified reparations.",
+      "Land lost: Alsace-Lorraine to France, Polish Corridor to Poland, Saar under League control, all colonies (given as mandates). Rhineland demilitarised. Anschluss banned.",
+      "German reaction: stab-in-the-back myth; the 'November Criminals'; Scheidemann resigned rather than sign.",
+      "Impact to 1923: political violence (Rathenau assassinated), occupation of the Ruhr (1923), hyperinflation (bread cost 201 billion marks by Nov 1923)."
+    ],
+    timeline: [
+      "11 Nov 1918: Armistice.",
+      "28 Jun 1919: Treaty signed at Versailles (Hall of Mirrors).",
+      "1921: reparations fixed at £6.6 billion.",
+      "Jan 1923: France and Belgium occupy the Ruhr after reparations default.",
+      "Nov 1923: hyperinflation at its peak."
+    ],
+    qs: [
+      { marks: 2, q: "Name two terms of the Treaty of Versailles about Germany's army or navy.", a: "Army limited to 100,000 soldiers; navy limited to 6 warships; no submarines or air force." },
+      { marks: 2, q: "Who were the Big Three?", a: "Wilson (USA), Clemenceau (France), Lloyd George (Britain)." },
+      { marks: 2, q: "What was the War Guilt Clause?", a: "Article 231: Germany accepted blame for causing the war, which justified reparations." },
+      { marks: 4, q: "Describe the terms of the Treaty of Versailles that took land from Germany.", a: "Alsace-Lorraine went to France; the Polish Corridor went to Poland; the Saar was placed under League control; colonies were handed to the Allies as mandates; the Rhineland was demilitarised." },
+      { marks: 4, q: "Describe the economic consequences of the Treaty for Germany, 1919–23.", a: "£6.6 billion reparations fixed in 1921; Germany defaulted in 1922; France and Belgium occupied the Ruhr in 1923; hyperinflation with bread at 201 billion marks by Nov 1923." },
+      { marks: 6, q: "Explain why Germany was unhappy with the Treaty of Versailles.", a: "Reason 1: Article 231 and the 'November Criminals' label made Germans feel humiliated. Reason 2: losing land and colonies cut Germany's power and national pride. Reason 3: the army and navy limits left Germany defenceless. Reason 4: reparations were a huge economic burden." },
+      { marks: 10, q: "How far was the Treaty of Versailles unfair to Germany?", a: "For: reparations, land losses, war guilt and military limits were severe, and Keynes called it outrageous. Against: Germany kept its industrial base and became potentially more powerful; reparations were later reduced (Dawes 1924, Young 1929); Clemenceau's aim was security after two invasions. Conclusion: it was harsh, but its fairness depends on whether you judge it against German demands or against French security." }
+    ]
+  },
+  { notes: [
+      "Kaiser Wilhelm II abdicated on 9 Nov 1918 after the Kiel Mutiny (3 Nov). The Armistice came on 11 Nov 1918. Friedrich Ebert (SPD) became the first President.",
+      "Weimar Constitution: strengths: democracy (votes at 20+, elections every 4 years), a Bill of Rights, Reichstag power. Weaknesses: proportional representation (many small parties) and Article 48 (emergency powers, never defined).",
+      "Extremist threats: Spartacist Revolt (Jan 1919, crushed by Ebert using the Freikorps; Luxemburg and Liebknecht murdered); Kapp Putsch (1920, defeated by a general strike).",
+      "1923 crises: Ruhr occupation, hyperinflation, political violence. Munich Putsch (Nov 1923): Hitler's failed attempt to seize power; he got a light prison sentence.",
+      "Stresemann (1923–29): Rentenmark ended hyperinflation; Dawes Plan (1924, $3 billion US loans); Locarno Pact (1925); joined the League (1926); Young Plan (1929). Limits: dependence on US loans, unemployment, the right opposed him.",
+      "Golden Age culture: Bauhaus, Metropolis (1927), Otto Dix; disliked by traditionalists.",
+      "The Great Depression (1929) destroyed the recovery. Nazis became the largest party in July 1932 (230 seats); Hitler was appointed Chancellor on 30 Jan 1933."
+    ],
+    timeline: [
+      "9 Nov 1918: Kaiser abdicates.",
+      "Jan 1919: Spartacist Revolt crushed.",
+      "1920: Kapp Putsch fails.",
+      "1923: Ruhr occupied; hyperinflation; Munich Putsch (Nov).",
+      "1924: Dawes Plan. 1925: Locarno. 1926: Germany joins League.",
+      "1929: Young Plan; Great Depression begins.",
+      "Jul 1932: Nazis largest party (230 seats).",
+      "30 Jan 1933: Hitler becomes Chancellor."
+    ],
+    qs: [
+      { marks: 2, q: "Who was the first President of the Weimar Republic?", a: "Friedrich Ebert (SPD)." },
+      { marks: 2, q: "What was Article 48 of the Weimar Constitution?", a: "It gave the President emergency powers to act without the Reichstag's approval; 'emergency' was never defined, so it was overused." },
+      { marks: 2, q: "What was the Rentenmark?", a: "The new currency introduced in 1923–24 that replaced the old mark and brought hyperinflation under control." },
+      { marks: 4, q: "Describe the Spartacist Revolt (January 1919).", a: "A communist (KPD) uprising in Berlin led by Rosa Luxemburg and Karl Liebknecht; they wanted a revolution like Russia's in 1917; Ebert crushed it using the Freikorps; Luxemburg and Liebknecht were captured and murdered." },
+      { marks: 4, q: "Describe Stresemann's policies to restore Germany, 1924–25.", a: "Dawes Plan (1924): $3 billion of US loans to rebuild industry; French left the Ruhr; Rentenmark replaced the old currency; Locarno Pact (1925) to improve relations with France and Britain." },
+      { marks: 6, q: "Explain why Hitler gained support between 1924 and 1932.", a: "Reason 1: fear of communism, especially among the middle classes. Reason 2: the Great Depression made people want strong leadership. Reason 3: weak Weimar governments failed in crises. Reason 4: Hitler's charisma and effective Nazi propaganda. Reason 5: resentment of 1920s culture and the Treaty." },
+      { marks: 10, q: "How far was Stresemann responsible for Germany's recovery, 1924–29?", a: "For: Rentenmark ended hyperinflation; Dawes Plan brought loans and French withdrawal; Locarno and League membership improved relations; the Golden Age culture flourished. Against: recovery depended on US loans; unemployment and wages were problems; the right saw him as giving in; the Depression ended the recovery after he died in 1929. Conclusion: he was key, but the recovery was fragile and built on loans." }
+    ]
+  },
+  { notes: [
+      "Aims (DIES): Disarmament; Improve global working and living conditions; Enforce the Treaty of Versailles; Stop international conflict through collective security.",
+      "Structure: Assembly (all members, one vote each, met once a year in Geneva, unanimous decisions); Council (Big Four: Britain, France, Italy, Japan); Secretariat (civil service); Commissions for humanitarian work.",
+      "Weaknesses: no army of its own; unanimity made action hard; USA never joined (Senate refused); Germany excluded at first.",
+      "1920s successes: Aaland Islands (1921, Finland kept the islands, Swedish speakers protected); Upper Silesia (1921, plebiscite and division; the League prevented war between Germany and Poland).",
+      "1920s failures: Corfu (1923, Italy occupied Corfu; Geneva Protocol 1924 rejected); Washington Naval Treaty (1921–22) showed some disarmament.",
+      "1930s crises: Manchuria (Mukden 1931, Lytton Report 1932, Japan left March 1933); World Disarmament Conference (1932–34, Germany left Oct 1933); Abyssinia (invaded 3 Oct 1935; sanctions left out oil and Suez; Hoare-Laval Pact Dec 1935; Addis Ababa fell May 1936).",
+      "Conclusion: Italy left in 1937; the League kept working on humanitarian work but was no longer a serious force for peace."
+    ],
+    timeline: [
+      "Jan 1920: League founded.",
+      "1921: Aaland Islands and Upper Silesia settled.",
+      "1923: Corfu Incident.",
+      "Sep 1931: Mukden Incident (Manchuria).",
+      "Mar 1933: Japan leaves the League.",
+      "Oct 1933: Germany leaves the World Disarmament Conference and the League.",
+      "3 Oct 1935: Italy invades Abyssinia.",
+      "Dec 1935: Hoare-Laval Pact leaked.",
+      "May 1936: Addis Ababa falls.",
+      "1937: Italy leaves the League."
+    ],
+    qs: [
+      { marks: 2, q: "Name two of the League's aims.", a: "Any two of: disarmament; improve working and living conditions; enforce the Treaty of Versailles; stop conflict through collective security." },
+      { marks: 2, q: "Who were the Big Four on the League's Council?", a: "Britain, France, Italy and Japan." },
+      { marks: 2, q: "Why did the USA not join the League?", a: "The US Senate refused to ratify membership, so the USA never joined." },
+      { marks: 4, q: "Describe two disputes the League settled successfully in the 1920s.", a: "Aaland Islands (1921): Finland kept the islands, with protection for Swedish speakers. Upper Silesia (1921): a plebiscite and division of the area between Germany and Poland, which prevented war." },
+      { marks: 4, q: "Describe the events of the Manchurian Crisis, 1931–33.", a: "Sept 1931: Japan staged an explosion on its railway (Mukden Incident) and invaded Manchuria; China appealed to the League; Sept 1932: the Lytton Report blamed Japan; March 1933: the League approved the report and Japan left." },
+      { marks: 6, q: "Explain why the League failed to stop Japan and Italy in the 1930s.", a: "Reason 1: no army of its own, so sanctions were the only tool. Reason 2: unanimous decisions made action hard. Reason 3: key members (USA, Germany, Japan) were absent or left. Reason 4: sanctions avoided oil and the Suez Canal, so they were weak." },
+      { marks: 10, q: "How far was the League successful in keeping peace, 1920–35?", a: "For: Aaland Islands and Upper Silesia were settled; humanitarian work (refugees, Commissions); mandates. Against: Corfu was ignored by Italy; Manchuria led Japan to leave; the Disarmament Conference failed; the Abyssinia sanctions were weak and the Hoare-Laval Pact damaged its reputation. Conclusion: it succeeded in smaller disputes between weaker states, but failed when Great Powers were involved." }
+    ]
+  },
+  { notes: [
+      "Hitler's aims: abolish the Treaty of Versailles, rearm, reunite German-speakers (Anschluss, Sudetenland) and gain Lebensraum (living space in the East).",
+      "1935: Saar returns to Germany (about 90% vote); conscription reintroduced, breaking the 100,000 army limit; Anglo-German Naval Agreement lets Germany build up to 35% of British naval strength.",
+      "March 1936: Rhineland remilitarised; Britain and France did not act.",
+      "Rome-Berlin Axis (Oct 1936) and Anti-Comintern Pact; Spanish Civil War (from 1936): Germany's Condor Legion helped Franco; bombing of Guernica (April 1937).",
+      "11–12 March 1938: Anschluss. Schuschnigg resigned; Seyss-Inquart invited Germany in; a plebiscite showed about 99% in favour.",
+      "Munich (29 Sept 1938): Hitler, Chamberlain, Mussolini, Daladier. Hitler gets the Sudetenland in return for promising no more territory; Czechoslovakia not invited. Chamberlain: 'Peace for our time'.",
+      "March 1939: Hitler takes the rest of Czechoslovakia, breaking Munich. Britain guarantees Poland.",
+      "23 Aug 1939: Nazi-Soviet Pact (public non-aggression; secret division of Eastern Europe). 1 Sept: Germany invades Poland. 3 Sept: Britain and France declare war (ultimatum expired 11am; Chamberlain on radio at 11:15)."
+    ],
+    timeline: [
+      "Oct 1933: Germany leaves the League.",
+      "1935: Saar returns; conscription; Naval Agreement.",
+      "Mar 1936: Rhineland remilitarised.",
+      "Oct 1936: Rome-Berlin Axis.",
+      "1936–39: Spanish Civil War.",
+      "11–12 Mar 1938: Anschluss.",
+      "29 Sep 1938: Munich Agreement.",
+      "Mar 1939: Rest of Czechoslovakia taken.",
+      "23 Aug 1939: Nazi-Soviet Pact.",
+      "1 Sep 1939: Poland invaded. 3 Sep 1939: Britain and France declare war."
+    ],
+    qs: [
+      { marks: 2, q: "What was the Anschluss?", a: "The political union of Germany and Austria, achieved by Hitler in March 1938." },
+      { marks: 2, q: "What was agreed at Munich in 1938?", a: "Hitler got the Sudetenland in return for promising it was his last territorial demand in Europe." },
+      { marks: 2, q: "What was appeasement?", a: "A policy of making concessions to an aggressive power to avoid war." },
+      { marks: 4, q: "Describe German rearmament in the 1930s.", a: "Conscription reintroduced in 1935, breaking the 100,000 army limit; Anglo-German Naval Agreement (1935) allowed a navy up to 35% of Britain's; the Luftwaffe was built up; the army was expanded." },
+      { marks: 4, q: "Describe the events of the Anschluss, 1938.", a: "Hitler encouraged Austrian Nazis to demand union; on 11–12 March German troops marched in; Chancellor Schuschnigg resigned and Nazi Seyss-Inquart invited Germany in; a plebiscite showed about 99% support (widely seen as rigged)." },
+      { marks: 6, q: "Why did Germany become involved in the Spanish Civil War?", a: "Reason 1: Franco was an ally against communism. Reason 2: the Rome-Berlin Axis (1936) aligned Germany and Italy. Reason 3: Germany could test new weapons and tactics. Reason 4: it helped weaken France, which supported the Republicans." },
+      { marks: 10, q: "Which was more important: the remilitarisation of the Rhineland (1936) or the Munich Agreement (1938)?", a: "Rhineland: it showed Britain and France would not act, so Hitler's confidence grew; it broke Versailles without war; it was a turning point for Hitler's foreign policy. Munich: it gave Hitler the Sudetenland without war, and it proved appeasement failed when he took the rest of Czechoslovakia. Conclusion: Munich matters more because it gave Hitler territory and showed appeasement's failure, but the Rhineland made it possible." }
+    ]
+  }
+];
+
+// Extra notes, added after the core notes in STUDY, same topic order.
+const NOTES_EXTRA = [
+  [
+    "Who decided: Germany was not invited to the negotiations. The main decisions were made by the Big Four (Wilson, Clemenceau, Lloyd George, Orlando). Germany received the finished treaty on 7 May 1919 and had two weeks to reply, with no real chance to change it.",
+    "Signing: the treaty was signed on 28 June 1919 in the Hall of Mirrors at Versailles, the fifth anniversary of the assassination of Franz Ferdinand.",
+    "Land: Germany lost about 13% of its European territory and about 10% of its population (around 6 million people). All its overseas colonies were given to the Allies as League mandates.",
+    "Military terms in detail: army limited to 100,000 volunteers (no conscription); General Staff abolished; navy limited to 6 battleships, 6 cruisers, 12 destroyers and 12 torpedo boats, with no submarines; no air force; Rhineland demilitarised.",
+    "Reparations: fixed in 1921 at 132 billion gold marks (£6.6 billion). Reparations were later reduced and rescheduled by the Dawes Plan (1924) and the Young Plan (1929).",
+    "Article 231 said Germany and its allies were responsible for all the loss and damage caused by the war. It was used to justify reparations and angered Germans, who felt it was unfair.",
+    "Why Germans called it a Diktat: they had expected a peace based on Wilson's Fourteen Points. They could not refuse, because the Allies threatened to resume the war and occupy more of Germany.",
+    "Keynes (British economist) called it a 'Carthaginian peace' in 1919: he argued it would hurt European recovery. Clemenceau's view was that France needed security after two invasions in 1870 and 1914.",
+    "Source tip: a source's nationality and role explain its view. A French politician wanted security, a German wanted revision, and a British economist warned about economic harm."
+  ],
+  [
+    "The revolution: Kaiser Wilhelm II abdicated on 9 Nov 1918 and Philipp Scheidemann (SPD) proclaimed a republic the same day. Ebert became Chancellor first, and President in February 1919.",
+    "The Constitution was drafted at Weimar in 1919 because Berlin was unsafe. Its problems were the proportional voting system, which produced many small parties, and Article 48, which gave emergency powers that were used more and more after 1930.",
+    "The Stab-in-the-back myth: Hindenburg and Ludendorff claimed the army had not been defeated but betrayed by politicians. This blamed the Republic for the Treaty and made Weimar look illegitimate.",
+    "Hyperinflation: the government printed money to pay reparations and to pay workers during the Ruhr strike. Prices rose faster than wages, and savings were wiped out, hurting the middle classes most.",
+    "Stresemann: Chancellor for about 100 days in 1923, then Foreign Minister 1923–29. He ended passive resistance in the Ruhr (September 1923) and introduced the Rentenmark.",
+    "Dawes Plan (1924): reparations were rescheduled and US loans flowed into Germany. Young Plan (1929): the total was reduced and payments extended. Recovery depended on these American loans.",
+    "The Golden Age (about 1924–29): cinema (Metropolis, 1927), the Bauhaus school of design, and Berlin nightlife. Rural and conservative groups disliked these changes and voted against the Republic.",
+    "The Depression (1929–33): unemployment rose to about 6 million by 1932. Voters turned to extreme parties, and Weimar governments relied on Article 48 to rule without the Reichstag.",
+    "Nazi rise: 2.6% of the vote in 1928; about 37% (230 seats) in July 1932. Failed coalition talks between Papen and Schleicher led Hindenburg to appoint Hitler Chancellor on 30 Jan 1933 as a supposedly controllable coalition leader."
+  ],
+  [
+    "Founded in January 1920 as part of the Treaty of Versailles. Article 10 of the Covenant promised collective security: members would protect each other against aggression.",
+    "The USA did not join: Wilson's idea was rejected by the US Senate in 1919 and 1920. Germany was excluded at first, joined in 1926, and left in 1933. The USSR joined in 1934 and was expelled in 1939.",
+    "Mandates: the League gave Britain and France control of former German and Ottoman lands (for example Iraq, Palestine, Togo and Cameroon) until they were ready for independence.",
+    "Humanitarian work: the League helped refugees (including the population exchange between Greece and Turkey), fought disease and drugs, and supported the International Labour Organisation.",
+    "Upper Silesia (1921): a plebiscite was held and the League divided the industrial area between Germany and Poland in 1922. Both sides accepted the decision, which prevented war.",
+    "Corfu (1923): an Italian general was murdered on the Greek–Albanian border. Mussolini bombed and occupied Corfu. The League Council was sidelined: a Conference of Ambassadors decided the outcome, and Italy kept its pride.",
+    "Manchuria (1931–33): the Lytton Commission reported in 1932 that Japan was the aggressor, but Japan set up the puppet state of Manchukuo and left the League in March 1933.",
+    "Abyssinia (1935–36): sanctions were weak because they did not ban oil or close the Suez Canal. The Hoare-Laval Pact (December 1935) would have given Italy much of Abyssinia, but it was leaked and Hoare resigned.",
+    "Why it failed: the USA was absent, the USSR was excluded until 1934, Germany and Japan left, and Italy was an aggressor. Great Powers were not prepared to fight for the League."
+  ],
+  [
+    "Hitler's foreign policy had four aims: undo Versailles, rearm, unite all German speakers, and gain Lebensraum (living space) in the East. Mein Kampf (1925) set these goals out.",
+    "Leaving the League (Oct 1933): Germany left the World Disarmament Conference and the League. A plebiscite then gave about 95% approval.",
+    "Saar (January 1935): about 90% of voters chose to return to Germany. This was a legal, peaceful gain that Britain and France accepted.",
+    "Conscription (March 1935): Hitler announced the Luftwaffe and conscription, breaking Versailles. The Anglo-German Naval Agreement (June 1935) allowed a navy up to 35% of Britain's surface fleet.",
+    "Rhineland (7 March 1936): about 22,000 troops crossed into the demilitarised zone. Hitler had planned to withdraw if France resisted, but Britain and France did nothing; the Locarno Pact was broken.",
+    "Spanish Civil War (1936–39): Germany's Condor Legion (about 5,000 men) and Italian forces (over 70,000 at peak) backed Franco. Guernica was bombed on 26 April 1937, a key moment of Nazi military experimentation.",
+    "Anschluss (11–12 March 1938): German troops entered Austria. A plebiscite held on 10 April showed almost unanimous support, but the vote was rigged and the result was not free.",
+    "Sudetenland: about 3 million German speakers lived in Czechoslovakia. Chamberlain flew to Germany three times in September 1938 (Berchtesgaden, Bad Godesberg, Munich) before the Munich Agreement.",
+    "Munich (29 Sept 1938): Czechoslovakia was not invited. Chamberlain returned claiming 'peace for our time', but Hitler's aims were expansion, so appeasement could not satisfy him.",
+    "Prague (15 March 1939): German troops occupied the rest of Czechoslovakia. Britain and France guaranteed Poland on 31 March 1939, but this did not stop Hitler.",
+    "Nazi-Soviet Pact (23 Aug 1939): a public non-aggression pact with a secret protocol dividing Eastern Europe. This removed the threat of a two-front war for Germany.",
+    "Judgement questions: for 10-mark answers, explain both sides and reach a conclusion. Munich and the Rhineland can be compared as turning points, and appeasement can be judged as a failure or as a way to buy time for rearmament."
+  ]
+];
+
+// Short descriptions for each map stop, same order as MAPS.
+const MAP_DETAIL = [
+  [
+    "Wilson, Clemenceau and Lloyd George made the key decisions in Paris. Germany was not allowed to take part in the talks.",
+    "Taken from Germany in 1871 and returned to France under the treaty.",
+    "The Rhineland was demilitarised, and allied troops occupied it for 15 years, creating a buffer zone for France.",
+    "Germany lost about 13% of its European land and all its colonies. Its army was limited to 100,000 men.",
+    "Gave Poland access to the Baltic Sea. East Prussia was cut off from the rest of Germany, and Danzig became a Free City under League supervision."
+  ],
+  [
+    "Spartacist Revolt, January 1919: a communist uprising in Berlin was crushed by the Freikorps. Luxemburg and Liebknecht were murdered.",
+    "France and Belgium occupied the Ruhr after Germany defaulted on reparations. Workers used passive resistance, and hyperinflation followed.",
+    "Hitler and Ludendorff tried to seize power in Munich on 8–9 November 1923. It failed, and Hitler received a light prison sentence.",
+    "30 January 1933: President Hindenburg appointed Hitler Chancellor after the Nazis became the largest party and coalition governments failed."
+  ],
+  [
+    "The League's headquarters were in Geneva. The Assembly met once a year and the Council met more often.",
+    "Plebiscite held in March 1921. The area was divided in 1922, with the League supervising the settlement.",
+    "Swedish-speaking islands in the Baltic. The League awarded them to Finland but guaranteed Swedish language and culture.",
+    "An Italian general was murdered on the Greek–Albanian border. Mussolini bombed and occupied Corfu, and the League was sidelined by a Conference of Ambassadors."
+  ],
+  [
+    "January 1935 plebiscite: about 90% voted to rejoin Germany.",
+    "7 March 1936: German troops reoccupied the demilitarised Rhineland. Britain and France did not act.",
+    "October 1936: agreement between Mussolini and Hitler. Italy joined the Anti-Comintern Pact in 1937.",
+    "Spanish Civil War: Germany and Italy sent aid to Franco. Germany's Condor Legion bombed Guernica in April 1937.",
+    "11–12 March 1938: German troops entered Austria. The union (Anschluss) was announced on 13 March.",
+    "29 September 1938: Hitler, Chamberlain, Daladier and Mussolini agreed to give the Sudetenland to Germany. Czechoslovakia was not present.",
+    "15 March 1939: German troops occupied Prague. Czechoslovakia was broken up and Bohemia-Moravia became a German protectorate.",
+    "23 August 1939: non-aggression pact with a secret protocol dividing Eastern Europe.",
+    "1 September 1939: Germany invaded Poland. Britain and France declared war on 3 September."
+  ]
+];
+
+// MAPS: real longitude/latitude of each place, in the same order as TOPICS. Each point appears in turn.
+const MAPS = [
+  { points: [
+    { lon: 2.35, lat: 48.85, label: "Paris: Big Three" },
+    { lon: 7.75, lat: 48.58, label: "Alsace-Lorraine to France" },
+    { lon: 6.96, lat: 50.94, label: "Rhineland demilitarised" },
+    { lon: 13.4, lat: 52.5, label: "Germany" },
+    { lon: 18.65, lat: 54.35, label: "Polish Corridor to Poland" }
+  ]},
+  { points: [
+    { lon: 13.4, lat: 52.5, label: "Berlin: 1919 Spartacists" },
+    { lon: 7.0, lat: 51.45, label: "Ruhr occupied 1923" },
+    { lon: 11.58, lat: 48.14, label: "Munich Putsch 1923" },
+    { lon: 13.4, lat: 52.5, label: "Berlin: 1933 Hitler Chancellor" }
+  ]},
+  { points: [
+    { lon: 6.14, lat: 46.2, label: "Geneva: League HQ" },
+    { lon: 19.0, lat: 50.26, label: "Upper Silesia 1921" },
+    { lon: 19.9, lat: 60.1, label: "Aaland Islands 1921" },
+    { lon: 19.92, lat: 39.6, label: "Corfu 1923" }
+  ]},
+  { points: [
+    { lon: 7.0, lat: 49.23, label: "Saar 1935" },
+    { lon: 6.96, lat: 50.94, label: "Rhineland 1936" },
+    { lon: 12.5, lat: 41.9, label: "Rome-Berlin Axis 1936" },
+    { lon: -3.7, lat: 40.4, label: "Spain 1936-39" },
+    { lon: 16.37, lat: 48.2, label: "Vienna: Anschluss 1938" },
+    { lon: 11.58, lat: 48.14, label: "Munich Agreement 1938" },
+    { lon: 14.42, lat: 50.08, label: "Prague: 1939" },
+    { lon: 37.6, lat: 55.75, label: "Moscow: Nazi-Soviet Pact" },
+    { lon: 21.0, lat: 52.2, label: "Warsaw: 1 Sep 1939" }
+  ]}
+];
+
+// Simplified coastline outlines [lon, lat], hand-drawn approximations for orientation only.
+const EUROPE_MAINLAND = [[-5.6,36.0],[-6.3,36.9],[-9.5,37.0],[-8.9,42.0],[-1.8,43.4],[-1.2,46.2],[-4.8,48.4],[-1.6,48.7],[1.6,50.9],[4.0,51.5],[5.9,53.5],[8.6,53.9],[8.5,55.5],[10.6,57.7],[10.8,55.4],[12.6,55.7],[14.2,54.0],[18.6,54.8],[21.0,55.6],[21.1,57.5],[24.1,57.0],[23.5,59.3],[28.0,59.5],[30.2,60.0],[45,60],[45,34],[36,36],[30,36.5],[26,40.5],[23,40],[23.5,37.5],[21.7,36.8],[20.5,39.5],[19.5,41.8],[13.5,45.5],[14.5,42.2],[18.5,40.2],[16.0,38.0],[15.7,40.2],[12.5,41.9],[10.5,43.5],[8.6,44.4],[7.0,43.5],[3.1,43.2],[3.2,42.0],[0.7,40.7],[-0.3,39.5],[0.1,38.7],[-0.6,37.6],[-2.2,36.7]];
+const EUROPE_BRITAIN = [[-5.7,50.0],[1.7,51.0],[1.6,52.8],[0.2,53.6],[-1.5,55.5],[-2.0,57.6],[-3.3,58.6],[-5.0,58.6],[-6.2,56.5],[-5.6,55.0],[-3.0,54.9],[-4.6,53.2],[-4.0,51.8]];
+const EUROPE_IRELAND = [[-10.0,51.6],[-6.0,52.2],[-6.2,54.5],[-7.5,55.3],[-10.0,54.2]];
+const EUROPE_SCANDINAVIA = [[4.5,58.5],[5.5,62.0],[10.0,64.0],[14.5,67.0],[18.0,69.5],[25.0,71.0],[31.0,70.0],[30.5,69.0],[28.5,68.0],[24.0,65.8],[21.5,64.5],[19.0,63.5],[17.5,61.0],[18.8,59.5],[16.5,56.5],[14.5,55.8],[12.6,55.7],[10.8,55.4],[10.6,57.7],[8.1,58.0]];
+// Country outlines, hand-drawn approximations of 1930s borders [lon, lat]. Shared borders are kept consistent.
+const COUNTRIES = [
+  { n: "Portugal", c: [[-8.9,42.0],[-8.2,42.0],[-7.0,41.9],[-6.9,39.9],[-7.2,39.0],[-7.4,37.2],[-8.9,37.0],[-9.5,38.7],[-8.9,39.5],[-9.3,41.0]], lon: -8.3, lat: 39.6, s: 11 },
+  { n: "Spain", c: [[-8.9,42.0],[-7.0,41.9],[-6.9,39.9],[-7.2,39.0],[-7.4,37.2],[-6.3,36.9],[-5.6,36.0],[-2.2,36.7],[-0.6,37.6],[0.1,38.7],[-0.3,39.5],[0.7,40.7],[3.2,42.0],[3.1,42.4],[0.7,42.8],[-1.8,43.4],[-8.2,43.7]], lon: -3.7, lat: 40.2, s: 16 },
+  { n: "France", c: [[-1.8,43.4],[0.7,42.8],[3.1,42.4],[3.1,43.2],[4.6,43.4],[5.5,43.3],[7.0,43.5],[7.5,43.8],[7.0,44.2],[6.9,45.0],[7.0,45.9],[6.1,46.4],[7.0,47.5],[7.6,47.6],[8.2,49.0],[7.0,49.2],[6.4,49.5],[5.8,49.5],[4.8,49.9],[4.2,50.1],[3.3,50.8],[2.5,51.1],[1.6,50.9],[-1.2,49.7],[-1.6,48.7],[-4.8,48.4],[-4.5,47.8],[-2.2,47.0],[-1.2,46.2]], lon: 2.5, lat: 46.6, s: 18 },
+  { n: "Belgium", c: [[2.5,51.1],[3.3,50.8],[4.2,50.1],[4.8,49.9],[5.8,49.5],[6.0,50.1],[6.1,50.8],[5.9,51.0],[5.9,51.5],[4.2,51.4],[3.6,51.3]], lon: 4.6, lat: 50.6, s: 10 },
+  { n: "Netherlands", c: [[3.6,51.3],[5.9,51.5],[6.9,51.8],[7.0,53.3],[6.8,53.5],[5.9,53.5],[5.0,53.4],[4.8,52.9],[4.6,52.5],[4.2,52.0]], lon: 5.3, lat: 52.3, s: 10 },
+  { n: "Germany", c: [[7.0,53.3],[8.6,53.9],[8.6,54.9],[9.8,54.8],[10.9,54.4],[12.0,54.2],[13.5,54.3],[14.2,53.9],[14.6,52.4],[14.8,51.0],[14.3,50.9],[12.5,50.3],[12.1,50.2],[13.8,48.8],[13.0,48.2],[12.9,47.5],[10.0,47.5],[9.5,47.5],[7.6,47.6],[8.2,49.0],[7.0,49.2],[6.4,49.5],[6.1,49.6],[6.1,50.1],[6.1,50.8],[6.0,51.4],[6.9,51.8]], lon: 10.5, lat: 51.2, s: 18 },
+  { n: "Denmark", c: [[8.6,54.9],[9.8,54.8],[10.9,54.5],[10.6,55.6],[10.6,57.7],[8.6,57.1],[8.1,56.6],[8.1,55.5]], lon: 9.4, lat: 56.0, s: 10 },
+  { n: "Switzerland", c: [[6.1,46.4],[6.9,45.9],[8.0,46.4],[9.0,46.5],[10.5,46.8],[9.5,47.5],[7.6,47.6],[7.0,47.5]], lon: 8.2, lat: 46.8, s: 9 },
+  { n: "Austria", c: [[9.5,47.5],[10.0,47.5],[12.9,47.5],[13.0,48.2],[13.8,48.8],[14.5,48.6],[15.0,48.9],[16.9,48.6],[17.0,48.0],[16.5,47.0],[17.2,46.8],[16.0,46.6],[13.7,46.5],[12.2,47.0],[10.5,47.0],[9.5,47.3]], lon: 13.3, lat: 47.4, s: 12 },
+  { n: "Italy", c: [[7.5,43.8],[7.0,44.2],[6.9,45.0],[7.0,45.9],[8.0,46.4],[9.0,46.5],[10.5,46.8],[12.2,47.0],[13.7,46.5],[13.6,45.5],[12.4,45.4],[13.6,43.6],[16.0,41.9],[17.9,40.6],[16.5,38.5],[15.6,38.0],[15.7,40.2],[14.2,40.8],[12.5,41.9],[10.5,43.5],[8.6,44.4]], lon: 11.5, lat: 42.8, s: 17 },
+  { n: "Czechoslovakia", c: [[12.1,50.2],[12.5,50.3],[14.3,50.9],[14.8,51.0],[16.8,50.4],[18.5,49.5],[22.5,49.1],[22.6,48.4],[21.0,48.4],[19.0,48.0],[17.0,48.0],[16.9,48.6],[15.0,48.9],[14.5,48.6],[13.8,48.8]], lon: 16.8, lat: 49.3, s: 12 },
+  { n: "Poland", c: [[14.2,53.9],[16.0,54.3],[18.6,54.8],[19.5,54.4],[22.7,54.4],[23.5,53.9],[24.0,52.5],[24.0,51.0],[23.5,50.4],[22.5,49.1],[18.5,49.5],[16.8,50.4],[14.8,51.0],[14.6,52.4]], lon: 19.5, lat: 52.2, s: 15 },
+  { n: "Hungary", c: [[17.0,48.0],[19.0,48.0],[21.0,48.4],[22.6,48.4],[22.9,47.9],[22.0,46.2],[20.9,46.1],[20.2,46.1],[19.0,45.5],[18.8,45.9],[17.2,46.8],[16.5,47.0]], lon: 19.4, lat: 47.2, s: 11 },
+  { n: "Yugoslavia", c: [[13.7,46.5],[16.0,46.6],[17.2,46.8],[18.8,45.9],[19.0,45.5],[20.2,46.1],[22.0,44.8],[22.4,43.0],[21.6,42.2],[20.6,41.9],[19.4,41.9],[19.4,42.5],[18.5,42.5],[16.5,43.6],[15.2,44.5],[14.4,45.4],[13.6,45.5]], lon: 18.3, lat: 44.0, s: 13 },
+  { n: "Romania", c: [[20.9,46.1],[22.0,46.2],[22.9,47.9],[22.6,48.4],[25.0,48.0],[26.6,48.3],[28.2,48.2],[29.7,45.6],[28.7,44.2],[28.0,43.7],[25.0,43.7],[23.0,43.9],[22.4,43.9],[22.0,44.8]], lon: 25.0, lat: 45.7, s: 13 },
+  { n: "Bulgaria", c: [[22.4,43.0],[22.4,43.9],[23.0,43.9],[25.0,43.7],[27.5,44.0],[28.0,43.7],[27.9,42.4],[26.3,41.8],[26.0,41.7],[24.0,41.6],[22.9,41.3],[22.4,41.3]], lon: 25.0, lat: 42.7, s: 11 },
+  { n: "Greece", c: [[20.0,39.7],[20.8,40.9],[22.4,41.3],[22.9,41.3],[24.0,41.6],[26.0,41.7],[26.3,40.9],[24.0,40.9],[23.0,40.4],[22.9,40.0],[23.5,38.2],[22.5,36.5],[23.2,36.4],[24.0,37.6],[23.1,38.4],[21.7,38.2],[21.0,38.3],[20.3,39.2]], lon: 22.0, lat: 39.4, s: 12 },
+  { n: "Albania", c: [[19.4,41.9],[20.6,41.9],[20.8,40.9],[20.0,39.7],[19.5,40.5]], lon: 20.0, lat: 41.2, s: 9 },
+  { n: "UK", c: [[-5.7,50.0],[-3.0,50.7],[1.7,50.8],[1.4,51.2],[1.6,52.8],[0.2,53.6],[-1.5,55.5],[-2.0,57.6],[-3.3,58.6],[-5.0,58.6],[-5.7,57.0],[-5.7,55.7],[-5.1,55.0],[-3.0,54.9],[-3.2,54.0],[-4.6,53.2],[-4.0,51.8],[-5.0,51.9]], lon: -2.2, lat: 53.2, s: 14 },
+  { n: "Ireland", c: [[-10.0,51.6],[-6.0,52.2],[-6.2,53.9],[-6.0,54.5],[-7.5,55.3],[-8.5,54.6],[-10.0,54.2]], lon: -7.9, lat: 53.2, s: 11 },
+  { n: "Norway", c: [[4.8,58.9],[5.5,62.0],[10.0,64.0],[12.5,66.0],[16.0,68.5],[18.5,69.8],[25.0,71.0],[31.0,70.1],[28.5,69.3],[24.0,68.6],[20.5,69.0],[18.0,68.2],[15.0,66.2],[12.5,64.0],[12.2,61.8],[12.0,59.5],[10.6,59.0],[7.8,58.0],[5.6,58.0]], lon: 10.0, lat: 63.0, s: 14 },
+  { n: "Sweden", c: [[12.0,59.5],[12.2,61.8],[12.5,64.0],[15.0,66.2],[18.0,68.2],[20.5,69.0],[23.5,68.0],[23.8,65.8],[21.5,64.5],[19.0,63.5],[17.5,61.0],[18.8,59.5],[16.5,56.5],[14.5,55.8],[12.9,55.4],[12.6,56.3],[12.0,57.7],[11.3,58.9],[11.2,58.9]], lon: 15.5, lat: 62.5, s: 14 },
+  { n: "Finland", c: [[20.5,69.0],[23.5,68.0],[23.8,65.8],[21.5,64.5],[21.5,62.5],[21.3,60.9],[23.5,59.9],[28.0,60.5],[30.0,61.8],[29.5,64.5],[30.0,67.7],[28.5,69.3],[24.0,68.6]], lon: 26.0, lat: 64.5, s: 13 },
+  { n: "Estonia", c: [[23.5,59.9],[28.0,59.5],[27.5,57.6],[24.0,57.9],[23.5,58.5]], lon: 25.8, lat: 58.6, s: 9 },
+  { n: "Latvia", c: [[21.0,57.5],[24.1,57.0],[27.5,57.6],[28.0,56.2],[26.5,55.7],[21.1,56.0]], lon: 24.6, lat: 56.8, s: 9 },
+  { n: "Lithuania", c: [[21.1,56.0],[26.5,55.7],[26.5,54.5],[23.5,53.9],[23.2,54.3],[21.0,55.3]], lon: 23.9, lat: 55.2, s: 9 },
+  { n: "Turkey", c: [[26.0,41.7],[26.3,40.9],[26.4,40.0],[26.0,38.5],[27.0,37.0],[30.0,36.5],[36.0,36.2],[40.0,36.9],[40.0,41.5],[33.0,42.0],[29.0,41.2],[27.9,42.4]], lon: 33.0, lat: 39.0, s: 14 },
+  { n: "USSR", c: [[28.5,69.3],[30.0,67.7],[29.5,64.5],[30.0,61.8],[28.0,60.5],[28.0,59.5],[27.5,57.6],[28.0,56.2],[26.5,55.7],[26.5,54.5],[23.5,53.9],[24.0,52.5],[24.0,51.0],[23.5,50.4],[22.5,49.1],[22.6,48.4],[25.0,48.0],[26.6,48.3],[28.2,48.2],[29.7,45.6],[33.5,46.0],[35.5,45.0],[40,45],[40,71],[31.0,70.1]], lon: 35.0, lat: 58.0, s: 26 }
+];
+const COUNTRY_FILLS = ['#4a5a44', '#56513f', '#44594f', '#5b4d44', '#4b5563'];
+function px(lon) { return (lon + 11) * 14; }
+function py(lat) { return (71 - lat) * 18; }
+function geoPath(coords) {
+  return 'M' + coords.map(c => px(c[0]).toFixed(1) + ' ' + py(c[1]).toFixed(1)).join(' L') + ' Z';
+}
+
+function mapSvg(pts) {
+  pts = pts.map(p => ({ x: px(p.lon), y: py(p.lat), label: p.label }));
+  let s = '<svg viewBox="0 0 714 648" class="euromap" role="img" aria-label="Map of Europe with country borders">';
+  s += '<rect width="714" height="648" fill="#16324a"/>';
+  const order = COUNTRIES.slice().sort((a, b) => (a.n === 'USSR' ? -1 : b.n === 'USSR' ? 1 : 0));
+  order.forEach((c, i) => {
+    const fill = c.n === 'USSR' ? '#3a4650' : COUNTRY_FILLS[i % COUNTRY_FILLS.length];
+    s += '<path d="' + geoPath(c.c) + '" fill="' + fill + '" stroke="#0e1a26" stroke-width="1.2" stroke-linejoin="round"/>';
+  });
+  order.forEach(c => {
+    s += '<text class="clabel" x="' + px(c.lon).toFixed(1) + '" y="' + py(c.lat).toFixed(1) + '" style="font-size:' + c.s + 'px" text-anchor="middle">' + c.n.toUpperCase() + '</text>';
+  });
+  pts.forEach((p, k) => {
+    if (k > 0) {
+      const a = pts[k - 1];
+      s += '<path class="mroute" pathLength="1" d="M' + a.x + ' ' + a.y + ' L' + p.x + ' ' + p.y + '" style="animation-delay:' + (k * 1.2 - 0.6) + 's"/>';
+    }
+  });
+  pts.forEach((p, k) => {
+    s += '<g class="mpt" style="animation-delay:' + (k * 1.2) + 's"><circle cx="' + p.x + '" cy="' + p.y + '" r="9"/><text x="' + (p.x + 14) + '" y="' + (p.y + 6) + '">' + p.label + '</text></g>';
+  });
+  return s + '</svg>';
+}
+
+let showingSlides = false;
+let showingPractice = false;
+
+// Step-through route for the topic map.
+const MAPSTATE = { pts: [], k: 0 };
+function setMapCaption(t) {
+  const c = document.getElementById("mapcap");
+  if (c) c.textContent = t;
+}
+function mapStepper(i) {
+  const detail = MAP_DETAIL[i] || [];
+  const pts = MAPS[i].points.map((p, k) => ({ x: px(p.lon), y: py(p.lat), label: p.label, d: detail[k] || "" }));
+  MAPSTATE.pts = pts;
+  MAPSTATE.k = 0;
+  let s = '<div class="mapwrap">';
+  s += '<svg viewBox="0 0 714 648" class="euromap" role="img" aria-label="Map of Europe with country borders">';
+  s += '<rect width="714" height="648" fill="#16324a"/>';
+  const order = COUNTRIES.slice().sort((a, b) => (a.n === "USSR" ? -1 : b.n === "USSR" ? 1 : 0));
+  order.forEach((c, j) => {
+    const fill = c.n === "USSR" ? "#3a4650" : COUNTRY_FILLS[j % COUNTRY_FILLS.length];
+    s += '<path d="' + geoPath(c.c) + '" fill="' + fill + '" stroke="#0e1a26" stroke-width="1.2" stroke-linejoin="round"/>';
+  });
+  order.forEach(c => {
+    s += '<text class="clabel" x="' + px(c.lon).toFixed(1) + '" y="' + py(c.lat).toFixed(1) + '" style="font-size:' + c.s + 'px" text-anchor="middle">' + c.n.toUpperCase() + '</text>';
+  });
+  pts.forEach((p, k) => {
+    if (k > 0) {
+      const a = pts[k - 1];
+      s += '<path class="seg" id="seg-' + k + '" pathLength="1" d="M' + a.x + ' ' + a.y + ' L' + p.x + ' ' + p.y + '"/>';
+    }
+  });
+  pts.forEach((p, k) => {
+    const pos = placeLabel(p, pts, k);
+    s += '<g class="stop" id="stop-' + k + '"><path class="xmark" d="M' + (p.x - 5) + ' ' + (p.y - 5) + ' L' + (p.x + 5) + ' ' + (p.y + 5) + ' M' + (p.x + 5) + ' ' + (p.y - 5) + ' L' + (p.x - 5) + ' ' + (p.y + 5) + '"/><text x="' + pos.x + '" y="' + pos.y + '" text-anchor="' + pos.a + '">' + p.label + '</text></g>';
+  });
+  s += '</svg><div class="mapctl">' +
+    '<button class="mapbtn" onclick="mapNext()">Next stop ▶</button>' +
+    '<button class="mapbtn ghost" onclick="mapAll()">Show all</button>' +
+    '<button class="mapbtn ghost" onclick="mapReset()">Reset</button></div>' +
+    '<div class="mapcap" id="mapcap">Press “Next stop” to step along the route. Each stop explains what happened there.</div></div>';
+  return s;
+}
+// Places each stop label where it does not overlap other labels or any cross.
+let PLACED = [];
+function placeLabel(p, pts, k) {
+  if (k === 0) PLACED = [];
+  const w = p.label.length * 9.2 + 6;
+  const cands = [
+    { x: p.x + 9, y: p.y + 6, a: "start" }, { x: p.x - 9, y: p.y + 6, a: "end" },
+    { x: p.x + 9, y: p.y - 12, a: "start" }, { x: p.x - 9, y: p.y - 12, a: "end" },
+    { x: p.x + 9, y: p.y + 24, a: "start" }, { x: p.x - 9, y: p.y + 24, a: "end" },
+    { x: p.x, y: p.y - 18, a: "middle" }, { x: p.x, y: p.y + 32, a: "middle" },
+    { x: p.x + 9, y: p.y + 42, a: "start" }, { x: p.x - 9, y: p.y + 42, a: "end" }
+  ];
+  const box = c => {
+    const x0 = c.a === "start" ? c.x : c.a === "end" ? c.x - w : c.x - w / 2;
+    return [x0, c.y - 16, x0 + w, c.y + 6];
+  };
+  const hit = (b, o) => !(b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]);
+  const crosses = pts.map(q => [q.x - 7, q.y - 7, q.x + 7, q.y + 7]);
+  for (const c of cands) {
+    const b = box(c);
+    if (b[0] < 0 || b[2] > 714 || b[1] < 0 || b[3] > 648) continue;
+    if (PLACED.some(o => hit(b, o)) || crosses.some(o => hit(b, o))) continue;
+    PLACED.push(b);
+    return c;
+  }
+  const c = cands[0];
+  PLACED.push(box(c));
+  return c;
+}
+
+// Practice questions: answer box, then Check shows a mark scheme and a model answer.
+let QDATA = {};
+function markPoints(a) {
+  return a.split(/;|\. (?=[A-Z])/).map(s => s.trim().replace(/\.$/, "")).filter(s => s.length > 3);
+}
+function checkCard(i, j, x) {
+  const id = i + "-" + j;
+  QDATA[id] = x;
+  return '<div class="fm-card"><span class="fm-tag">' + x.marks + ' marks</span><div class="fm-q">' + x.q + '</div>' +
+    '<label class="fm-lab" for="ans-' + id + '">Your answer</label>' +
+    '<textarea class="ans" id="ans-' + id + '" rows="6" placeholder="Write your answer here, then press Check answer."></textarea>' +
+    '<button class="mapbtn" onclick="checkQ(\'' + id + '\')">Check answer</button>' +
+    '<div class="check" id="chk-' + id + '" hidden></div></div>';
+}
+function checkQ(id) {
+  const x = QDATA[id];
+  const box = document.getElementById("chk-" + id);
+  const pts = markPoints(x.a);
+  const levels = x.marks <= 4
+    ? "Each valid, developed point earns a mark. Two or more explained points are needed for 4 marks."
+    : "Top level: explained and supported points, with a clear comparison or judgement. Middle level: developed points with some support. Bottom level: description or assertion only.";
+  box.hidden = false;
+  box.innerHTML = '<h4>Mark scheme (' + x.marks + ' marks)</h4><ul>' +
+    pts.map((p, n) => '<li><b>' + (n + 1) + '.</b> ' + p + '</li>').join("") +
+    '</ul><p class="levels">' + levels + '</p><h4>Model answer</h4><p>' + x.a + '</p>';
+}
+
+function mapNext() {
+  const st = MAPSTATE;
+  if (st.k >= st.pts.length) { setMapCaption("Route complete. Press Reset to go round again."); return; }
+  const k = st.k;
+  document.querySelectorAll(".stop.current").forEach(e => e.classList.remove("current"));
+  const g = document.getElementById("stop-" + k);
+  if (g) g.classList.add("on", "current");
+  if (k > 0) {
+    const sg = document.getElementById("seg-" + k);
+    if (sg) sg.classList.add("on");
+  }
+  setMapCaption((k + 1) + ". " + st.pts[k].label + ": " + st.pts[k].d);
+  st.k++;
+}
+function mapAll() {
+  MAPSTATE.pts.forEach((p, k) => {
+    const g = document.getElementById("stop-" + k);
+    if (g) g.classList.add("on");
+    const sg = document.getElementById("seg-" + k);
+    if (sg) sg.classList.add("on");
+  });
+  document.querySelectorAll(".stop.current").forEach(e => e.classList.remove("current"));
+  MAPSTATE.k = MAPSTATE.pts.length;
+  setMapCaption("All stops shown. Press Reset to step through again.");
+}
+function mapReset() {
+  document.querySelectorAll(".stop, .seg").forEach(e => e.classList.remove("on", "current"));
+  MAPSTATE.k = 0;
+  setMapCaption("Press “Next stop” to step along the route. Each stop explains what happened there.");
+}
+
+const PRACTICE = [
+  { topic: "Versailles", qs: [
+    { q: "What did the USA, France and Britain each want from the Treaty?", a: "USA (Wilson): fair treatment and the League. France: punish Germany, get Alsace-Lorraine back. Britain: punish but not too much, plus colonies." },
+    { q: "What does self-determination mean?", a: "A people's right to form their own country and choose their own government." },
+    { q: "Give the army limit, the reparations figure and the date it was fixed.", a: "100,000 soldiers; £6.6 billion; fixed in 1921." },
+    { q: "Name the three key consequences of Versailles for Germany.", a: "Political violence (e.g. Rathenau assassinated), occupation of the Ruhr (1923), hyperinflation." },
+    { q: "What was the stab-in-the-back myth?", a: "The belief the army was betrayed by civilians, socialists and politicians who signed the Armistice (the 'November Criminals')." }
+  ]},
+  { topic: "Weimar", qs: [
+    { q: "When did the Kaiser abdicate and when did the Armistice happen?", a: "Kaiser abdicated 9 Nov 1918; Armistice 11 Nov 1918." },
+    { q: "Name one strength and one weakness of the Weimar Constitution.", a: "Strength: democracy / Bill of Rights / Reichstag power. Weakness: proportional representation (small parties) or Article 48 (undefined emergency powers, overused)." },
+    { q: "What happened in the Spartacist Revolt (Jan 1919) and who led it?", a: "KPD uprising in Berlin led by Rosa Luxemburg and Karl Liebknecht; crushed by Ebert using the Freikorps; both murdered." },
+    { q: "What was the Kapp Putsch and how was it defeated?", a: "1920 right-wing nationalist coup led by Wolfgang Kapp; supported by Freikorps; defeated by a general strike; Kapp fled." },
+    { q: "What did the Dawes Plan (1924) and the Rentenmark do?", a: "Rentenmark replaced the old currency and stopped hyperinflation; Dawes Plan gave $3 billion of US loans and got French troops out of the Ruhr." },
+    { q: "How did Hitler become Chancellor in Jan 1933?", a: "Nazis largest party in July 1932 (230 seats) but no majority; Nov 1932 they lost 34 seats; Papen made a deal; Hindenburg appointed Hitler on 30 Jan 1933." },
+    { q: "What happened at the Reichstag Fire and what was the Enabling Act?", a: "27 Feb 1933; Marinus van der Lubbe arrested; Reichstag Fire Decree removed civil liberties; Enabling Act let Hitler pass laws without the Reichstag." },
+    { q: "What was the Night of the Long Knives?", a: "30 June 1934: Hitler had SA leaders arrested and killed, including Röhm and Strasser, plus von Schleicher; over 1,000 killed; after Hindenburg died Hitler became Führer." }
+  ]},
+  { topic: "League of Nations", qs: [
+    { q: "What do the letters DIES stand for?", a: "Disarmament; Improve global working and living conditions; Enforce the Treaty of Versailles; Stop international conflict through collective security." },
+    { q: "How did the Assembly and the Council differ?", a: "Assembly: all members, one vote each, met once a year, unanimous decisions. Council: Big Four (Britain, France, Italy, Japan) with more power." },
+    { q: "What happened in the Corfu Incident (1923)?", a: "General Tellini was murdered in Greece; Italy bombed and occupied Corfu; the League's ruling was ignored by Mussolini; Britain and France did not force Italy out." },
+    { q: "What was the result of the Aaland Islands dispute (1921)?", a: "The League ruled in favour of Finland, with protection for Swedish speakers." },
+    { q: "What happened in Manchuria between 1931 and 1933?", a: "Sept 1931 Mukden Incident; China appealed to the League; Sept 1932 Lytton Report blamed Japan; March 1933 the League approved it and Japan left." },
+    { q: "Why did the World Disarmament Conference fail?", a: "Germany wanted equal arms and was not given it; Germany left in Oct 1933; the Anglo-German Naval Agreement (1935) let Germany build up to 35% of British naval strength." },
+    { q: "What happened in the Abyssinian Crisis?", a: "Italy invaded on 3 Oct 1935; Addis Ababa fell May 1936; the League's sanctions left out oil and the Suez Canal; the Hoare-Laval Pact (Dec 1935) was unpopular and dropped." }
+  ]},
+  { topic: "Hitler's foreign policy", qs: [
+    { q: "What happened in the Saar in 1935?", a: "A plebiscite (around 90% vote) to rejoin Germany — a legal win that boosted Hitler's standing." },
+    { q: "What did Hitler do in the Rhineland in March 1936, and why did it matter?", a: "Sent troops into the demilitarised Rhineland; Britain and France did not act; it showed Hitler could break Versailles without war." },
+    { q: "What happened in the Anschluss, 11–12 March 1938?", a: "German troops entered Austria; Chancellor Schuschnigg resigned; Nazi Seyss-Inquart invited Germany in; a rigged plebiscite showed about 99% support." },
+    { q: "What was agreed at Munich on 29 September 1938?", a: "Hitler, Chamberlain, Mussolini and Daladier agreed Hitler gets the Sudetenland; Czechoslovakia not invited; Hitler promised it was his last territorial demand." },
+    { q: "What was Chamberlain's 'Peace for our time' and why was it wrong?", a: "His claim after Munich; Hitler took the rest of Czechoslovakia in March 1939, breaking the agreement." },
+    { q: "What were the public and secret terms of the Nazi-Soviet Pact (23 Aug 1939)?", a: "Public: non-aggression pact. Secret protocol: division of Eastern Europe — western Poland to Germany; eastern Poland, Baltic States and Moldova to the USSR." },
+    { q: "What happened on 1–3 September 1939?", a: "1 Sept: Germany invaded Poland. 3 Sept: Britain's ultimatum expired at 11am; at 11:15 Chamberlain announced on radio that Britain was at war." },
+    { q: "What did the Condor Legion do in Spain?", a: "German air and tank units sent to support Franco from 1936; bombed Guernica in April 1937; tested weapons and tactics." }
+  ]}
+];
+
+const SLIDES = [
+  { tag: "VERSAILLES", title: "The Big Three and what they wanted", points: [
+    "USA (Wilson): treat Germany fairly, create the League to prevent another war. Joined WW1 only in 1917.",
+    "France (Clemenceau): punish Germany severely, get Alsace-Lorraine back, revenge for damage done to France.",
+    "Britain (Lloyd George): in the middle — punish Germany but not too much; also wanted Germany's colonies.",
+    "Pressures: Lloyd George and Clemenceau both had domestic pressure; both were disappointed with the Treaty."
+  ]},
+  { tag: "VERSAILLES", title: "Wilson's 14 Points and self-determination", points: [
+    "Key term: self-determination = a people's right to form their own country and choose their own government.",
+    "Points include: open diplomacy, reduced armaments, adjusted colonial claims, Alsace-Lorraine returned to France, an independent Polish state, and the League of Nations (Point 14).",
+    "Wilson's principle clashed with the Treaty: Austria was forbidden to join Germany (Anschluss banned), and land with German speakers was given to other states."
+  ]},
+  { tag: "VERSAILLES", title: "The main terms of the Treaty of Versailles", points: [
+    "Reparations £6.6 billion (fixed 1921). Some sources give 132m gold marks; the standard figure is 132 billion gold marks.",
+    "Army reduced to 100,000 soldiers; no planes or submarines; only 6 warships; no weapons production.",
+    "War Guilt Clause, Article 231: Germany accepts blame for the war.",
+    "Land lost: Alsace-Lorraine, Polish Corridor, the Saar (under League control), all colonies. Rhineland demilitarised; Anschluss banned."
+  ]},
+  { tag: "VERSAILLES", title: "German reactions to the Treaty", points: [
+    "Stab-in-the-back myth: the army was not defeated but betrayed by civilians, socialists and politicians who signed the Armistice (the 'November Criminals').",
+    "Scheidemann (German Chancellor, June 1919) resigned rather than sign, saying 'May the hand wither that signs this treaty'.",
+    "Lloyd George predicted: 'We shall have to fight another war again in 25 years time.'",
+    "Cartoon (Punch, 1919): German criminal to allied police — 'If I only whine enough I may be able to wiggle out of this yet'."
+  ]},
+  { tag: "VERSAILLES", title: "Impact on Germany — the 3 key consequences", points: [
+    "1. Political violence: far-right extremists assassinated Weimar politicians, e.g. Walter Rathenau (Jewish, 1922).",
+    "2. Occupation of the Ruhr: Germany failed to pay reparations in 1923, so France occupied Germany's main industrial region.",
+    "3. Hyperinflation: the mark's value collapsed and the economy broke down (bread at 201 billion marks by Nov 1923)."
+  ]},
+  { tag: "VERSAILLES", title: "Did Versailles fail? Historians and the Big Three", points: [
+    "Why the Treaty did not succeed: pressures on the Big Three and disagreements between them.",
+    "Historians disagree: some argue it was too harsh (Keynes), others that it was fair given the circumstances (later historians).",
+    "Essay question: 'Clemenceau was the main reason the Treaty of Versailles failed.'"
+  ]},
+  { tag: "WEIMAR", title: "End of WW1 and the birth of the Weimar Republic", points: [
+    "Before: Second Reich — Kaiser Wilhelm II, an autocracy.",
+    "3 Nov 1918: Kiel Mutiny begins the German Revolution. 9 Nov 1918: Kaiser forced to abdicate; Germany became a republic.",
+    "11 Nov 1918: Armistice agreed with the Allies. Friedrich Ebert (SPD) took power.",
+    "Germany's problems in 1918: defeat, mutinies, political instability, bankruptcy."
+  ]},
+  { tag: "WEIMAR", title: "Weimar Constitution — strengths and weaknesses", points: [
+    "Strength: democracy — elections every 4 years; all Germans over 20 could vote.",
+    "Strength: Bill of Rights (freedom of speech and religion, equality under the law).",
+    "Strength: the Reichstag made laws and appointed the government, taking power away from the Kaiser.",
+    "Weakness: proportional representation — lots of small parties, hard to pass laws.",
+    "Weakness: Article 48 — emergency presidential powers, with no definition of 'emergency', so it was overused."
+  ]},
+  { tag: "WEIMAR", title: "Political spectrum and the Weimar parties", points: [
+    "Left: communism, socialism, social democracy (SPD). Centre: liberalism, Centre (ZP). Right: conservatism, nationalism, fascism (NSDAP).",
+    "KPD (communists): far left, wanted a revolution like Russia's.",
+    "USPD: left-wing radical socialist, pro-Weimar; left the SPD in opposition to Ebert's compromise with the Centre and Right.",
+    "Parties to know: KPD, DVP, DNVP, DDP, SPD, ZP, NSDAP, USPD — know what each stood for on the Treaty, the Republic and democracy."
+  ]},
+  { tag: "WEIMAR", title: "Spartacist Revolt (Jan 1919) and Kapp Putsch (1920)", points: [
+    "Both were threats from extremists: communists (Spartacists) and right-wing nationalists (Kapp).",
+    "Spartacists: crushed by Ebert using the Freikorps; Luxemburg and Liebknecht murdered.",
+    "Kapp Putsch: supported by Freikorps troops; defeated by a general strike; Kapp fled.",
+    "Plenary question: which threat was greater to the Weimar Republic? (10 marks) — use TEAL."
+  ]},
+  { tag: "WEIMAR", title: "Munich Putsch (Nov 1923)", points: [
+    "Hitler's Pasewalk experience: he vowed to enter politics after the 1918 Armistice.",
+    "The 25-Point Programme (1920, year of the Nazi Party's founding) — nationalist, anti-Treaty demands.",
+    "Hitler tried to seize power from Munich while Germany was in hyperinflation; it failed.",
+    "Punishment was light; the trial gave Hitler a national platform. Consequences were mixed for Hitler, so judge whether it helped or harmed him."
+  ]},
+  { tag: "WEIMAR", title: "Germany 1923: the three crises", points: [
+    "Political violence (Rathenau assassinated), Ruhr occupation (Jan 1923), hyperinflation.",
+    "Ruhr: passive resistance, strikes, French repression — the occupation lasted until 1925.",
+    "Hyperinflation: the mark collapsed and the economy broke down.",
+    "Plenary: 'The hyperinflation crisis was the biggest initial problem the Weimar Republic faced.' (10)"
+  ]},
+  { tag: "WEIMAR", title: "Stresemann and recovery, 1924–29", points: [
+    "Rentenmark (1923/24): replaced the old money; inflation brought under control — but people who lost savings felt cheated.",
+    "Dawes Plan (1924): $3 billion of US loans to rebuild industry; French left the Ruhr; reparations restructured.",
+    "Young Plan (1929): reduced total reparations and extended repayment.",
+    "Locarno Pact (1925); joined the League of Nations (1926); Kellogg-Briand Pact (1928).",
+    "Limits: economy depended on US loans; wages and unemployment problems; the right saw Stresemann as giving in to the Allies."
+  ]},
+  { tag: "WEIMAR", title: "Culture in the 1920s — the Golden Age", points: [
+    "Art: Otto Dix, Hannah Höch (1919). Film: Metropolis (1927), The Blue Angel (1930, Marlene Dietrich).",
+    "Architecture: Bauhaus style — disliked by traditionalists who wanted the Kaiser's stone buildings back.",
+    "Berlin was liberal; other parts of Germany were shocked. Many artists fled Germany; the Nazis later banned their work.",
+    "Plenary: 'The Golden Age of Weimar was a myth.' (10) — both sides: Historian A (strong) vs Historian B (papered over cracks)."
+  ]},
+  { tag: "WEIMAR", title: "Why Hitler gained support in the 1920s–early 30s", points: [
+    "Fear of communism (especially middle classes); the Great Depression (people wanted strong leadership).",
+    "Weimar governments were weak in crises (1919 Treaty, 1923, 1929).",
+    "Resentment of 'decadent' 1920s culture; Hitler was charismatic; Nazi propaganda was very effective.",
+    "Hindenburg (President, elected 1925, re-elected 1932 aged 84) used Article 48; Papen (aristocrat) thought he could control Hitler; Schleicher (general, Chancellor Nov 1932) tried to bypass Hitler."
+  ]},
+  { tag: "WEIMAR", title: "How Hitler became Chancellor (1932–33)", points: [
+    "July 1932 election: Nazis largest party with 230 seats, but no majority. Hindenburg refused to make Hitler Chancellor.",
+    "Nov 1932 election: Nazis lost 2 million votes and 34 seats; Papen replaced by Schleicher.",
+    "Papen's deal with Hitler (Jan 1933): Papen Vice-Chancellor, only two Nazis in Cabinet.",
+    "30 Jan 1933: Hindenburg appointed Hitler Chancellor. Challenge task: was Hitler democratically 'elected'?"
+  ]},
+  { tag: "WEIMAR", title: "Reichstag Fire (27 Feb 1933) and Enabling Act", points: [
+    "Dutch communist Marinus van der Lubbe arrested at the scene; he said he acted alone (statement, 3 March 1933).",
+    "Hitler blamed the communists; the Reichstag Fire Decree removed civil liberties.",
+    "The Enabling Act allowed Hitler's government to pass laws without the Reichstag.",
+    "Historians debate whether the Nazis set the fire themselves (false flag)."
+  ]},
+  { tag: "WEIMAR", title: "Night of the Long Knives (30 June 1934)", points: [
+    "Cause: Hitler was not fully in control; SA leader Ernst Röhm wanted the SA to become the army; Gregor Strasser backed a 'National Socialist Revolution'.",
+    "Event: SS and police arrested SA leaders; Röhm shot next day; Strasser shot; ex-Chancellor von Schleicher killed.",
+    "Result: over 1,000 opponents killed; Aug 1934 Hindenburg died; Hitler became President and Chancellor ('Der Führer').",
+    "Armed forces swore an oath of unconditional obedience to Hitler."
+  ]},
+  { tag: "LEAGUE", title: "Visions for the League and why America stayed out", points: [
+    "America (Wilson): a League to keep peace. Britain and France had different visions (security and revenge in France; empire in Britain).",
+    "Cartoon 'Overweighed' (Britain, 1919/20): Wilson gives a dove a tree branch that is too big — the League's plans look unrealistic.",
+    "American opposition: the US Senate refused to join, so the USA never became a member."
+  ]},
+  { tag: "LEAGUE", title: "League aims (DIES) and structure", points: [
+    "DIES: Disarmament; Improve global working and living conditions; Enforce the Treaty of Versailles; Stop international conflict through collective security.",
+    "Structure: Assembly (all members, met once a year in Geneva, unanimous decisions); Council (Big Four: Britain, France, Italy, Japan); Secretariat (civil service).",
+    "Criticism: no army of its own; unanimous decisions made action hard; Germany excluded at first; USA absent."
+  ]},
+  { tag: "LEAGUE", title: "Peacekeeping in the 1920s — disputes", points: [
+    "Mediation: a neutral party steps in to resolve a dispute.",
+    "Plebiscite: a public vote on a political issue (e.g. Northern Schleswig voted to join Denmark in 1920).",
+    "Disputes to know: Upper Silesia (1921, Poland vs Germany, League intervened), Vilna, Aaland Islands (1921), Corfu (1923), Bulgaria.",
+    "Upper Silesia: the League's intervention prevented a war between Germany and Poland."
+  ]},
+  { tag: "LEAGUE", title: "Corfu Incident (1923) and the Geneva Protocol", points: [
+    "27 Aug 1923: Italian General Tellini murdered in Greece; Italy bombed and occupied Corfu.",
+    "Greece appealed to the League; the Council ruled; Mussolini ignored it; Britain and France did not force Italy out.",
+    "Geneva Protocol (1924) would have strengthened the League's power to stop wars, but Britain backed out.",
+    "Cartoon: 'The Awful Warning' (France and England to Italy): a mild disapproval — shows the League's weakness."
+  ]},
+  { tag: "LEAGUE", title: "Disarmament in the 1920s", points: [
+    "Washington Naval Conference: agreed naval ratios (Washington Naval Treaty) — significant early disarmament.",
+    "Punch cartoon 'An Honourable Ratio' (1921): naval powers squabble over seats at the conference table.",
+    "The failure of disarmament annoyed Germany, which was limited by Versailles while others kept their weapons."
+  ]},
+  { tag: "LEAGUE", title: "Humanitarian work and the 1920s evaluation", points: [
+    "Humanitarianism = a belief in improving people's lives and reducing suffering.",
+    "Successes: the Refugees Committee sheltered hundreds of thousands of refugees; the Commissions helped (e.g. the Vilna Crisis).",
+    "Failures: the Commissions were limited by money and power; Mandates (former German colonies) were supposed to prepare countries for independence but were run for Britain and France.",
+    "Evaluation: rate each League aim out of 10 with two examples each; the 10-mark plenary on whether the League was a force for peace in the 1920s."
+  ]},
+  { tag: "LEAGUE", title: "Depression, Manchuria and the World Disarmament Conference", points: [
+    "The Depression weakened the League; the internationalist spirit disappeared; Japan, Germany and Italy went their own way.",
+    "Manchurian Crisis: Japan invaded in 1931; the League's Lytton Commission reported in Sept 1932; Japan left in March 1933.",
+    "World Disarmament Conference met in Geneva 1932–34; Germany left in Oct 1933 because it was not allowed equal arms.",
+    "Anglo-German Naval Agreement (1935): Germany's navy up to 35% of Britain's — Britain allowed Germany to break Versailles without consulting France or the League."
+  ]},
+  { tag: "LEAGUE", title: "Abyssinian Crisis (1935–36)", points: [
+    "Battle of Adwa (1896): Ethiopia defeated Italy. Haile Selassie was emperor 1930–74.",
+    "3 Oct 1935: Italy invaded Abyssinia; early 1936: poison gas and air power used; May 1936: Addis Ababa fell; Haile Selassie fled to Britain.",
+    "League options: moral condemnation, economic sanctions, military action, closing the Suez Canal. It chose weak sanctions — oil and Suez were not stopped.",
+    "Hoare-Laval Pact (Dec 1935): Sir Samuel Hoare (British Foreign Secretary) and Pierre Laval (French) — unpopular and forced to be dropped; plenary: 'completely destroyed the reputation of the League'."
+  ]},
+  { tag: "LEAGUE", title: "Why the League failed — conclusion", points: [
+    "Italy left in 1937; only Britain and France were major members left; small states lost faith.",
+    "After Abyssinia the League kept working on other matters but was no longer a serious force.",
+    "Historians: Ruth Henig (revisionist) — the League had noteworthy successes and was not doomed. A.J.P. Taylor (realist) — 'the real death of the League was in 1935'.",
+    "A successor, the UN, was set up after WW2."
+  ]},
+  { tag: "HITLER FP", title: "Hitler's aims and the Treaty of Versailles", points: [
+    "Hitler was Chancellor by 1933 and had total power by 1934.",
+    "Aims: restore Germany's position in Europe after Versailles — abolish the Treaty, rearm, get back lost land (Rhineland, Anschluss), and Lebensraum (living space in the East).",
+    "Plenary: 'When Hitler took power in 1933, WW2 became inevitable.' How far do you agree?"
+  ]},
+  { tag: "HITLER FP", title: "The Axis and the Anti-Comintern Pact", points: [
+    "Rome-Berlin Axis (1936): Germany and Italy's alliance — Britain and France could not stop it.",
+    "Anti-Comintern Pact: anti-communist alliance; Japan joined Germany and Italy (the Axis of Germany, Italy and Japan, 1936–37).",
+    "Why Japan allied: it wanted a partner against the Soviet Union after its invasion of Manchuria."
+  ]},
+  { tag: "HITLER FP", title: "The Saar (1935) and remilitarisation of the Rhineland (1936)", points: [
+    "The Saar (run by the League since 1919) voted in 1935 to rejoin Germany (~90%) — a big propaganda win.",
+    "Conscription reintroduced (1935) breaking the 100,000 limit; Luftwaffe paraded as the new air force.",
+    "March 1936: German troops marched into the Rhineland; it was a huge gamble.",
+    "Reactions: German people delighted; Britain and France did not act — why? Plenary: 'Britain and France should have stopped Hitler at the Rhineland.' (10)"
+  ]},
+  { tag: "HITLER FP", title: "Anschluss (March 1938) — detail", points: [
+    "Anschluss = political unification of Germany and Austria. Banned by Versailles.",
+    "Hitler encouraged Austrian Nazis to ask for union, invaded, forced Chancellor to quit so a Nazi could take power.",
+    "Mein Kampf: 'Common blood belongs in a common Reich.' — Hitler's justification.",
+    "Ballot paper from the plebiscite: the 'Yes' box was bigger than the 'No' box. Propaganda: 'One People, One Empire, One Leader'.",
+    "Britain and France did not oppose it — ask yourself why; practice question: explain how Hitler annexed Austria (6)."
+  ]},
+  { tag: "HITLER FP", title: "Munich Agreement and Appeasement — detail", points: [
+    "Appeasement: making concessions to an aggressive power to avoid war.",
+    "Chamberlain (British PM 1937–40) believed Hitler was telling the truth; appeasement gave Britain time to rearm.",
+    "Sudetenland: 3 million 'Germanic' people; heavily defended borders; Skoda works. Sudeten Crisis: riots, fake atrocity newsreels, threat of force.",
+    "Munich (29 Sept 1938): Hitler, Chamberlain, Mussolini, Daladier; Czechoslovakia not invited. Chamberlain: 'Peace in our time'.",
+    "Critics: Churchill ('The Gathering Storm') — appeasement encouraged Hitler. Chamberlain's 'Faraway country' speech on Czechoslovakia.",
+    "Plenary: 'Chamberlain had no other option but to appease Hitler.' (10) and 'Munich was a triumph for Hitler'."
+  ]},
+  { tag: "HITLER FP", title: "The Nazi-Soviet Pact (23 Aug 1939)", points: [
+    "Stalin (dictator of USSR 1924–53) hated Hitler but feared Germany and distrusted Britain and France (talks with them failed).",
+    "Public: non-aggression pact. Secret protocol: western Poland to Germany; eastern Poland, Baltic States and Moldova to the USSR.",
+    "Cartoon (Aug 1939): Hitler and Stalin — 'The Scum of the Earth' / 'The bloody assassin of the workers'.",
+    "Plenary: 'The Nazi-Soviet Pact made WW2 inevitable.' (10)"
+  ]},
+  { tag: "HITLER FP", title: "Start of WW2 (Sept 1939)", points: [
+    "Danzig crisis: Hitler wanted Danzig (Gdansk), a German-populated city under Polish protection.",
+    "March 1939: Chamberlain guaranteed Britain would help Poland if invaded.",
+    "1 Sept 1939: Hitler invaded Poland. 3 Sept: Britain's ultimatum — stop by 11am or war. Germany did not respond; at 11:15 Chamberlain announced on radio that Britain was at war.",
+    "Road to WW2 timeline: 1919 Versailles; 1929 Crash; 1931 Manchuria; 1933 Hitler Chancellor; 1936 Rhineland and Abyssinia; Mar 1938 Anschluss; Sept 1938 Munich; Mar 1939 rest of Czechoslovakia; Aug 1939 Nazi-Soviet Pact; Sept 1939 Poland."
+  ]},
+  { tag: "HITLER FP", title: "Hitler: planner or gambler?", points: [
+    "Planner (Hugh Trevor-Roper): Hitler had a long-term plan — Stufenplan (step-by-step policy) — colonise the East and wage war in the West.",
+    "Gambler (A.J.P. Taylor): Hitler was an opportunist who took risks and exploited situations as they arose.",
+    "Exam relevance: 'How far was Hitler's foreign policy responsible for the outbreak of war in 1939?'"
+  ]},
+  { tag: "P1 Q5(a)", title: "How the League's Assembly operated", points: [
+    "Met once a year in Geneva; every member state had one vote.",
+    "Decisions had to be unanimous (everyone agrees), so one country could block action.",
+    "The Council (the four main powers: Britain, France, Italy, Japan at the start) handled day-to-day decisions.",
+    "The Secretariat was the League's permanent civil service, based in Geneva."
+  ]},
+  { tag: "P1 Q5(b)", title: "Why Japan invaded Manchuria (1931)", points: [
+    "The Depression hit Japan hard: few natural resources, and its main export was silk.",
+    "Japan already had big industries and a railway through Manchuria guarded by its troops; it feared China would expel Japanese industry.",
+    "Japan had taken Taiwan from China in 1895 and annexed Korea in 1910 (a growing world power).",
+    "The army was growing stronger while Chinese power was weakening; invading also distracted people from domestic problems."
+  ]},
+  { tag: "P1 Q5(b)", title: "What happened in the Manchurian Crisis", points: [
+    "Sept 1931: Mukden Incident — Japan staged an explosion on its own railway as an excuse; China appealed to the League.",
+    "Manchuria was renamed Manchukuo under Japanese rule.",
+    "Sept 1932: the Lytton Report (League investigators) blamed Japan.",
+    "Feb 1933: Japan aimed to invade Jehol; Mar 1933: League approved the Lytton Report and Japan left the League."
+  ]},
+  { tag: "P1 Q5(c)", title: "League: humanitarian work vs international disputes", points: [
+    "Judge each part of the League for successes, failures and importance — set this up as a table.",
+    "Humanitarianism = a belief in improving people's lives and reducing suffering.",
+    "Disputes: Aaland Islands (1921) and Upper Silesia (1921) were peaceful successes; Corfu (1923) and Manchuria (1931–33) showed the Great Powers could ignore it.",
+    "Other named topics to know: Vilna Crisis, Washington Naval Treaty, and the impact of the Great Depression (1929 onwards) on the League."
+  ]},
+  { tag: "P1 Q6(a)", title: "Anschluss, 1938 — key points", points: [
+    "Hitler encouraged Nazis in Austria to ask for union with Germany (Anschluss = political unification).",
+    "Then Hitler invaded and forced Chancellor Schuschnigg to quit, so a Nazi could take power.",
+    "The plebiscite ballot was rigged-looking: the 'Yes' was far bigger than the 'No'.",
+    "The Treaty of Versailles had banned Anschluss; German propaganda used 'One People, One Empire, One Leader'."
+  ]},
+  { tag: "P1 Q6(b)", title: "Why Hitler's Germany got involved in Spain (1936)", points: [
+    "Hitler's foreign policy aims: Lebensraum and reversing Versailles.",
+    "Italy was already aligned with Hitler after the Rome-Berlin Axis (1936), so support for Franco was a shared interest.",
+    "Germany sent the Condor Legion to help Franco's Nationalists — also a chance to test weapons and tactics.",
+    "Germany and Italy helped Franco; German and Italian planes terror-bombed Guernica (Picasso painted it in 1937).",
+    "Franco led the Nationalists from 1936 and became dictator 1939–75. Some sources date the war from 1933; the standard start is 1936."
+  ]},
+  { tag: "P1 Q6(c)", title: "Rhineland remilitarisation (Mar 1936)", points: [
+    "Hitler's next move after the Saar: remilitarise the Rhineland, which Versailles had demilitarised.",
+    "Hitler gained military and psychological advantage; it was a very risky move.",
+    "Britain and France did not act — they were the key question: why did they allow it?",
+    "Reactions to check: German people (delight), Britain, France."
+  ]},
+  { tag: "P1 Q6(c)", title: "Munich Agreement (29 Sept 1938) and the Sudeten Crisis", points: [
+    "Sudetenland: about 3 million people of 'Germanic origin'; heavily defended borders; many factories including the Skoda works.",
+    "Sudeten Crisis: riots; German newsreels showed 'evidence' of Czech atrocities; Hitler threatened military support for the Sudeten Germans.",
+    "Munich: Hitler, Chamberlain, Mussolini and Daladier met; Czechoslovakia was not invited. Hitler got the Sudetenland in exchange for promising it was his last territorial demand in Europe.",
+    "Mar 1939: Hitler took the rest of Czechoslovakia — breaking Munich; Britain guaranteed to defend Poland."
+  ]},
+  { tag: "P1 Q6(c)", title: "Appeasement (key definition)", points: [
+    "Appeasement = a diplomatic policy of making concessions (giving in to demands) to an aggressive power to avoid conflict or war.",
+    "Supporters: Chamberlain believed it would avoid WW2; many people wanted to avoid another war after WW1.",
+    "Critics said it encouraged Hitler; Churchill was a leading critic.",
+    "Chamberlain's 'Peace for our time' speech after Munich is a key source to analyse."
+  ]}
+];
+
+function buildTabs() {
+  tabsEl.innerHTML = "";
+  TOPICS.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.className = "tab" + (!showingGlossary && !showingSlides && !showingPractice && i === currentTopic ? " active" : "");
+    b.textContent = t.label;
+    b.onclick = () => selectTopic(i);
+    tabsEl.appendChild(b);
+  });
+  const p = document.createElement("button");
+  p.className = "tab glossary-tab" + (showingPractice ? " active" : "");
+  p.textContent = "❓ Practice Qs";
+  p.onclick = () => selectPractice();
+  tabsEl.appendChild(p);
+  const s = document.createElement("button");
+  s.className = "tab glossary-tab" + (showingSlides ? " active" : "");
+  s.textContent = "📚 Topic Notes";
+  s.onclick = () => selectSlides();
+  tabsEl.appendChild(s);
+  const f = document.createElement("button");
+  f.className = "tab glossary-tab" + (showingFourMark ? " active" : "");
+  f.textContent = "✍️ 4-Mark Bank";
+  f.onclick = () => selectFourMark();
+  tabsEl.appendChild(f);
+  const g = document.createElement("button");
+  g.className = "tab glossary-tab" + (showingGlossary ? " active" : "");
+  g.textContent = "📖 Glossary";
+  g.onclick = () => selectGlossary();
+  tabsEl.appendChild(g);
+}
+
+function selectTopic(i) {
+  stop();
+  showingGlossary = false;
+  showingFourMark = false;
+  showingSlides = false;
+  showingPractice = false;
+  currentTopic = i;
+  currentEvent = -1;
+  buildTabs();
+  const t = STUDY[i];
+  pageTitle.textContent = TOPICS[i].title;
+  document.querySelector(".controls").style.display = "none";
+  dotsEl.innerHTML = "";
+  progressLabel.textContent = t.notes.length + " notes · " + t.timeline.length + " timeline points · " + t.qs.length + " questions";
+  timelineEl.style.borderLeft = "none";
+  timelineEl.style.paddingLeft = "0";
+  timelineEl.innerHTML = "";
+  const wrap = document.createElement("div");
+  wrap.className = "study";
+  wrap.innerHTML =
+    "<h3>Map</h3>" + mapStepper(i) +
+    "<h3>Notes</h3><ul>" + [...t.notes, ...(NOTES_EXTRA[i] || [])].map(x => "<li>" + x + "</li>").join("") + "</ul>" +
+    "<h3>Timeline</h3><ol>" + t.timeline.map(x => "<li>" + x + "</li>").join("") + "</ol>" +
+    "<h3>Check yourself</h3>" + t.qs.map((x, j) => checkCard(i, j, x)).join("");
+  timelineEl.appendChild(wrap);
+  try { localStorage.setItem("hist-timeline-topic", i); } catch(e) {}
+}
+
+function selectTopicAnim(i) {
+  stop();
+  showingGlossary = false;
+  showingFourMark = false;
+  showingSlides = false;
+  showingPractice = false;
+  currentTopic = i;
+  currentEvent = -1;
+  buildTabs();
+  pageTitle.textContent = TOPICS[i].title;
+  document.querySelector(".controls").style.display = "flex";
+  timelineEl.style.borderLeft = "";
+  timelineEl.style.paddingLeft = "";
+  timelineEl.innerHTML = "";
+  buildDots();
+  updateProgress();
+  try { localStorage.setItem("hist-timeline-topic", i); } catch(e) {}
+}
+
+function selectFourMark() {
+  stop();
+  showingGlossary = false;
+  showingSlides = false;
+  showingPractice = false;
+  showingFourMark = true;
+  buildTabs();
+  pageTitle.textContent = "4-Mark Answer Bank";
+  document.querySelector(".controls").style.display = "none";
+  dotsEl.innerHTML = "";
+  progressLabel.textContent = FOURMARK.length + " model answers — each a clean 4/4: four distinct, specific facts";
+  timelineEl.innerHTML = "";
+  timelineEl.style.borderLeft = "none";
+  timelineEl.style.paddingLeft = "0";
+  const wrap = document.createElement("div");
+  wrap.className = "fm-grid";
+  FOURMARK.forEach(f => {
+    const div = document.createElement("div");
+    div.className = "fm-card";
+    div.innerHTML = '<span class="fm-tag">' + f.tag + '</span>' +
+      '<div class="fm-q">' + f.q + '</div>' +
+      '<ol>' + f.facts.map(x => '<li>' + x + '</li>').join("") + '</ol>';
+    wrap.appendChild(div);
+  });
+  timelineEl.appendChild(wrap);
+}
+
+function selectSlides() {
+  stop();
+  showingGlossary = false;
+  showingFourMark = false;
+  showingSlides = true;
+  showingPractice = false;
+  buildTabs();
+  pageTitle.textContent = "Topic Notes";
+  document.querySelector(".controls").style.display = "none";
+  dotsEl.innerHTML = "";
+  progressLabel.textContent = SLIDES.length + " sections of topic notes";
+  timelineEl.innerHTML = "";
+  timelineEl.style.borderLeft = "none";
+  timelineEl.style.paddingLeft = "0";
+  const wrap = document.createElement("div");
+  wrap.className = "fm-grid";
+  SLIDES.forEach(s => {
+    const div = document.createElement("div");
+    div.className = "fm-card";
+    div.innerHTML = '<span class="fm-tag">' + s.tag + '</span>' +
+      '<div class="fm-q">' + s.title + '</div>' +
+      '<ul>' + s.points.map(x => '<li>' + x + '</li>').join("") + '</ul>';
+    wrap.appendChild(div);
+  });
+  timelineEl.appendChild(wrap);
+}
+
+function selectPractice() {
+  stop();
+  showingGlossary = false;
+  showingFourMark = false;
+  showingSlides = false;
+  showingPractice = true;
+  buildTabs();
+  pageTitle.textContent = "Practice Questions";
+  document.querySelector(".controls").style.display = "none";
+  dotsEl.innerHTML = "";
+  const total = PRACTICE.reduce((n, t) => n + t.qs.length, 0);
+  progressLabel.textContent = total + " questions — answer in writing first, then open the answer";
+  timelineEl.innerHTML = "";
+  timelineEl.style.borderLeft = "none";
+  timelineEl.style.paddingLeft = "0";
+  const wrap = document.createElement("div");
+  wrap.className = "fm-grid";
+  PRACTICE.forEach(t => {
+    const div = document.createElement("div");
+    div.className = "fm-card";
+    div.innerHTML = '<span class="fm-tag">' + t.topic + '</span>' +
+      '<ol>' + t.qs.map(x => '<li>' + x.q + '<details><summary>Show answer</summary>' + x.a + '</details></li>').join("") + '</ol>';
+    wrap.appendChild(div);
+  });
+  timelineEl.appendChild(wrap);
+}
+
+function selectGlossary() {
+  stop();
+  showingFourMark = false;
+  showingSlides = false;
+  showingPractice = false;
+  showingGlossary = true;
+  buildTabs();
+  pageTitle.textContent = "Key Terms Glossary";
+  document.querySelector(".controls").style.display = "none";
+  dotsEl.innerHTML = "";
+  progressLabel.textContent = GLOSSARY.length + " terms — alphabetised by when they first come up";
+  timelineEl.innerHTML = "";
+  timelineEl.style.borderLeft = "none";
+  timelineEl.style.paddingLeft = "0";
+  const dl = document.createElement("dl");
+  dl.className = "glossary-grid";
+  GLOSSARY.forEach(g => {
+    const div = document.createElement("div");
+    div.className = "gterm";
+    div.innerHTML = "<dt>" + g.term + "</dt><dd>" + g.def + "</dd>";
+    dl.appendChild(div);
+  });
+  timelineEl.appendChild(dl);
+}
+
+function buildDots() {
+  dotsEl.innerHTML = "";
+  TOPICS[currentTopic].events.forEach((e, i) => {
+    const d = document.createElement("button");
+    d.className = "dot";
+    d.title = e.date + " — " + e.title;
+    d.onclick = () => { stop(); revealUpTo(i); };
+    dotsEl.appendChild(d);
+  });
+  refreshDots();
+}
+
+function refreshDots() {
+  [...dotsEl.children].forEach((d, i) => {
+    d.classList.toggle("seen", i <= currentEvent);
+    d.classList.toggle("current", i === currentEvent);
+  });
+}
+
+function revealUpTo(idx) {
+  const events = TOPICS[currentTopic].events;
+  timelineEl.innerHTML = "";
+  for (let i = 0; i <= idx; i++) renderEvent(events[i], i, false);
+  currentEvent = idx;
+  refreshDots();
+  updateProgress();
+}
+
+function renderEvent(e, idx, animate) {
+  const div = document.createElement("div");
+  div.className = "event";
+  if (!animate) div.style.animation = "none";
+  div.innerHTML =
+    '<div class="event-date">' + e.date + ' <span class="flag">' + e.flag + '</span></div>' +
+    '<div class="event-title">' + e.title + '</div>' +
+    '<div class="event-facts"><ul>' + e.facts.map(f => '<li>' + f + '</li>').join("") + '</ul></div>';
+  timelineEl.appendChild(div);
+  div.scrollIntoView({ behavior: "smooth", block: "end" });
+}
+
+function next() {
+  const events = TOPICS[currentTopic].events;
+  if (currentEvent >= events.length - 1) { stop(); return; }
+  currentEvent++;
+  renderEvent(events[currentEvent], currentEvent, true);
+  refreshDots();
+  updateProgress();
+}
+
+function prev() {
+  if (currentEvent <= 0) return;
+  revealUpTo(currentEvent - 1);
+}
+
+function updateProgress() {
+  const total = TOPICS[currentTopic].events.length;
+  const shown = currentEvent + 1;
+  progressLabel.textContent = shown + " / " + total + " events shown — " + TOPICS[currentTopic].label;
+}
+
+function play() {
+  if (currentEvent >= TOPICS[currentTopic].events.length - 1) { revealUpTo(-1); }
+  playing = true;
+  playBtn.textContent = "⏸ Pause";
+  const speed = parseInt(document.getElementById("speedSel").value, 10);
+  timer = setInterval(() => {
+    next();
+    if (currentEvent >= TOPICS[currentTopic].events.length - 1) stop();
+  }, speed);
+}
+
+function stop() {
+  playing = false;
+  playBtn.textContent = "▶ Play";
+  if (timer) clearInterval(timer);
+  timer = null;
+}
+
+playBtn.onclick = () => playing ? stop() : play();
+document.getElementById("nextBtn").onclick = () => { stop(); next(); };
+document.getElementById("prevBtn").onclick = () => { stop(); prev(); };
+document.getElementById("speedSel").onchange = () => { if (playing) { stop(); play(); } };
+
+let startTopic = 0;
+try {
+  const saved = localStorage.getItem("hist-timeline-topic");
+  if (saved !== null) startTopic = parseInt(saved, 10) || 0;
+} catch(e) {}
+selectTopic(startTopic);
+</script>
+
+</body></html>
