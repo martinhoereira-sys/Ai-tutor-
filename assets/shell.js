@@ -1,5 +1,5 @@
-/* IGCSE Revision Studio: shell logic.
-   The subject content lives untouched in /subjects/* and is shown inside frames. */
+/* CS Revision Studio: login, plans and the Computer Science page.
+   The Computer Science content itself is the original artifact, untouched, in /subjects/computer-science. */
 (function () {
   'use strict';
 
@@ -8,127 +8,44 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
-  /* ------------------------------------------------------------------ data */
-  var SUBJECTS = [
-    { id: 'biology', name: 'Biology', mono: 'Bi', code: 'Edexcel IGCSE 4SD0 · Double Award', blurb: 'Weak topics: revê, depois responde',
-      a: '#34d399', b: '#22d3ee',
-      res: [{ label: 'Weak topics', src: 'subjects/biology/index.html' }], past: 'biology' },
-    { id: 'chemistry', name: 'Chemistry', mono: 'Ch', code: 'Edexcel IGCSE 4SD0 · Paper 1C', blurb: 'Animações passo a passo e simuladores',
-      a: '#a78bfa', b: '#f472b6',
-      res: [{ label: 'Revision', src: 'subjects/chemistry/index.html' }], past: null },
-    { id: 'physics', name: 'Physics', mono: 'Ph', code: 'Edexcel IGCSE 4PH1 · Paper 1P', blurb: '8 tópicos, interativos e mark schemes',
-      a: '#60a5fa', b: '#22d3ee',
-      res: [{ label: 'Revision', src: 'subjects/physics/index.html', enter: function (w) { w.showView('v-topics'); } }, { label: 'Concepts explained', src: 'subjects/physics-concepts/index.html' }], past: 'physics' },
-    { id: 'computer-science', name: 'Computer Science', mono: 'CS', code: 'Cambridge IGCSE 0478', blurb: 'Revision lab com 10 tópicos e laboratórios',
-      a: '#fbbf24', b: '#fb7185',
-      res: [{ label: 'Revision lab', src: 'subjects/computer-science/index.html#t1' }], past: 'cs' },
-    { id: 'business', name: 'Business Studies', mono: 'Bs', code: 'Cambridge IGCSE · Chapters 1–29', blurb: 'Capítulos, key concepts e exam practice',
-      a: '#818cf8', b: '#c084fc',
-      res: [{ label: 'Revision', src: 'subjects/business/index.html' }], past: 'business' },
-    { id: 'history', name: 'History', mono: 'Hi', code: 'Cambridge IGCSE 0470 · Paper 1', blurb: 'Timelines e quiz de Paper 1',
-      a: '#f5c451', b: '#fb923c',
-      res: [{ label: 'Timelines', src: 'subjects/history-timelines/index.html' }, { label: 'Paper 1 quiz', src: 'subjects/history-quiz/index.html' }], past: null },
-    { id: 'english', name: 'English', mono: 'En', code: 'English Lit Paper 1 · Language Reading', blurb: 'Poemas, romance, método e phrase bank',
-      a: '#fb7185', b: '#f0abfc',
-      res: [{ label: 'Literature and Reading', src: 'subjects/english/index.html' }], past: null }
-  ];
-  var BY = {}; SUBJECTS.forEach(function (s) { BY[s.id] = s; });
+  /* ---------------------------------------------------------------- storage */
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  var mem = { user: null, plan: null }; // fallback when storage is blocked
+  function user() { return get('cs_user') || mem.user; }
+  function plan() { return get('cs_plan') || mem.plan; }
 
-  var TABS = ['topics', 'past', 'weak', 'tutor'];
+  /* ------------------------------------------------------------------ plans */
+  var PLANS = [
+    { id: 'free', name: 'Free', price: '0 €', per: 'para sempre', desc: 'Só os past papers.',
+      feats: ['Past papers de Computer Science', 'Mark schemes', 'Sem cartão'], cta: 'Continuar grátis' },
+    { id: 'pro', name: 'Computer Science', price: '5 €', per: 'por mês', desc: 'A página completa de Computer Science.', hot: true,
+      feats: ['10 tópicos com key words', 'Laboratórios interativos', 'Banco de perguntas com respostas', 'Past papers incluídos'], cta: 'Escolher por 5 €' }
+  ];
 
   /* ------------------------------------------------------------ past papers */
-  var PAST = {
-    biology: function () {
-      return group('Edexcel 4SD0, Biology Paper 1B', [
-        row('Mark scheme · 21 Aug 2025', '4SD0 Paper 1B', [['Mark scheme (PDF)', 'https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Science-(Double-Award)/2017/Exam-materials/4sd0-1b-rms-20250821.pdf']]),
-        row('Especificação oficial', 'Pearson Double Award', [['Specification (PDF)', 'https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Science%20(Double%20Award)/2017/specification-and-sample-assessments/international-gcse-science-double-award-2017-specification1.pdf']]),
-        row('Save My Exams', 'Edexcel IGCSE Biology', [['Abrir', 'https://www.savemyexams.com/learning-hub/exam-specifications/igcse/biology/edexcel/']])
-      ]);
-    },
-    physics: function () {
-      var BASE = 'https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/Edexcel-IGCSE/';
-      var SESSIONS = ['June 2025', 'June 2024', 'June 2023', 'January 2023'];
-      var PAPERS = [
-        { code: '4PH1/1P', name: 'Paper 1P', folder: 'New-Spec-Paper-1', marks: 110, sme: 'https://www.savemyexams.com/igcse/physics/edexcel/past-papers/paper-1p' },
-        { code: '4PH1/2P', name: 'Paper 2P', folder: 'New-Spec-Paper-2', marks: 70, sme: 'https://www.savemyexams.com/igcse/physics/edexcel/past-papers/paper-2p' }
-      ];
-      var PCODE = { 'June 2025|4PH1/1P': 'P78954A', 'June 2025|4PH1/2P': 'P78955A', 'June 2024|4PH1/1P': 'P75826A', 'June 2024|4PH1/2P': 'P75828A', 'June 2023|4PH1/1P': 'P71955A', 'June 2023|4PH1/2P': 'P71957A', 'January 2023|4PH1/1P': 'P71896A', 'January 2023|4PH1/2P': 'P71898A' };
-      return PAPERS.map(function (p) {
-        var rows = SESSIONS.map(function (s) {
-          var pc = PCODE[s + '|' + p.code];
-          var btns = [['QP', BASE + p.folder + '/QP/' + encodeURIComponent(s + ' QP') + '.pdf'], ['MS', BASE + p.folder + '/MS/' + encodeURIComponent(s + ' MS') + '.pdf']];
-          if (s === 'June 2025' && p.code === '4PH1/1P') btns.push(['Mark scheme (Pearson)', 'https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Science-(Double-Award)/2017/Exam-materials/4sd0-1p-rms-20250821.pdf']);
-          return row(p.code + ' · ' + s + (pc ? ' · ' + pc : ''), p.name + ' · ' + p.marks + ' marks', btns);
-        });
-        return group(p.name + ' · ' + p.code + ' · ' + p.marks + ' marks', rows, ['Save My Exams', p.sme]);
-      }).join('');
-    },
-    cs: function () {
-      var U = 'https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_';
-      var MON = { w24: 'November 2024', m24: 'March 2024', w23: 'November 2023' };
-      function rows(list) {
-        return list.map(function (x) {
-          return row(MON[x[0]] + ' · Paper ' + x[1], 'Cambridge 0478', [['Question paper', U + x[0] + '_qp_' + x[1] + '.pdf'], ['Mark scheme', U + x[0] + '_ms_' + x[1] + '.pdf']]);
-        });
-      }
-      return group('Official Cambridge', [row('0478 Syllabus 2023–2025', 'Cambridge International', [['Syllabus (PDF)', 'https://www.cambridgeinternational.org/Images/595424-2023-2025-syllabus.pdf']])]) +
-        group('Paper 1 · Computer systems (tópicos 1 a 6)', rows([['w24', 11], ['w24', 12], ['w24', 13], ['m24', 12], ['w23', 11], ['w23', 12], ['w23', 13]])) +
-        group('Paper 2 · Algorithms, programming and logic (tópicos 7, 9 e 10)', rows([['w24', 21], ['w24', 22], ['w24', 23], ['m24', 22], ['w23', 21], ['w23', 22], ['w23', 23]]));
-    },
-    business: function () {
-      return group('Cambridge IGCSE Business', [
-        row('Official Cambridge 0264 past papers', 'Specimen papers e mark schemes', [['Abrir', 'https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-business-0264/past-papers/']]),
-        row('Lista completa de papers 0450', 'Está dentro de Topics → Past papers', [])
-      ]);
-    }
-  };
-  function row(title, sub, btns) {
-    return '<div class="row" style="--i:__I__"><div><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div><div class="btns">' +
+  function row(title, sub, btns, i) {
+    return '<div class="row" style="--i:' + i + '"><div><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div><div class="btns">' +
       btns.map(function (b) { return '<a class="lnk" href="' + esc(b[1]) + '" target="_blank" rel="noopener">' + esc(b[0]) + '</a>'; }).join('') + '</div></div>';
   }
-  function group(title, rows, link) {
-    var i = 0;
-    var inner = rows.map(function (r) { return r.replace('__I__', i++); }).join('');
-    return '<h3 class="group-h">' + esc(title) + (link ? ' · <a class="lnk" style="margin-left:6px" target="_blank" rel="noopener" href="' + esc(link[1]) + '">' + esc(link[0]) + '</a>' : '') + '</h3><div class="rows">' + inner + '</div>';
+  function pastHtml() {
+    var U = 'https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_';
+    var MON = { w24: 'November 2024', m24: 'March 2024', w23: 'November 2023' };
+    function rows(list) {
+      return '<div class="rows">' + list.map(function (x, i) {
+        return row(MON[x[0]] + ' · Paper ' + x[1], 'Cambridge 0478', [['Question paper', U + x[0] + '_qp_' + x[1] + '.pdf'], ['Mark scheme', U + x[0] + '_ms_' + x[1] + '.pdf']], i);
+      }).join('') + '</div>';
+    }
+    return '<div class="pane glass"><h3>Past papers</h3><p class="sub">Computer Science · Cambridge IGCSE 0478</p>' +
+      '<h3 class="group-h">Official Cambridge</h3><div class="rows">' +
+      row('0478 Syllabus 2023–2025', 'Cambridge International', [['Syllabus (PDF)', 'https://www.cambridgeinternational.org/Images/595424-2023-2025-syllabus.pdf']], 0) + '</div>' +
+      '<h3 class="group-h">Paper 1 · Computer systems (tópicos 1 a 6)</h3>' + rows([['w24', 11], ['w24', 12], ['w24', 13], ['m24', 12], ['w23', 11], ['w23', 12], ['w23', 13]]) +
+      '<h3 class="group-h">Paper 2 · Algorithms, programming and logic (tópicos 7, 9 e 10)</h3>' + rows([['w24', 21], ['w24', 22], ['w24', 23], ['m24', 22], ['w23', 21], ['w23', 22], ['w23', 23]]) +
+      '</div>';
   }
 
-  /* ------------------------------------------------------------------- hub */
-  function buildHub() {
-    var h1 = $('#hubTitle'), words = h1.dataset.text.split(' ');
-    h1.innerHTML = words.map(function (w, i) {
-      var g = i >= words.length - 2 ? ' grad' : '';
-      return '<span class="w' + g + '"><span style="--i:' + i + '">' + esc(w) + '</span></span> ';
-    }).join('');
-
-    $('#cards').innerHTML = SUBJECTS.map(function (s, i) {
-      return '<button class="card" type="button" data-id="' + s.id + '" style="--i:' + i + '">' +
-        '<span class="c-num" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<span class="c-mono">' + esc(s.mono) + '</span>' +
-        '<span class="c-body"><h3>' + esc(s.name) + '</h3><p>' + esc(s.code) + '</p><p style="margin-top:6px">' + esc(s.blurb) + '</p>' +
-        '<span class="c-go">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>';
-    }).join('');
-
-    $$('.card').forEach(function (c) {
-      c.addEventListener('click', function () { go('#/' + c.dataset.id + '/topics'); });
-      if (reduce) return;
-      c.addEventListener('pointermove', function (e) {
-        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        c.classList.remove('leave');
-        c.style.setProperty('--mx', (x * 100) + '%'); c.style.setProperty('--my', (y * 100) + '%');
-        c.style.setProperty('--ry', ((x - .5) * 12) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 12) + 'deg');
-      });
-      c.addEventListener('pointerleave', function () {
-        c.classList.add('leave'); c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg');
-      });
-    });
-  }
-
-  /* --------------------------------------------------------------- subject */
-  var cur = null, curTab = 'topics';
-
-  function setTheme(s) {
-    /* one palette for every subject: nothing to change per subject */
-  }
+  /* --------------------------------------------------------------- the site */
+  var curTab = 'topics';
 
   function moveInd() {
     var b = $('#tabs [aria-selected="true"]'), ind = $('#ind');
@@ -138,115 +55,112 @@
   }
 
   function renderTab(tab) {
-    var s = cur, p = $('#panel'), html = '';
+    var pro = plan() === 'pro', p = $('#panel');
     $$('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'); });
+    $('#lockIc').hidden = pro;
+    $('#planPill').textContent = pro ? 'Plano 5 €' : 'Plano Free';
     moveInd();
 
-    if (tab === 'topics') {
-      var pills = s.res.length > 1 ? '<div class="pills" id="pills">' + s.res.map(function (r, i) {
-        return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(r.label) + '</button>';
-      }).join('') + '</div>' : '';
-      html = '<div class="pane topics">' + pills + '<div class="frame" id="frame"><div class="load" id="load"><span>A carregar ' + esc(s.name) + '</span></div></div>' +
-        '<a class="open-ext" id="ext" target="_blank" rel="noopener">Abrir em ecrã inteiro ↗</a></div>';
-      p.innerHTML = html;
-      openRes(0);
-      $$('#pills button').forEach(function (b) { b.addEventListener('click', function () {
-        $$('#pills button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        openRes(+b.dataset.i);
-      }); });
-    } else if (tab === 'past') {
-      var fn = s.past && PAST[s.past];
-      html = '<div class="pane glass"><h3>Past papers</h3><p class="sub">' + esc(s.name) + ' · ' + esc(s.code) + '</p>' +
-        (fn ? fn() : '<div class="empty"><h3>Ainda sem links</h3><p>Os artefactos de ' + esc(s.name) + ' não trazem lista de past papers. Diz-me quais queres e eu junto aqui.</p></div>') + '</div>';
-      p.innerHTML = html;
-    } else if (tab === 'weak') {
-      p.innerHTML = '<div class="pane glass"><div class="empty"><div class="radar"><i></i><i></i><i></i><span class="sw"></span><span class="pt"></span><span class="pt"></span><span class="pt"></span></div>' +
-        '<h3>Ainda sem dados</h3><p>Responde a perguntas em Topics e os teus pontos fracos de ' + esc(s.name) + ' aparecem aqui.</p></div></div>';
+    if (tab === 'topics' && pro) {
+      p.innerHTML = '<div class="pane topics"><div class="frame" id="frame"><div class="load" id="load"><span>A carregar Computer Science</span></div></div>' +
+        '<a class="open-ext" href="subjects/computer-science/index.html" target="_blank" rel="noopener">Abrir em ecrã inteiro ↗</a></div>';
+      var ifr = document.createElement('iframe');
+      ifr.title = 'Computer Science'; ifr.src = 'subjects/computer-science/index.html#t1';
+      ifr.addEventListener('load', function () {
+        try {
+          var d = ifr.contentDocument, st = d.createElement('style');
+          st.textContent = ':root{--accent:#6b7cff}@media (prefers-color-scheme:dark){:root{--accent:#8f9dff}}';
+          d.head.appendChild(st);
+        } catch (e) {}
+        ifr.classList.add('on'); $('#load').classList.add('done');
+      });
+      $('#frame').appendChild(ifr);
+    } else if (tab === 'topics') {
+      p.innerHTML = '<div class="pane glass"><div class="empty"><div class="lockbig">🔒</div><h3>Computer Science está no plano de 5 €</h3>' +
+        '<p>Tópicos, laboratórios interativos e banco de perguntas. No plano Free tens os past papers.</p>' +
+        '<button class="cta" type="button" id="upsell">Ver planos</button></div></div>';
+      $('#upsell').addEventListener('click', function () { go('plans'); });
     } else {
-      p.innerHTML = tutorHtml(s);
-      wireTutor(s);
+      p.innerHTML = pastHtml();
     }
   }
 
-  function openRes(i) {
-    var r = cur.res[i], f = $('#frame'), load = $('#load');
-    $$('#frame iframe').forEach(function (x) { x.remove(); });
-    load.classList.remove('done');
-    var ifr = document.createElement('iframe');
-    ifr.title = cur.name + ' · ' + r.label; ifr.src = r.src; ifr.setAttribute('allow', 'clipboard-write');
-    ifr.addEventListener('load', function () {
-      try { if (r.enter) r.enter(ifr.contentWindow); } catch (e) {}
-      try {
-        var d = ifr.contentDocument, st = d.createElement('style');
-        st.textContent = ':root{--accent:#6b7cff}@media (prefers-color-scheme:dark){:root{--accent:#8f9dff}}';
-        d.head.appendChild(st);
-      } catch (e) {}
-      ifr.classList.add('on'); load.classList.add('done');
+  /* ------------------------------------------------------------------ plans */
+  function buildPlans() {
+    var h1 = $('#plansTitle'), words = h1.dataset.text.split(' ');
+    h1.innerHTML = words.map(function (w, i) {
+      return '<span class="w' + (i === words.length - 1 ? ' grad' : '') + '"><span style="--i:' + i + '">' + esc(w) + '</span></span> ';
+    }).join('');
+    $('#plansLede').textContent = 'Sessão iniciada como ' + (user() || '') + '.';
+    $('#planGrid').innerHTML = PLANS.map(function (pl, i) {
+      var cur = plan() === pl.id;
+      return '<article class="plan' + (pl.hot ? ' hot' : '') + '" style="--i:' + i + '">' +
+        (pl.hot ? '<span class="badge-top">Mais completo</span>' : '') +
+        '<h3>' + esc(pl.name) + '</h3><p class="pdesc">' + esc(pl.desc) + '</p>' +
+        '<p class="price"><b>' + esc(pl.price) + '</b><span>' + esc(pl.per) + '</span></p>' +
+        '<ul>' + pl.feats.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+        '<button class="cta' + (pl.hot ? '' : ' ghost') + '" type="button" data-plan="' + pl.id + '">' + (cur ? 'Plano atual · abrir' : esc(pl.cta)) + '</button></article>';
+    }).join('');
+    $$('#planGrid [data-plan]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        set('cs_plan', b.dataset.plan); mem.plan = b.dataset.plan;
+        go(b.dataset.plan === 'pro' ? 'cs' : 'papers');
+      });
     });
-    f.appendChild(ifr);
-    $('#ext').href = r.src;
   }
 
-  /* ------------------------------------------------------------------ tutor */
-  function tutorHtml(s) {
-    return '<div class="pane glass chat"><div class="msgs" id="msgs"></div><div>' +
-      '<div class="chips" id="chips"><button type="button">Explica-me um tópico de ' + esc(s.name) + '</button><button type="button">Faz-me 3 perguntas de exame</button><button type="button">Corrige a minha resposta</button></div>' +
-      '<form class="compose" id="compose"><input id="q" type="text" placeholder="Pergunta ao tutor de ' + esc(s.name) + '…" autocomplete="off" aria-label="Pergunta ao tutor"><button type="submit">Enviar</button></form>' +
-      '<p class="note">Protótipo: o ecrã do tutor está feito, falta ligar a chave de API no fim.</p></div></div>';
+  /* ------------------------------------------------------------------ login */
+  var signup = false;
+  function setMode(s) {
+    signup = s;
+    $('#authTitle').textContent = s ? 'Cria a tua conta' : 'Entra para estudar';
+    $('#authBtn').textContent = s ? 'Criar conta' : 'Entrar';
+    $('#authAsk').textContent = s ? 'Já tens conta?' : 'Ainda não tens conta?';
+    $('#authSwap').textContent = s ? 'Entrar' : 'Criar conta';
+    $('#pass').autocomplete = s ? 'new-password' : 'current-password';
+    $('#authErr').hidden = true;
   }
-  function wireTutor(s) {
-    var box = $('#msgs');
-    function add(cls, html) { var d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; box.appendChild(d); d.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); return d; }
-    function bot(text) {
-      var t = add('bot', '<span class="typing"><i></i><i></i><i></i></span>');
-      setTimeout(function () { t.textContent = text; }, reduce ? 0 : 1100);
-    }
-    bot('Olá! Sou o teu tutor de ' + s.name + '. Escolhe uma sugestão ou escreve a tua dúvida.');
-    function ask(text) {
-      if (!text.trim()) return;
-      add('me', esc(text));
-      bot('Ainda não estou ligado à API. Quando ligares a chave, respondo aqui com base nos teus Topics e Past papers de ' + s.name + '.');
-    }
-    $$('#chips button').forEach(function (b) { b.addEventListener('click', function () { ask(b.textContent); }); });
-    $('#compose').addEventListener('submit', function (e) { e.preventDefault(); var i = $('#q'); ask(i.value); i.value = ''; });
+  function wireLogin() {
+    $('#authSwap').addEventListener('click', function () { setMode(!signup); });
+    $('#authForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var em = $('#email').value.trim(), pw = $('#pass').value, err = $('#authErr');
+      var msg = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) ? 'Escreve um email válido.' : pw.length < 6 ? 'A palavra-passe precisa de pelo menos 6 caracteres.' : '';
+      if (msg) { err.textContent = msg; err.hidden = false; return; }
+      set('cs_user', em); mem.user = em;
+      go('plans');
+    });
   }
+  function logout() { set('cs_user', null); set('cs_plan', null); mem.user = null; mem.plan = null; go('login'); }
 
   /* ---------------------------------------------------------------- routing */
-  function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
-
-  function swap(fn) {
-    if (!reduce && document.startViewTransition) document.startViewTransition(fn); else fn();
-  }
-
+  function go(h) { var t = '#' + h; if (location.hash === t) route(); else location.hash = t; }
+  function swap(fn) { if (!reduce && document.startViewTransition) document.startViewTransition(fn); else fn(); }
   function show(id) {
-    ['hub', 'subject'].forEach(function (v) {
+    ['login', 'plans', 'subject'].forEach(function (v) {
       var el = $('#' + v); el.hidden = v !== id;
       if (v === id) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
     });
     window.scrollTo(0, 0);
   }
-
   function route() {
-    var m = (location.hash || '').match(/^#\/([a-z-]+)(?:\/([a-z]+))?/);
-    var s = m && BY[m[1]];
-    if (!s) { cur = null; swap(function () { setTheme(null); show('hub'); document.title = 'IGCSE Revision Studio'; }); return; }
-    var tab = TABS.indexOf(m[2]) >= 0 ? m[2] : 'topics';
+    var h = (location.hash || '').replace('#', '') || 'login';
+    if (!user()) h = 'login';
+    else if (h === 'login') h = 'plans';
+    if ((h === 'cs' || h === 'papers') && !plan()) h = 'plans';
     swap(function () {
-      var changed = cur !== s;
-      cur = s; curTab = tab; setTheme(s);
-      if (changed || $('#subject').hidden) {
-        $('#sMono').textContent = s.mono; $('#sName').textContent = s.name; $('#sCode').textContent = s.code;
-        show('subject');
-      }
-      document.title = s.name + ' · IGCSE Revision Studio';
-      renderTab(tab);
+      if (h === 'login') { show('login'); document.title = 'Entrar · CS Revision Studio'; }
+      else if (h === 'plans') { buildPlans(); show('plans'); document.title = 'Planos · CS Revision Studio'; }
+      else { show('subject'); document.title = 'Computer Science · CS Revision Studio'; renderTab(h === 'cs' ? 'topics' : 'past'); }
     });
   }
 
-  /* -------------------------------------------------------------------- init */
-  buildHub();
-  $('#backBtn').addEventListener('click', function () { go('#/'); });
-  $$('#tabs button').forEach(function (b) { b.addEventListener('click', function () { go('#/' + cur.id + '/' + b.dataset.tab); }); });
+  /* ------------------------------------------------------------------- init */
+  wireLogin();
+  $$('#tabs button').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.tab === 'topics' ? 'cs' : 'papers'); }); });
+  $('#changePlan').addEventListener('click', function () { go('plans'); });
+  $('#logoutBtn1').addEventListener('click', logout);
+  $('#logoutBtn2').addEventListener('click', logout);
   window.addEventListener('hashchange', route);
   window.addEventListener('resize', moveInd);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
@@ -257,7 +171,6 @@
       tx = e.clientX; ty = e.clientY; spot.style.opacity = 1;
       if (!raf) raf = requestAnimationFrame(function () { spot.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0)'; raf = 0; });
     }, { passive: true });
-    document.addEventListener('pointerleave', function () { spot.style.opacity = 0; });
   }
 
   route();

@@ -208,3 +208,48 @@ body:has(#subject:not([hidden])){overflow:hidden}
   .bar .tabs{order:3;width:100%}.bar .tabs button{flex:1;justify-content:center;padding:9px 6px}.bar .tabs button span{display:none}
   #subject .panel>.pane.glass{margin-top:14px}
 }
+
+/* ===== v3: login, plans, single-subject site ===== */
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:32px 0}
+.auth{width:min(440px,100%)}
+.auth .eyebrow{margin-bottom:18px}
+.auth-h{margin:0 0 6px;font:800 clamp(28px,5vw,36px)/1.08 var(--f-head);letter-spacing:-.03em}
+.auth .sub{margin:0 0 22px}
+.auth label{display:block;margin:14px 0 6px;font:600 13px var(--f-head);color:#cfd5ea}
+.auth input{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05);color:var(--ink);font:inherit;outline:none;transition:border-color .3s,box-shadow .3s}
+.auth input:focus{border-color:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 22%,transparent)}
+.err{margin:12px 0 0;color:#ff9aa8;font-size:14px}
+.cta{display:inline-flex;justify-content:center;align-items:center;width:100%;margin-top:18px;padding:14px 20px;border:0;border-radius:14px;font:700 15px var(--f-head);color:#07080d;
+  background:linear-gradient(120deg,var(--a),var(--a2));box-shadow:0 14px 34px -14px var(--a);transition:transform .4s var(--spring),box-shadow .4s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 20px 40px -14px var(--a)}
+.cta.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.cta.ghost:hover{border-color:var(--a)}
+.switch{margin:18px 0 0;text-align:center;color:var(--muted);font-size:14px}
+.linkbtn{background:none;border:0;padding:0;color:var(--a2);font:600 14px var(--f-head);text-decoration:underline;text-underline-offset:3px}
+.linkbtn.out{display:block;margin:18px 0 0;color:var(--muted)}
+.note{margin:16px 0 0;color:var(--muted);font-size:12.5px;text-align:center}
+
+.plans-hero{padding-bottom:clamp(20px,4vh,36px)}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;max-width:780px}
+.plan{position:relative;display:flex;flex-direction:column;padding:28px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  backdrop-filter:blur(14px);opacity:0;animation:cardIn .9s var(--ease) forwards;animation-delay:calc(var(--i)*110ms + 400ms);transition:transform .5s var(--ease),border-color .4s,box-shadow .5s}
+.plan:hover{transform:translateY(-6px)}
+.plan.hot{border-color:color-mix(in srgb,var(--a) 70%,transparent);box-shadow:0 30px 80px -34px var(--a)}
+.badge-top{position:absolute;top:-12px;left:24px;padding:5px 12px;border-radius:999px;font:700 11px var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:#07080d;background:linear-gradient(120deg,var(--a),var(--a2))}
+.plan h3{margin:0;font:700 22px var(--f-head);letter-spacing:-.02em}
+.pdesc{margin:6px 0 0;color:var(--muted);font-size:14px}
+.price{display:flex;align-items:baseline;gap:8px;margin:22px 0 18px}
+.price b{font:800 48px/1 var(--f-head);letter-spacing:-.04em}
+.price span{color:var(--muted);font-size:14px}
+.plan ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:10px;flex:1}
+.plan li{position:relative;padding-left:26px;font-size:14.5px}
+.plan li::before{content:"";position:absolute;left:0;top:.35em;width:14px;height:14px;border-radius:50%;background:linear-gradient(120deg,var(--a),var(--a2))}
+.plan li::after{content:"";position:absolute;left:4.5px;top:.62em;width:4px;height:7px;border:solid #07080d;border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+.userbox{display:flex;align-items:center;gap:8px}
+.pill{padding:7px 12px;border:1px solid color-mix(in srgb,var(--a) 55%,transparent);border-radius:999px;background:color-mix(in srgb,var(--a) 14%,transparent);font:600 12px var(--f-head);white-space:nowrap}
+.userbox .back{padding:8px 14px}
+.lock{font-style:normal;font-size:12px}
+.lockbig{font-size:44px;margin-bottom:10px}
+@media (max-width:760px){.bar .s-title{margin-right:0}.userbox{margin-left:auto}}
+@media (max-width:640px){.bar .tabs button span{display:inline}.bar .tabs button{font-size:13px}}

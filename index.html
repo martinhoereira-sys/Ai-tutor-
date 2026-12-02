@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IGCSE Revision Studio</title>
-<meta name="description" content="Plataforma de revisão IGCSE: escolhe a matéria, depois Topics, Past papers, Weaknesses e AI Tutor.">
+<title>CS Revision Studio</title>
+<meta name="description" content="Revisão de Computer Science IGCSE: entra, escolhe o plano e estuda.">
 <meta name="theme-color" content="#07080d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,37 +20,55 @@
 
 <main id="app">
 
-  <!-- ============ HUB ============ -->
-  <section id="hub" class="view" aria-labelledby="hubTitle">
-    <header class="hero">
-      <p class="eyebrow reveal" style="--d:0"><span class="dot"></span> IGCSE Revision Studio</p>
-      <h1 id="hubTitle" class="split" data-text="Escolhe a matéria. Revê com intenção."></h1>
-      <p class="lede reveal" style="--d:6">Cada matéria abre em quatro partes: Topics, Past papers, Weaknesses e AI Tutor.</p>
-    </header>
-    <div class="cards" id="cards"></div>
-    <footer class="foot reveal" style="--d:14">Todo o conteúdo vem dos teus artefactos, sem alterações.</footer>
+  <!-- ============ LOGIN ============ -->
+  <section id="login" class="view auth-wrap" hidden>
+    <div class="auth glass">
+      <p class="eyebrow"><span class="dot"></span> CS Revision Studio</p>
+      <h1 class="auth-h" id="authTitle">Entra para estudar</h1>
+      <p class="sub" id="authSub">Computer Science IGCSE 0478, com tópicos, laboratórios e past papers.</p>
+      <form id="authForm" novalidate>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" placeholder="nome@exemplo.com" required>
+        <label for="pass">Palavra-passe</label>
+        <input id="pass" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres" required>
+        <p class="err" id="authErr" role="alert" hidden></p>
+        <button class="cta" type="submit" id="authBtn">Entrar</button>
+      </form>
+      <p class="switch"><span id="authAsk">Ainda não tens conta?</span> <button type="button" class="linkbtn" id="authSwap">Criar conta</button></p>
+      <p class="note">Protótipo: a conta fica guardada só neste browser. O login a sério liga-se mais tarde.</p>
+    </div>
   </section>
 
-  <!-- ============ SUBJECT ============ -->
+  <!-- ============ PLANS ============ -->
+  <section id="plans" class="view" hidden>
+    <header class="hero plans-hero">
+      <p class="eyebrow reveal" style="--d:0"><span class="dot"></span> Planos</p>
+      <h1 class="split" id="plansTitle" data-text="Escolhe o teu plano."></h1>
+      <p class="lede reveal" style="--d:5" id="plansLede"></p>
+    </header>
+    <div class="plan-grid" id="planGrid"></div>
+    <p class="foot reveal" style="--d:12">Pagamento ainda não ligado: neste protótipo, escolher o plano abre logo a página.</p>
+    <button class="linkbtn out" id="logoutBtn1" type="button">Sair da conta</button>
+  </section>
+
+  <!-- ============ SITE (Computer Science) ============ -->
   <section id="subject" class="view" hidden>
     <div class="bar">
-      <button class="back" id="backBtn" type="button" aria-label="Voltar às matérias">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        <span>Matérias</span>
-      </button>
       <div class="s-title">
-        <span class="s-mono" id="sMono"></span>
-        <div><h2 id="sName"></h2><p id="sCode"></p></div>
+        <span class="s-mono">CS</span>
+        <div><h2>Computer Science</h2><p>Cambridge IGCSE 0478</p></div>
       </div>
-    <nav class="tabs" id="tabs" role="tablist" aria-label="Secções">
-      <i class="ind" id="ind"></i>
-      <button role="tab" data-tab="topics"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Topics</span></button>
-      <button role="tab" data-tab="past"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/></svg><span>Past papers</span></button>
-      <button role="tab" data-tab="weak"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/></svg><span>Weaknesses</span></button>
-      <button role="tab" data-tab="tutor"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>AI Tutor</span></button>
-    </nav>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Secções">
+        <i class="ind" id="ind"></i>
+        <button role="tab" data-tab="topics"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Computer Science</span><em class="lock" id="lockIc" hidden>🔒</em></button>
+        <button role="tab" data-tab="past"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/></svg><span>Past papers</span></button>
+      </nav>
+      <div class="userbox">
+        <span class="pill" id="planPill"></span>
+        <button class="back" id="changePlan" type="button">Planos</button>
+        <button class="back" id="logoutBtn2" type="button">Sair</button>
+      </div>
     </div>
-
     <div class="panel" id="panel"></div>
   </section>
 
