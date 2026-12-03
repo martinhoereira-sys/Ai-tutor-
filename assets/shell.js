@@ -131,32 +131,69 @@
       go('plans');
     });
   }
-  function logout() { set('cs_user', null); set('cs_plan', null); mem.user = null; mem.plan = null; go('login'); }
+  function logout() { set('cs_user', null); set('cs_plan', null); mem.user = null; mem.plan = null; go('home'); }
 
   /* ---------------------------------------------------------------- routing */
   function go(h) { var t = '#' + h; if (location.hash === t) route(); else location.hash = t; }
   function swap(fn) { if (!reduce && document.startViewTransition) document.startViewTransition(fn); else fn(); }
   function show(id) {
-    ['login', 'plans', 'subject'].forEach(function (v) {
+    ['home', 'login', 'plans', 'subject'].forEach(function (v) {
       var el = $('#' + v); el.hidden = v !== id;
       if (v === id) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
     });
     window.scrollTo(0, 0);
   }
   function route() {
-    var h = (location.hash || '').replace('#', '') || 'login';
-    if (!user()) h = 'login';
-    else if (h === 'login') h = 'plans';
-    if ((h === 'cs' || h === 'papers') && !plan()) h = 'plans';
+    var h = (location.hash || '').replace('#', '');
+    var u = user();
+    if (!u) { if (['home', 'login', 'signup'].indexOf(h) < 0) h = 'home'; }
+    else {
+      if (!h) h = 'plans';
+      if (h === 'login' || h === 'signup') h = 'plans';
+      if ((h === 'cs' || h === 'papers') && !plan()) h = 'plans';
+    }
     swap(function () {
-      if (h === 'login') { show('login'); document.title = 'Entrar · CS Revision Studio'; }
+      if (h === 'home') { buildHome(); show('home'); document.title = 'CS Revision Studio'; }
+      else if (h === 'login' || h === 'signup') { setMode(h === 'signup'); show('login'); document.title = (h === 'signup' ? 'Sign up' : 'Log in') + ' · CS Revision Studio'; }
       else if (h === 'plans') { buildPlans(); show('plans'); document.title = 'Planos · CS Revision Studio'; }
       else { show('subject'); document.title = 'Computer Science · CS Revision Studio'; renderTab(h === 'cs' ? 'topics' : 'past'); }
     });
   }
 
+  /* ------------------------------------------------------------------- home */
+  var bitsTimer = null;
+  function buildHome() {
+    var h1 = $('#landTitle');
+    if (!h1.dataset.done) {
+      var words = h1.dataset.text.split(' ');
+      h1.innerHTML = words.map(function (w, i) {
+        return '<span class="w' + (i >= words.length - 2 ? ' grad' : '') + '"><span style="--i:' + i + '">' + esc(w) + '</span></span> ';
+      }).join('');
+      h1.dataset.done = '1';
+    }
+    var li = !!user();
+    $('#navLogin').textContent = li ? 'Os meus planos' : 'Log in';
+    $('#navLogin').dataset.go = li ? 'plans' : 'login';
+    $('#navSignup').hidden = li;
+    // animated register in the mock window
+    var box = $('#mockBits');
+    if (!box.children.length) {
+      for (var i = 0; i < 8; i++) { var b = document.createElement('span'); b.textContent = '0'; box.appendChild(b); }
+    }
+    var bits = $$('#mockBits span'), val = 77;
+    function paint() {
+      bits.forEach(function (b, i) { var on = (val >> (7 - i)) & 1; b.textContent = on; b.className = on ? 'on' : ''; });
+      $('#mDen').textContent = val; $('#mHex').textContent = ('0' + val.toString(16).toUpperCase()).slice(-2);
+    }
+    paint();
+    clearInterval(bitsTimer);
+    if (!reduce) bitsTimer = setInterval(function () { val = (val + 37 + ((Math.random() * 40) | 0)) % 256; paint(); }, 1700);
+  }
+
   /* ------------------------------------------------------------------- init */
   wireLogin();
+  $$('[data-go]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); go(b.dataset.go); }); });
+  $('#howBtn').addEventListener('click', function () { $('#how').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
   $$('#tabs button').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.tab === 'topics' ? 'cs' : 'papers'); }); });
   $('#changePlan').addEventListener('click', function () { go('plans'); });
   $('#logoutBtn1').addEventListener('click', logout);

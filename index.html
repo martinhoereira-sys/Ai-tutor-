@@ -20,9 +20,59 @@
 
 <main id="app">
 
+  <!-- ============ HOME (landing) ============ -->
+  <section id="home" class="view" hidden>
+    <nav class="top">
+      <a class="logo" href="#home" data-go="home"><span class="s-mono">CS</span><b>CS Revision Studio</b></a>
+      <div class="top-r">
+        <button class="nbtn" type="button" data-go="login" id="navLogin">Log in</button>
+        <button class="nbtn solid" type="button" data-go="signup" id="navSignup">Sign up</button>
+      </div>
+    </nav>
+
+    <header class="land">
+      <div class="land-txt">
+        <p class="eyebrow reveal" style="--d:0"><span class="dot"></span> Computer Science IGCSE 0478</p>
+        <h1 class="split land-h" id="landTitle" data-text="O site perfeito para estudar."></h1>
+        <p class="lede reveal" style="--d:6">Tópicos claros, laboratórios interativos e past papers num só sítio. Menos tempo a procurar, mais tempo a aprender.</p>
+        <div class="land-cta reveal" style="--d:8">
+          <button class="cta" type="button" data-go="signup">Começar grátis</button>
+          <button class="cta ghost" type="button" id="howBtn">Ver como funciona</button>
+        </div>
+        <p class="land-note reveal" style="--d:10">Sem cartão. Os past papers são grátis.</p>
+      </div>
+      <div class="mock reveal" style="--d:7" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span>Computer Science</span></div>
+        <div class="mock-body">
+          <div class="mock-chips"><b>1 Data representation</b><b>2 Transmission</b><b>3 Hardware</b></div>
+          <p class="mock-k">8-bit register</p>
+          <div class="bits" id="mockBits"></div>
+          <div class="mock-read"><div><small>Denary</small><b id="mDen">0</b></div><div><small>Hex</small><b id="mHex">00</b></div></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="feats" id="how">
+      <article class="feat reveal" style="--d:0"><span class="fi">01</span><h3>Tópicos com key words</h3><p>Os 10 tópicos do 0478, com definições escritas como no mark scheme.</p></article>
+      <article class="feat reveal" style="--d:2"><span class="fi">02</span><h3>Laboratórios interativos</h3><p>Mexe em bits, binário, algoritmos e lógica e vê o resultado passo a passo.</p></article>
+      <article class="feat reveal" style="--d:4"><span class="fi">03</span><h3>Past papers e mark schemes</h3><p>Papers 1 e 2 de várias sessões, com os mark schemes ao lado.</p></article>
+    </section>
+
+    <section class="band">
+      <div>
+        <h2>Começa grátis, passa ao completo quando quiseres.</h2>
+        <p>Free tem os past papers. Por 5 € tens a página completa de Computer Science.</p>
+      </div>
+      <button class="cta" type="button" data-go="signup">Criar conta</button>
+    </section>
+
+    <footer class="foot">CS Revision Studio · Computer Science IGCSE 0478 · Material de estudo, não oficial da Cambridge.</footer>
+  </section>
+
   <!-- ============ LOGIN ============ -->
   <section id="login" class="view auth-wrap" hidden>
     <div class="auth glass">
+      <button type="button" class="linkbtn backhome" data-go="home">← Início</button>
       <p class="eyebrow"><span class="dot"></span> CS Revision Studio</p>
       <h1 class="auth-h" id="authTitle">Entra para estudar</h1>
       <p class="sub" id="authSub">Computer Science IGCSE 0478, com tópicos, laboratórios e past papers.</p>
